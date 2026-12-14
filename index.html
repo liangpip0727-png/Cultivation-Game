@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>一世成帝 · V0.12.0</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>一世成帝 · V0.13.0</title><style>
 *{box-sizing:border-box}body{margin:0;background:#111b20;color:#eee3c8;font:14px system-ui;touch-action:manipulation}main{max-width:560px;margin:auto;padding:10px}h1{font-size:24px;letter-spacing:5px;margin:5px 0;color:#e9c98b}button{font:inherit;color:inherit;background:#34483e;border:1px solid #8c9875;border-radius:6px;padding:10px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:active:not(:disabled){filter:brightness(1.25);transform:translateY(1px)}button:disabled{opacity:.35}#hud{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#25332e;padding:8px;border:1px solid #786b50}.bar{height:6px;background:#17221f;margin-top:3px}.bar i{display:block;height:100%;background:#83b97b}.hp i{background:#c76c63}.foodbar i{background:#dfb56c}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#344d37;border:1px solid #776d51;touch-action:none}#log{height:66px;overflow:hidden;font-size:12px;line-height:21px;background:#1b2827;padding:3px 8px;color:#cfc5a9}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:7px}.pad{display:flex;align-items:center;justify-content:center;min-height:124px}.joystick{width:112px;height:112px;border-radius:50%;position:relative;background:radial-gradient(circle,#36483b 0%,#25372e 72%);border:2px solid #8c9875;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:inset 0 0 0 8px #17282055}.joystick:before,.joystick:after{content:"";position:absolute;pointer-events:none;background:#b3c49e22}.joystick:before{left:12%;right:12%;top:50%;height:1px}.joystick:after{top:12%;bottom:12%;left:50%;width:1px}.stick{position:absolute;width:46px;height:46px;left:50%;top:50%;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c0d1ac,#657e64);border:2px solid #c6d3ae;box-shadow:0 3px 8px #0007;pointer-events:none;z-index:1}.joystick.active{border-color:#e9c98b}.pad{flex-direction:column;gap:5px}.pad-label{font-size:12px;color:#cfc5a9}.attack-joy{background:radial-gradient(circle,#514034,#332c29 72%);border-color:#c49b6f}.attack-joy .stick{background:radial-gradient(circle at 35% 30%,#e8c89c,#99704c);border-color:#f3d6a7;display:grid;place-items:center;color:#302a25;font-size:23px}.actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.actions button{padding:10px 4px;min-height:44px}.menu{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.menu button{flex:1;white-space:nowrap;padding:8px 4px}.overlay{position:fixed;inset:0;background:#0b1419ed;display:flex;align-items:center;justify-content:center;padding:20px;z-index:5}.panel{max-width:440px;width:100%;border:1px solid #ab9463;background:#26332e;padding:16px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}.panel-feedback{position:sticky;top:0;z-index:1;padding:9px;background:#49362c;color:#ffe3a4;border:1px solid #aa8758;margin-bottom:8px}.panel-feedback:empty{display:none}.panel .exit-top{background:#4c5744;text-align:center;padding:10px;margin:0 0 8px}.panel button{width:100%;text-align:left;margin:5px 0;padding:13px}.panel h2{color:#e9c98b;margin:5px 0 10px}.muted{color:#b1b6a2;font-size:12px}#modal[hidden]{display:none}#game[hidden]{display:none}#saveStatus{font-size:11px;color:#d3c29e;text-align:right;min-height:16px}
 #modal.title-screen .panel{background:linear-gradient(180deg,#15272215,#12221fe8 40%);border:1px solid #d2bd805c;border-radius:14px;text-align:center;max-width:400px;padding:18px 26px;box-shadow:0 20px 55px #09161577}
 .title-logo{font:700 clamp(38px,10vw,58px) serif;letter-spacing:7px;color:#f6e2a8;text-shadow:0 3px 15px #19221d;margin:16px 0 4px}.title-sub{font-size:12px;letter-spacing:4px;color:#eee2c4;margin:0 0 26px}.title-menu button{display:block;text-align:center;letter-spacing:3px;background:#172d29d9;border-color:#b7a77b;margin:9px 0;font-size:16px}.title-menu button:first-child{background:linear-gradient(110deg,#76603e,#ac905b);color:#fff3d3}.title-version{font-size:11px;color:#d2c7a9;margin:18px 0 0}.control-layout{position:relative;height:236px;margin-top:8px;background:#17282033;border:1px solid #53624a;border-radius:8px;overflow:hidden}.control-layout .pad,.control-layout .actions{display:contents}.control-layout .pad-label{display:none}.control-layout .joystick,.control-layout .actions button,.layout-preview .drag-key{position:absolute;transform:translate(-50%,-50%);margin:0}.control-layout .joystick{width:var(--joy-size,100px);height:var(--joy-size,100px)}.control-layout .stick{width:42%;height:42%;margin:0;transform:translate(0,0);left:29%;top:29%}.control-layout .actions button{width:var(--btn-size,66px);height:var(--btn-height,42px);min-height:0;padding:2px;font-size:12px}.layout-preview{height:236px;position:relative;overflow:hidden;border:1px dashed #a6a884;background:#152722;border-radius:8px;touch-action:none}.panel .drag-key{display:grid;place-items:center;touch-action:none;user-select:none;padding:0;border:1px solid #9cae88;background:#3b5144;color:#f4e7c5;font-size:12px;cursor:grab}.panel .drag-key.round{border-radius:50%;background:#324b42}.panel .drag-key.selected{outline:2px solid #f4d397}.settings-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.settings-line input[type=range]{width:55%;accent-color:#c7ac75}.key-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}.panel .key-grid button{text-align:center;margin:0;padding:9px;font-size:12px}.panel .key-grid button.waiting{border-color:#ffdf8a;background:#625033}.settings-actions{display:flex;gap:6px}.settings-actions button{text-align:center}.lowmotion *{animation:none!important}
@@ -188,7 +188,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid #ffe7af;outline-off
 }
 
 
-#game .combat-dock #objective,#game .combat-dock #artIndex,#game.early .combat-dock #skillPage,#game.early .combat-bar button:not(#healQuick),#game.early .combat-sub:last-child{display:none}
+#game .combat-dock #objective,#game .combat-dock #artIndex,#game.early .combat-dock #skillPage,#game.early .combat-bar button:not(#healQuick),#game.early .combat-dock .combat-sub{display:none}
 #game.early .combat-dock #objective{grid-row:1;grid-column:1/4;display:flex;align-items:start;text-align:left;padding:6px 12px;gap:3px;background:linear-gradient(115deg,#21484b,#18313c);border:1px solid #507472;position:relative}
 #objective:after{content:"";position:absolute;right:10px;top:13px;width:24px;height:24px;transform:rotate(45deg);border:1px solid #ffe09c33;outline:1px solid #ffe09c33;outline-offset:3px}
 #objective b{font:700 14px var(--serif);color:#f6d499}
@@ -222,7 +222,97 @@ button:focus-visible,summary:focus-visible{outline:2px solid #ffe7af;outline-off
   #game #log{line-height:22px}
 }
 
-</style></head><body><main><h1>一世成帝 <small style="font-size:11px;letter-spacing:0">V0.12.0</small></h1><div id="game" hidden><div id="saveStatus"></div><div id="hud" aria-label="角色狀態"></div><div class="world-frame"><canvas id="cv" width="320" height="240"></canvas><span class="frame-corner tl"></span><span class="frame-corner tr"></span><span class="frame-corner bl"></span><span class="frame-corner br"></span></div><div id="log"></div><div class="combat-dock"><div id="combatBar" class="combat-bar"><button id="skill0">技能一</button><button id="skill1">技能二</button><button id="skill2">技能三</button><button id="healQuick">回春丹</button></div><div class="combat-sub"><button id="skillPage">武技 1/3 ›</button><button id="gearMenu">裝備／戰利品</button></div><div class="combat-sub"><button id="stealthQuick">隱息術</button><button id="dashQuick">疾風步</button><button id="flightQuick">御劍</button></div></div><div class="controls control-layout" id="controlLayout"><div class="pad"><div class="joystick" id="joystick" aria-label="移動搖桿"><div class="stick" id="stick"></div></div><span class="pad-label">移動</span></div><div class="pad"><div class="joystick attack-joy" id="attackJoy" aria-label="揮劍方向搖桿"><div class="stick" id="attackStick">劍</div></div><span class="pad-label" id="attackLabel">揮劍 · 180°</span></div><div class="actions"><button id="interact">互動</button><button id="cultivate">修煉</button><button id="food">進食</button><button id="breakthrough">突破</button></div></div><div class="menu legacy-menu" hidden><button id="shop">丹藥店</button><button id="weaponShop">武器店</button><button id="manualShop">秘笈店</button><button id="journal">人物／機緣</button><button id="storyBook">劇情／任務</button><button id="factions">宗門／天下</button><button id="routeAction">出身任務</button><button id="worldMap">地圖</button><button id="help">說明</button><button id="settingsGame">設定</button><button id="menuGame">主選單</button><button id="restart">輪迴</button></div><nav class="game-nav" aria-label="遊戲功能"><button id="mapQuick">地圖</button><button id="storyQuick">劇情</button><button id="petQuick">靈寵</button><button id="moreQuick">更多</button></nav><p class="muted game-help">預設 WASD／方向鍵移動、空白鍵攻擊、E 互動；可在設定修改。1／2／3 施放當頁武技、H 回春丹（未被自訂鍵位占用時）。廣告為模擬。</p></div></main><div id="modal" class="overlay"><div class="panel" id="panel"></div></div><script>
+/* 宿命回響 */
+#game .world-frame #evade{
+  position:absolute;right:10px;bottom:10px;z-index:2;width:50px;height:50px;min-height:0;min-width:0;
+  margin:0;padding:0;border:1px solid #e7d796;border-radius:50%;color:#ffeaad;
+  outline:1px solid #263b47;box-shadow:0 2px 8px #0007,inset 0 0 0 3px #102331,inset 0 0 0 4px #70b6ae;
+  background:radial-gradient(#25545c,#102636eb);font:700 14px var(--serif);touch-action:none;user-select:none
+}
+#game .world-frame #evade.recharging{box-shadow:none;background:#092432c9;color:#d4f0e6;border-color:#83b5ac;font:650 12px system-ui}
+#game .world-frame #evade.riposte{color:#442814;background:#ffdc88;box-shadow:0 0 14px #fff0a2}
+#game .combat-dock #mirrorQuick{display:none}
+#game.early .combat-dock #artIndex,#game.early .combat-dock #mirrorQuick{
+  display:flex;grid-area:2/1/3/3;align-items:center;justify-content:center;gap:7px;
+  flex-direction:row;border:1px solid #598883;background:linear-gradient(125deg,#225156,#163743);
+  color:#acf3df;letter-spacing:.08em;font:600 14px var(--serif);padding:0;white-space:nowrap
+}
+#game.early .combat-dock #artIndex{grid-column:3/5;color:#bfd7d6;background:#142f39;border-color:#33535e}
+#game.early .combat-dock #artIndex:before{display:none}
+#mirrorQuick:before{content:"◇";font-size:19px;line-height:18px;color:#ffe0a1}
+#panel .glass{position:relative;overflow:hidden;border-radius:6px;border:1px solid #b79060;background:#0a1e33;box-shadow:0 7px 14px #0003}
+#moon{display:block;width:100%;height:auto}
+.echo-caption{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:6px 9px;color:#abf6df;background:linear-gradient(#041431bf,transparent);font-size:12px;text-shadow:0 1px 2px black}
+.echo-caption span{color:#ffe1a7}
+#panel .echo-verse{text-align:center;color:#f1d4a5;font:600 14px/1.8 var(--serif)}
+#panel .echo-help{font-size:13px;color:#b6cfcf}
+#panel .mirror-gold{background:linear-gradient(115deg,#df9f55,#ffe1a2 52%,#e6ab60);border:3px double #925724;color:#352012;text-align:center;font:bold 17px var(--serif);padding:12px 4px}
+#panel button.echo-choice{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:9px 0;padding:12px}
+#panel .echo-choice>span{flex:1}
+#panel .echo-choice b,.memory b{color:#fbd495;font:700 16px var(--serif)}
+#panel .echo-choice small,.memory small{display:block;font:13px/1.55 system-ui;color:#c2ded9}
+#panel .echo-choice>small{width:100%}
+.memory,.old-friends{display:flex;align-items:center;gap:8px;padding:10px 8px;background:linear-gradient(115deg,#0a212e,#193842);border:1px solid #6b928d66;border-radius:7px;font-size:12px;margin:10px 0}
+.memory div{flex:1;min-width:0;line-height:1.8}
+#panel .memory button{width:auto;min-width:50px;padding:6px;margin:0;font-size:14px;text-align:center}
+.echo-face{display:block;width:52px;height:52px;image-rendering:pixelated}
+.old-friends{justify-content:center;gap:18px;background:radial-gradient(ellipse at center,#255956,#0b2434);padding:15px}
+.old-friends .echo-face{width:78px;height:78px}
+.old-friends i,.memory i,.echo-choice i{display:grid;place-items:center;flex:none;font:700 20px var(--serif);width:38px;height:38px;color:#ffe79b;background:#112c3a;border:3px double #eec187;border-radius:50%}
+#panel:has(#duel){padding:14px;overflow:hidden;background:linear-gradient(160deg,#184249,#0a1a2d 66%);width:min(100%,470px)}
+#duel header,.scoreline,#scoreGems,#signs{display:flex;align-items:center;justify-content:space-between}
+#duel header{margin-bottom:8px}
+#duel header b{color:#ffde9f;font:700 20px var(--serif);letter-spacing:.15em}
+#duel #roundMark{font-size:13px;color:#c6ded6}
+#panel #duel header button{width:auto;margin:0;padding:4px 12px;min-height:38px;font-size:13px}
+.scoreline{height:38px;color:#c6dfd7;font-size:13px;padding:0 5px}
+#scoreGems{gap:10px}
+#scoreGems i{width:11px;height:11px;border:1px solid #5f8b9d;transform:rotate(45deg)}
+#scoreGems .now{border-color:#ffe0b1;box-shadow:0 0 5px #ffc6747a}
+#scoreGems .hit{background:#83e6ce;border-color:#bbffe6}
+#scoreGems .miss{background:#d27368;border-color:#ffaa87}
+#signHint{font:700 19px/1.4 var(--serif);letter-spacing:.06em;text-align:center;margin:6px auto 13px}
+#signs{gap:10px}
+#panel #signs button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:74px;margin:0;color:var(--glow);background:linear-gradient(155deg,#214350,#132937);border-color:var(--glow);touch-action:manipulation;user-select:none}
+#signs b{font:700 28px var(--serif)}
+#signs small{font-size:12px}
+#panel #signs button.ready{background:var(--glow);color:#0b2332;box-shadow:0 0 18px color-mix(in srgb,var(--glow),transparent 55%)}
+@media(max-height:540px) and (min-width:530px){
+  #modal #panel:has(#duel){max-width:790px;width:100%;padding:12px}
+  #duel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(215px,1fr);gap:0 12px;align-items:center}
+  #duel .glass{grid-column:1;grid-row:1/5}
+  #duel>*:not(.glass){grid-column:2}
+  #duel header{grid-row:1;margin:0}
+  #duel header b,#signHint{font-size:16px}
+  #signs{gap:5px}
+  #panel #signs button{padding:4px;min-height:60px}
+}
+@media(max-height:535px) and (max-width:529px){
+  #duel .glass{max-width:calc((100dvh - 220px) * 1.92);margin:auto}
+  #signHint{font-size:15px;margin:0 0 5px}
+  #panel #signs button{min-height:48px;padding:2px}
+}
+
+#panel .bank{display:flex;align-items:center;gap:16px;background:linear-gradient(103deg,#152e36 30%,#0b283989),var(--cover) center 54%/cover;padding:14px;border-radius:6px;border:1px solid #ceab6e82}
+.bank i{display:grid;place-items:center;font:700 26px var(--serif);color:#ffe7a6;width:52px;height:52px;border:3px double #dfb465;border-radius:50%;background:radial-gradient(#795036,#3d342e);box-shadow:0 0 16px #f8c07055}
+.bank b{font:700 23px var(--serif);color:#ffdd99}
+.bank small{display:block;margin-top:4px;color:#d6eadf}
+.point-rule{color:#bdd1cf;line-height:1.65;padding:8px 0;font-size:13px}
+.point-rule summary{color:#f1d9ac;cursor:pointer}
+#panel .talent{display:grid;grid-template-columns:1fr auto;gap:3px;margin:8px 0;align-items:center}
+#panel .talent:disabled{opacity:1;background:#122932;border:1px solid #36535d;color:#d1ddd6}
+.talent strong{font:700 16px var(--serif)}
+.talent small{color:#b4d0ca}
+.talent span{color:#fbd592;text-align:right;font-size:13px}
+.talent:disabled span{color:#a1b7b5}
+.talent div{display:flex;gap:7px;padding:0 4px;justify-content:end}
+.talent i{width:10px;height:10px;border:1px solid #86a7a0;transform:rotate(45deg)}
+.talent i.lit{background:#ffcc79;border-color:#fff1be;box-shadow:0 0 5px #ffd27394}
+#panel .echo-choice.fate-jade i{background:#153e35;color:#b0fbd3;border-color:#70be94}
+#panel .echo-choice.fate-iron i{background:#1f3047;color:#e4edff;border-color:#b8c8de}
+#panel .echo-choice.fate-shadow i{background:#342455;color:#ecceff;border-color:#b99aff}
+#panel .echo-choice.fate-thunder i{background:#493725}
+</style></head><body><main><h1>一世成帝 <small style="font-size:11px;letter-spacing:0">V0.13.0</small></h1><div id="game" hidden><div id="saveStatus"></div><div id="hud" aria-label="角色狀態"></div><div class="world-frame"><button id="evade" aria-label="踏影，配合方向閃身或原地格擋" title="踏影 · Shift 配合方向閃身或原地格擋">踏影</button><canvas id="cv" width="320" height="240"></canvas><span class="frame-corner tl"></span><span class="frame-corner tr"></span><span class="frame-corner bl"></span><span class="frame-corner br"></span></div><div id="log"></div><div class="combat-dock"><div id="combatBar" class="combat-bar"><button id="skill0">技能一</button><button id="skill1">技能二</button><button id="skill2">技能三</button><button id="healQuick">回春丹</button></div><div class="combat-sub"><button id="skillPage">武技 1/3 ›</button><button id="gearMenu">裝備／戰利品</button></div><div class="combat-sub"><button id="stealthQuick">隱息術</button><button id="dashQuick">疾風步</button><button id="flightQuick">御劍</button></div></div><div class="controls control-layout" id="controlLayout"><div class="pad"><div class="joystick" id="joystick" aria-label="移動搖桿"><div class="stick" id="stick"></div></div><span class="pad-label">移動</span></div><div class="pad"><div class="joystick attack-joy" id="attackJoy" aria-label="揮劍方向搖桿"><div class="stick" id="attackStick">劍</div></div><span class="pad-label" id="attackLabel">揮劍 · 180°</span></div><div class="actions"><button id="interact">互動</button><button id="cultivate">修煉</button><button id="food">進食</button><button id="breakthrough">突破</button></div></div><div class="menu legacy-menu" hidden><button id="shop">丹藥店</button><button id="weaponShop">武器店</button><button id="manualShop">秘笈店</button><button id="journal">人物／機緣</button><button id="storyBook">劇情／任務</button><button id="factions">宗門／天下</button><button id="routeAction">出身任務</button><button id="worldMap">地圖</button><button id="help">說明</button><button id="settingsGame">設定</button><button id="menuGame">主選單</button><button id="restart">輪迴</button></div><nav class="game-nav" aria-label="遊戲功能"><button id="mapQuick">地圖</button><button id="storyQuick">劇情</button><button id="petQuick">靈寵</button><button id="moreQuick">更多</button></nav><p class="muted game-help">預設 WASD／方向鍵移動、空白鍵攻擊、E 互動；可在設定修改。1／2／3 施放當頁武技、H 回春丹（未被自訂鍵位占用時）。廣告為模擬。</p></div></main><div id="modal" class="overlay"><div class="panel" id="panel"></div></div><script>
 'use strict';const $=id=>document.getElementById(id),c=$('cv'),g=c.getContext('2d');g.imageSmoothingEnabled=true;const realms=['凡人','練氣','築基','金丹','元嬰','化神','聖人','大聖','準帝','大帝'];const routes={genius:{name:'天驕',color:'#eee2bc',root:'上等',money:80},common:{name:'平民',color:'#85bb91',root:'普通',money:15},demon:{name:'魔修',color:'#bd718b',root:'普通',money:25}};const weapons={sword:{name:"劍",icon:"劍",damage:20,cd:.44},bow:{name:"弓",icon:"弓",damage:27,cd:.65},book:{name:"法書",icon:"雷",damage:22,cd:.88}};const industryDefs={farm:{name:"靈藥田",cost:90,income:5},shop:{name:"雜貨鋪",cost:220,income:13},inn:{name:"客棧",cost:500,income:32}};const manuals={blade:{name:"御劍訣",type:"sword",cost:100,bonus:8},archery:{name:"穿雲箭訣",type:"bow",cost:100,bonus:10},thunder:{name:"引雷秘典",type:"book",cost:140,bonus:9},body:{name:"金剛護體訣",type:"all",cost:120,bonus:0}};const XP=[100,300,1000,3000,10000,30000,100000,300000,1000000,1];const LIFE=[80,120,250,500,1000,3000,5000,10000,20000,50000];const DAYS=[1/12,1,3,15,90,180,365,730,1825,0];const TRAIN_TEXT=['2小時','1天','3天','15天','3個月','半年','1年','2年','5年',''];const HP=[100,200,550,1500,4000,11000,30000,85000,240000,700000];const POWER=[1,2.4,6,16,42,110,290,800,2200,6000];const SOUL_XP=[12,30,100,300,1000,3000,10000,30000,100000,300000];const FOOD={bun:{name:'饅頭',cost:2,fill:15},dry:{name:'乾糧',cost:5,fill:30},meat:{name:'烤獸肉',cost:8,fill:45},rice:{name:'靈米飯',cost:15,fill:65},meal:{name:'靈獸藥膳',cost:30,fill:80}};const BEASTS={bull:{name:'赤角蠻牛',realm:1,hp:230,atk:25,speed:36,cd:1.3,range:23},rabbit:{name:'野兔',realm:0,hp:30,atk:0,speed:38,cd:1.3,range:14},boar:{name:'野豬',realm:0,hp:80,atk:12,speed:33,cd:1.1,range:19},wolf:{name:'青木狼',realm:1,hp:180,atk:22,speed:44,cd:.95,range:19},fox:{name:'赤焰狐',realm:1,hp:150,atk:28,speed:37,cd:1.5,range:65},bear:{name:'鐵背熊',realm:2,hp:650,atk:65,speed:29,cd:1.5,range:26,def:.8},crow:{name:'噬魂鴉',realm:2,hp:420,atk:48,speed:49,cd:1.1,range:22},deer:{name:'雷角鹿',realm:2,hp:550,atk:55,speed:46,cd:1.25,range:32},snake:{name:'黑鱗蟒',realm:3,hp:1800,atk:140,speed:35,cd:1.3,range:29}};let playerHit=0,walkPhase=0,heroMoving=false,heroDir='down',chasePaths=new WeakMap(),damageTexts=[],enemyEffects=[],arrows=[],lightning=null,p,checkpoint,used,enemies,herbs,logs,keys={},joy={x:0,y:0},joyId=null,attackId=null,aimActive=false,aimAngle=0,slashAngle=0,facing=0,paused=true,last=0,spawn=0,clock=0,flash=0,session=0;const WORLD_W=5760,WORLD_H=2880;let VIEW_W=320,VIEW_H=240;
 const zones=[
 {id:'sect',name:'青雲宗',x:0,y:0,w:640,h:720,color:'#66805c',grass:'#77936b',safe:true,herbs:8,cap:0},
@@ -255,7 +345,7 @@ const TRAITS={jade:{name:'青木靈體',desc:'非魔修修煉收益 +25%；所�
 const LEGACIES={abyssArt:{name:'太古吞魂訣',desc:'煉魂收益 +40%、承傷 -10%',soul:1.4,def:.9},thunderArt:{name:'九霄雷典',desc:'傷害 +30%、承傷 -10%',damage:1.3,def:.9},voidArt:{name:'虛空經',desc:'普通修煉 +35%、氣血 +20%',training:1.35,hp:1.2},cloud:{name:'青雲祖師殘卷',desc:'非魔修修煉收益 +20%；所有路線受到戰鬥傷害 -5%',training:1.2,def:.95},merchant:{name:'四海商經',desc:'平民產業收入 +20%；所有路線出售靈藥收益提升',income:1.2},demon:{name:'幽魂古訣',desc:'魔修煉魂收益 +25%；所有路線武器傷害 +10%',soul:1.25,damage:1.1},herb:{name:'百草真解',desc:'非魔修修煉收益 +15%；採藥額外取得1株',training:1.15,herbs:1},war:{name:'古戰魂傳承',desc:'武器傷害 +20%，氣血上限 +10%',damage:1.2,hp:1.1}};
 const NPC_NAMES={sect:'外門執事',shop:'丹房掌櫃',weapon:'器閣匠師',manual:'藏經閣守書人',business:'商行掌櫃',village:'客棧守人',food:'糧鋪掌櫃',quest:'行腳修士'};
 const QUESTS={genius:{title:'青雲入門試煉',desc:'採集3株靈藥、擊敗2隻妖獸',herbs:3,beasts:2,humans:0,reward:45},common:{title:'行商的第一桶金',desc:'採集5株靈藥並售出5株',herbs:5,sold:5,reward:50},demon:{title:'幽魂試煉',desc:'擊敗3名野外修士',humans:3,reward:60}};
-function traitBonus(k){const i=gifts.findIndex(a=>a[2]===k);return (i<0?1:1+gifts[i][3]*lineage.level[i])* (TRAITS[p.trait]?.[k]||1)*(BLOODLINES[p.bloodline]?.[k]||1)}
+function traitBonus(k){const i=gifts.findIndex(a=>a[2]===k);return (seals[p.seal]?.[k]||1)*(i<0?1:1+gifts[i][3]*lineage.level[i])* (TRAITS[p.trait]?.[k]||1)*(BLOODLINES[p.bloodline]?.[k]||1)}
 function legacyBonus(k){return p.legacies.reduce((a,id)=>a*(LEGACIES[id]?.[k]||1),1)}
 function zoneAt(x,y){return zones.find(z=>x>=z.x&&x<z.x+z.w&&y>=z.y&&y<z.y+z.h)||zones[0]}
 const ROAD_X=[320,960,1600,2400,3360,4320,5280],ROAD_Y=[360,1080,1800,2520];function road(x,y){return ROAD_X.some(v=>Math.abs(x-v)<23)||ROAD_Y.some(v=>Math.abs(y-v)<23)}
@@ -267,14 +357,14 @@ function freePoint(z,minDistance=0){for(let i=0;i<100;i++){const x=rand(z.x+18,z
 function localCount(list,z){return list.filter(e=>!e.sect&&!e.faction&&!e.caveGuard&&(e.origin||e.zone)===z.id).length}
 function seedWorld(withFactions=true){enemies=[];herbs=[];for(const z of zones){for(let i=0;i<z.herbs;i++)addHerb(z);for(let i=0;i<z.cap;i++)addEnemy(z,false,z.id==='mountain'?1+i%8:null)}if(withFactions){seedSect();seedOtherFactions()}p.expansionSeeded=true}
 let currentZone=null;
-const rand=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),need=()=>XP[p.realm],maxhp=()=>Math.round(HP[p.realm]*(p.route==='genius'?1.2:p.route==='demon'?1.1:1)*traitBonus('hp')*legacyBonus('hp')*gearBonus('hp')),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));function say(s){if(!logs)logs=[];if(paused&&!$('modal').hidden){const f=$('panel').querySelector('.panel-feedback');if(f)f.textContent=s}logs.unshift(s);logs=logs.slice(0,3);$('log').textContent='';logs.forEach(t=>{let d=document.createElement('div');d.textContent=t;$('log').append(d)})}function modal(html){panelPressed=false;setMusicGate(false);renderDirty=true;if(activeLife)persistLife();$('modal').classList.remove('title-screen');paused=true;keys={};resetJoy();resetAttackJoy();const panel=$('panel');const canExit=html.includes('onclick="resumeGame()"');panel.innerHTML=(canExit?'<button class="exit-top" onclick="resumeGame()">← 返回遊戲</button>':'')+'<div class="panel-feedback" role="status"></div>'+html;for(const b of panel.querySelectorAll('button[onclick]')){b.dataset.action=b.getAttribute('onclick');b.removeAttribute('onclick')}$('modal').hidden=false;panel.scrollTop=0}function resumeGame(){if(!activeLife||!p||p.hp<=0||p.realm===9)return;const demand=p.dungeon?null:pendingRobbery();if(demand){startRobbery(demand);return;}$('modal').hidden=true;paused=false;setMusicGate(true);last=performance.now();frameStamp=0;renderDirty=true;keys={};resetJoy();resetAttackJoy()}
+const rand=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),need=()=>XP[p.realm],maxhp=()=>Math.round(HP[p.realm]*(p.route==='genius'?1.2:p.route==='demon'?1.1:1)*traitBonus('hp')*legacyBonus('hp')*gearBonus('hp')),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));function say(s){if(!logs)logs=[];if(paused&&!$('modal').hidden){const f=$('panel').querySelector('.panel-feedback');if(f)f.textContent=s}logs.unshift(s);logs=logs.slice(0,3);$('log').textContent='';logs.forEach(t=>{let d=document.createElement('div');d.textContent=t;$('log').append(d)})}function modal(html){endReflection();panelPressed=false;setMusicGate(false);renderDirty=true;if(activeLife)persistLife();$('modal').classList.remove('title-screen');paused=true;keys={};resetJoy();resetAttackJoy();const panel=$('panel');const canExit=html.includes('onclick="resumeGame()"');panel.innerHTML=(canExit?'<button class="exit-top" onclick="resumeGame()">← 返回遊戲</button>':'')+'<div class="panel-feedback" role="status"></div>'+html;for(const b of panel.querySelectorAll('button[onclick]')){b.dataset.action=b.getAttribute('onclick');b.removeAttribute('onclick')}$('modal').hidden=false;panel.scrollTop=0}function resumeGame(){endReflection();if(!activeLife||!p||p.hp<=0||p.realm===9)return;const demand=p.dungeon?null:pendingRobbery();if(demand){startRobbery(demand);return;}$('modal').hidden=true;paused=false;setMusicGate(true);last=performance.now();frameStamp=0;renderDirty=true;keys={};resetJoy();resetAttackJoy()}
 function start(r,w='sword'){resetRender();playerHit=0;walkPhase=0;heroMoving=false;heroDir='down';chasePaths=new WeakMap();activeLife=true;session++;arrows=[];lightning=null;damageTexts=[];enemyEffects=[];facing=aimAngle=slashAngle=flash=0;p={route:r,x:births[r].x,y:births[r].y,realm:0,xp:0,hp:r==='genius'?120:r==='demon'?110:100,money:routes[r].money,herb:0,karma:0,sectKills:0,sectWanted:0,sectVersion:1,sectTimer:0,guardTimer:0,factionVersion:1,affiliation:r==='genius'?'qing':null,reputation:{qing:r==='genius'?25:0,sword:0,blood:0},factionGrants:{},war:{phase:'peace',timer:45,round:0,score:{orthodox:0,blood:0},history:[]},age:16,ageDays:16*365,hunger:100,biguDays:0,biguStock:0,trait:null,legacies:[],secrets:[],discoveries:[],quest:{accepted:false,claimed:false,herbs:0,sold:0,beasts:0,humans:0},food:{bun:0,dry:r==='genius'?5:r==='common'?3:2,meat:0,rice:0,meal:0},soulRanks:Array(10).fill(0),kills:0,cd:0,actionCd:0,grant:0,attack:0,weapon:w,bound:r==='genius'?w:null,weaponLevels:{sword:1,bow:0,book:0},souls:0,industries:{farm:0,shop:0,inn:0},incomeClock:0,tradeClock:0,tradeStock:0,tradePrice:10,manuals:[],learnedArts:{},utilityArts:{},artPractice:{},spirit:0};p.weaponLevels[w]=1;ensureWorld(p);ensureAdventure(p);used={};logs=[];applyKarma();spawn=clock=0;currentZone=zoneAt(p.x,p.y).id;seedWorld();seedSecrets();seedCaves(p);revealFog();save();$('game').hidden=false;applyLayout();persistLife();resumeGame();say('你出生於'+zoneAt(p.x,p.y).name+'。');hud();showSceneCue('序章 · '+STORIES[r].title,'點下方「劇情」查看身世與線索','#efd49d',3);say('尋找金色標記的故人，走近後按「互動」。')}
 function save(){checkpoint=JSON.parse(JSON.stringify(p));checkpoint.flight.active=false;checkpoint.factionActors=enemies.filter(e=>factionId(e)||e.caveGuard||e.relicUnit).map(e=>JSON.parse(JSON.stringify(e)));if(activeLife)persistLife()}function edgeDistance(b){return Math.hypot(p.x-clamp(p.x,b.x,b.x+b.w),p.y-clamp(p.y,b.y,b.y+b.h))}
 function nearbyBuilding(type){if(!p||p.dungeon)return null;return buildings.filter(b=>b.type===type&&zoneAt(b.x+b.w/2,b.y+b.h/2).id===zoneAt(p.x,p.y).id).sort((a,b)=>edgeDistance(a)-edgeDistance(b))[0]||null}
 function requireNearby(type){if(p.flight.active){say('請先降落。');return false}if(p.dungeon){say('秘境中無法使用城鎮設施。');return false}if(zoneAt(p.x,p.y).id==='sect'&&(p.route==='demon'||p.sectWanted>0)){say('青雲宗拒絕敵對修士交易。');return false}const b=nearbyBuilding(type);if(b&&edgeDistance(b)<=45)return true;const target=b||buildings.filter(b=>b.type===type).sort((a,b)=>edgeDistance(a)-edgeDistance(b))[0];if(target){const dx=target.x+target.w/2-p.x,dy=target.y+target.h/2-p.y;const direction=(Math.abs(dy)>40?(dy>0?'南':'北'):'')+(Math.abs(dx)>40?(dx>0?'東':'西'):'');say('請前往 '+zoneAt(target.x,target.y).name+'・'+target.name+'（'+(direction||'附近')+'，約 '+Math.round(edgeDistance(target))+' 步）')}return false}
 function seedSecrets(){const specs={sect:['cloud','trait'],town:['merchant','deed'],forest:['demon','trait'],valley:['herb','rareherb'],mountain:['war','trait'],abyss:['bloodline','abyssArt'],thunder:['bloodline','thunderArt'],ruins:['fragment','war'],secret:['fragment','voidArt'],sea:['bloodline','ancient'],forbidden:['fragment','abyssArt'],snow:['fragment','thunderArt'],heaven:['fragment','voidArt']};p.secrets=p.secrets||[];for(const z of zones){if(p.secrets.some(q=>q.zone===z.id))continue;for(let i=0;i<specs[z.id].length;i++){let pos=null;for(let t=0;t<200;t++){const x=rand(z.x+24,z.x+z.w-24),y=rand(z.y+24,z.y+z.h-24);const edge=Math.min(x-z.x,z.x+z.w-x,y-z.y,z.y+z.h-y);if(edge>115||road(x,y)||blocked(x,y,12)||buildings.some(b=>Math.hypot(x-b.x-b.w/2,y-b.y-b.h/2)<65)||p.secrets.some(q=>dist(q,{x,y})<85))continue;pos={x,y};break}if(!pos)pos=freePoint(z,75);if(pos)p.secrets.push({...pos,id:z.id+'-'+i,zone:z.id,reward:specs[z.id][i],trait:Object.keys(TRAITS)[Math.floor(Math.random()*Object.keys(TRAITS).length)],claimed:false})}}}
 function awardSecret(q){if(!q||q.claimed||dist(p,q)>35||zoneAt(p.x,p.y).id!==q.zone)return false;const oldMax=maxhp();let title='',detail='';if(['bloodline','fragment','abyssArt','thunderArt','voidArt','ancient'].includes(q.reward)){const a=grantAdventure(q.reward);title=a[0];detail=a[1]}else if(q.reward==='trait'){if(!p.trait){p.trait=q.trait;title=TRAITS[p.trait].name;detail=TRAITS[p.trait].desc}else{p.money+=120;title='體質共鳴';detail='已有特殊體質，獲得120靈石'}}else if(q.reward==='deed'){title='無主地契';if(p.route==='common'&&p.industries.farm<5){p.industries.farm++;detail='獲得一座靈藥田'}else{p.money+=90;detail='出售地契，獲得90靈石'}}else if(q.reward==='rareherb'){p.herb+=12;p.money+=50;title='千年靈藥';detail='獲得12株靈藥及50靈石'}else if(LEGACIES[q.reward]){title=LEGACIES[q.reward].name;if(!p.legacies.includes(q.reward))p.legacies.push(q.reward);detail=LEGACIES[q.reward].desc}else return false;q.claimed=true;p.discoveries.push(title);p.hp=Math.min(maxhp(),p.hp+Math.max(0,maxhp()-oldMax));hud();modal('<h2>天地造化</h2><p>你發現了 '+title+'。</p><p>'+detail+'</p><button onclick="resumeGame()">收下機緣</button>');return true}
-function journal(){modal(`<h2>人物與機緣</h2><p>${routes[p.route].name} · ${realms[p.realm]} · ${ageText()}</p><p>體質：${p.trait?TRAITS[p.trait].name:'凡體'}</p><p>${p.trait?TRAITS[p.trait].desc:'尚未覺醒特殊體質。'}</p><h3>宗門歸屬：${p.affiliation?FACTIONS[p.affiliation].name:'散修'} · ${rankTitle()}</h3><h3>青雲宗關係</h3><p>${p.sectWanted?'通緝 '+p.sectWanted+' 級':p.route==='demon'?'天生敵對':'中立'} · 擊殺宗門修士 ${p.sectKills||0}</p><h3>出身劇情</h3><p>${STORIES[p.route].title} · ${p.story.chapter}/${STORIES[p.route].chapters.length}</p><button onclick="storyBook()">查看劇情簿</button><h3>血脈與法器</h3><p>${p.bloodline?BLOODLINES[p.bloodline].name+' · '+BLOODLINES[p.bloodline].desc:'凡人血脈'} · 帝兵碎片 ${p.fragments}/3</p><p>法器：${artifactName()} · 傷害 ×${artifactPower().toFixed(2)}</p><button onclick="forgeArtifact()">3枚帝兵碎片重鑄本系帝兵（元嬰解鎖）</button><h3>已得傳承</h3>${p.legacies.length?p.legacies.map(k=>'<p>'+LEGACIES[k].name+'：'+LEGACIES[k].desc+'</p>').join(''):'<p>尚未獲得傳承</p>'}<h3>武技與秘境</h3><button onclick="gearMenu()">裝備與戰利品</button>${skillSummary()}<p>已通關 ${Object.keys(p.bossClears).length}/9 座首領秘境。</p><h3>探索紀錄 ${p.secrets.filter(q=>q.claimed).length}/${p.secrets.length}</h3><p>${p.discoveries.map(v=>v.replace('cave-','')).join('、')||'尚無紀錄'}</p><p>隱藏機緣多在各區偏遠角落，接近時才顯現。</p><button onclick="resumeGame()">返回</button>`)}
+function journal(){modal(`<h2>人物與機緣</h2>${seals[p.seal]?'<div class="memory"><i>'+seals[p.seal].mark+'</i><div><b>心印 · '+seals[p.seal].name+'</b><small>'+seals[p.seal].desc+'</small></div></div>':''}<p>${routes[p.route].name} · ${realms[p.realm]} · ${ageText()}</p><p>體質：${p.trait?TRAITS[p.trait].name:'凡體'}</p><p>${p.trait?TRAITS[p.trait].desc:'尚未覺醒特殊體質。'}</p><h3>宗門歸屬：${p.affiliation?FACTIONS[p.affiliation].name:'散修'} · ${rankTitle()}</h3><h3>青雲宗關係</h3><p>${p.sectWanted?'通緝 '+p.sectWanted+' 級':p.route==='demon'?'天生敵對':'中立'} · 擊殺宗門修士 ${p.sectKills||0}</p><h3>出身劇情</h3><p>${STORIES[p.route].title} · ${p.story.chapter}/${STORIES[p.route].chapters.length}</p><button onclick="storyBook()">查看劇情簿</button><h3>血脈與法器</h3><p>${p.bloodline?BLOODLINES[p.bloodline].name+' · '+BLOODLINES[p.bloodline].desc:'凡人血脈'} · 帝兵碎片 ${p.fragments}/3</p><p>法器：${artifactName()} · 傷害 ×${artifactPower().toFixed(2)}</p><button onclick="forgeArtifact()">3枚帝兵碎片重鑄本系帝兵（元嬰解鎖）</button><h3>已得傳承</h3>${p.legacies.length?p.legacies.map(k=>'<p>'+LEGACIES[k].name+'：'+LEGACIES[k].desc+'</p>').join(''):'<p>尚未獲得傳承</p>'}<h3>武技與秘境</h3><button onclick="gearMenu()">裝備與戰利品</button>${skillSummary()}<p>已通關 ${Object.keys(p.bossClears).length}/9 座首領秘境。</p><h3>探索紀錄 ${p.secrets.filter(q=>q.claimed).length}/${p.secrets.length}</h3><p>${p.discoveries.map(v=>v.replace('cave-','')).join('、')||'尚無紀錄'}</p><p>隱藏機緣多在各區偏遠角落，接近時才顯現。</p><button onclick="resumeGame()">返回</button>`)}
 function questBuilding(){return buildings.find(b=>b.type==='quest'&&zoneAt(b.x,b.y).id===({genius:'sect',common:'town',demon:'forest'}[p.route]))}
 function questReady(){const q=QUESTS[p.route];return ['herbs','sold','beasts','humans'].every(k=>p.quest[k]>=(q[k]||0))}
 function questMenu(){const b=questBuilding();if(!b||edgeDistance(b)>45){say('請前往 '+(b?.name||'任務NPC')+' 接取出身任務。');return}const q=QUESTS[p.route],v=p.quest;modal(`<h2>${q.title}</h2><p>${q.desc}。獎勵：${q.reward} 靈石及2份乾糧。</p><p>${['herbs','sold','beasts','humans'].filter(k=>q[k]).map(k=>({herbs:'採藥',sold:'販售',beasts:'妖獸',humans:'修士'}[k])+': '+Math.min(v[k],q[k])+'/'+q[k]).join('　')}</p>${v.claimed?'<p>此生已完成試煉。</p>':v.accepted?'<button onclick="claimQuest()">領取任務獎勵</button>':'<button onclick="acceptQuest()">接受任務</button>'}<p>提示：各地偏遠角落可能藏有古老傳承，仔細尋找微光。</p><button onclick="resumeGame()">返回</button>`)}
@@ -362,9 +452,10 @@ e.wind=0;if(e.relicUnit&&p.anomaly?.active){if(dist(e,p.anomaly)>18)pursue(e,dt,
 }return true}
 function pressure(diff){return diff>=0?[1,.35,.10,.03,.01][Math.min(4,diff)]:[1,1.35,1.8,2.5,4][Math.min(4,-diff)]}
 function incoming(diff){return diff>=0?[1,1.5,2.5,4,6][Math.min(4,diff)]:[1,.7,.45,.25,.1][Math.min(4,-diff)]}
-function strike(e,base){petTarget=e;p.combatLock=5;endStealth('主動攻擊，隱息解除。');if(factionId(e)){e.state='pursuit';e.wind=0}if(e.human&&e.state!=='pursuit'&&e.state!=='hostile'){e.state=e.evil?'pursuit':'hostile';e.wind=0}const d=(e.realm??p.realm)-p.realm,crit=Math.random()<.12,amount=Math.max(.1,base*pressure(d)*(e.def||1))*(crit?1.5:1);
-if(crit){impactFX(e.x,e.y,'#ffbe53',18);if(!still.matches){battleShake=Math.max(battleShake,.18);hitStop=performance.now()+48}}e.hp-=amount;e.hit=.15;impactFX(e.x,e.y,p.weapon==='bow'?'#ffe2a0':p.weapon==='book'?'#a9c5ff':'#c5fff0',8);playSfx('impact');damageTexts.push({x:e.x,y:e.y-14,crit,text:(crit?'暴擊 ':'')+Math.round(amount*10)/10+(d>0?' 壓制':''),color:crit?'#ffbd53':d>0?'#c8c0e2':'#fff0a2',life:.7});if(damageTexts.length>50)damageTexts.shift()}
-function hurt(base,realm){if(p.flight.active)landFlight('受擊，御劍中斷。');endStealth('受到攻擊，隱息解除。');p.combatLock=5;const d=realm-p.realm,amount=base*incoming(d)*(p.manuals.includes('body')?.8:1)*traitBonus('def')*legacyBonus('def')*gearBonus('def')*(p.craft.buffs.guard>0?.75:1);const reduced=companionProtect(amount,realm);p.hp-=reduced;impactFX(p.x,p.y,'#ffb28b',12);battleShake=Math.max(battleShake,.13);playerHit=.24;playSfx('hurt');damageTexts.push({x:p.x,y:p.y-16,text:'-'+Math.ceil(reduced),color:'#ff8c83',life:.7});if(p.hp<=0){die();return false}return true}
+function strike(e,base){petTarget=e;p.combatLock=5;endStealth('主動攻擊，隱息解除。');if(factionId(e)){e.state='pursuit';e.wind=0}if(e.human&&e.state!=='pursuit'&&e.state!=='hostile'){e.state=e.evil?'pursuit':'hostile';e.wind=0}const d=(e.realm??p.realm)-p.realm,counter=shadowStep.riposte>0,crit=counter||Math.random()<(p.seal===1?.16:.12),amount=Math.max(.1,base*pressure(d)*(e.def||1))*(crit?1.5:1);
+if(counter){shadowStep.riposte=0;stepLabel()}
+if(crit){impactFX(e.x,e.y,'#ffbe53',18);if(!still.matches){battleShake=Math.max(battleShake,.18);hitStop=performance.now()+48}}e.hp-=amount;e.hit=.15;impactFX(e.x,e.y,p.weapon==='bow'?'#ffe2a0':p.weapon==='book'?'#a9c5ff':'#c5fff0',8);playSfx('impact');damageTexts.push({x:e.x,y:e.y-14,crit,text:(counter?'反擊 ':crit?'暴擊 ':'')+Math.round(amount*10)/10+(d>0?' 壓制':''),color:crit?'#ffbd53':d>0?'#c8c0e2':'#fff0a2',life:.7});if(damageTexts.length>50)damageTexts.shift()}
+function hurt(base,realm,indirect=false){if(!indirect&&deflect())return true;if(p.flight.active)landFlight('受擊，御劍中斷。');endStealth('受到攻擊，隱息解除。');p.combatLock=5;const d=realm-p.realm,amount=base*incoming(d)*(p.manuals.includes('body')?.8:1)*traitBonus('def')*legacyBonus('def')*gearBonus('def')*(p.craft.buffs.guard>0?.75:1);const reduced=companionProtect(amount,realm);p.hp-=reduced;impactFX(p.x,p.y,'#ffb28b',12);battleShake=Math.max(battleShake,.13);playerHit=.24;playSfx('hurt');damageTexts.push({x:p.x,y:p.y-16,text:'-'+Math.ceil(reduced),color:'#ff8c83',life:.7});if(p.hp<=0){die();return false}return true}
 function ageText(){return p.age+'歲 '+Math.floor(p.ageDays%365)+'日'}
 function hungerRate(){return [30,30,18,3,0,0,0,0,0,0][p.realm]*traitBonus('hunger')*(p.journey?.stamps.length >= 3 ? .9 : 1)}
 function hungerCost(days){return Math.max(0,days-p.biguDays)*hungerRate()}
@@ -377,13 +468,13 @@ function takeBigu(){if(p.realm<2){say('需達築基境界才能服用辟穀丹�
 function income(){return Math.floor(Object.keys(industryDefs).reduce((sum,k)=>sum+p.industries[k]*industryDefs[k].income,0)*legacyBonus('income'))}let hudBuilt=false;
 function hudText(id,v){const el=$(id),t=String(v);if(el.textContent!==t)el.textContent=t}
 function hudBar(id,v){const el=$(id),w=clamp(Number.isFinite(v)?v:0,0,100).toFixed(1)+'%';if(el.style.width!==w)el.style.width=w}
-function hud(){if(!p)return;initHud();if($('face').dataset.route!==p.route){$('face').innerHTML=portrait(p.route,'mini-face',true);$('face').dataset.route=p.route}const r=routes[p.route],z=p.dungeon?zones.find(z=>z.id===p.dungeon.id):zoneAt(p.x,p.y),hp=maxhp(),n=need();hudText('storyBook','劇情／任務 '+p.story.chapter+'/'+STORIES[p.route].chapters.length);hudText('hudMark',p.route==='genius'?'道':p.route==='common'?'凡':'魔');hudText('hudIdentity',r.name+' · '+realms[p.realm]);hudText('hudRegion',p.dungeon?BOSSES[p.dungeon.id].name+' · 秘境':z.name+' · '+(z.id==='sect'&&(p.route==='demon'||p.sectWanted)?'敵對':z.safe?'安全':'野外'));hudText('hudHP',Math.max(0,Math.ceil(p.hp))+'/'+hp);hudBar('hudHPBar',100*p.hp/hp);hudText('hudXP',Math.floor(p.xp)+'/'+n);hudBar('hudXPBar',100*p.xp/n);hudText('hudFood',p.realm>=4?'辟穀':p.biguDays>0?'辟穀 '+p.biguDays.toFixed(1)+'日':Math.ceil(p.hunger)+'/100');hudBar('hudFoodBar',p.realm>=4||p.biguDays>0?100:p.hunger);hudText('hudLife',p.age+' / '+LIFE[p.realm]+'歲');hudBar('hudLifeBar',p.ageDays/(LIFE[p.realm]*365)*100);hudText('hudMoney',p.money);hudText('hudHerb',p.herb);hudText('hudSpecial',p.route==='demon'?'魂魄 '+p.souls:p.route==='common'?'收益 '+income()+'/10秒':'根骨 '+r.root);hudText('hudKills','擊敗 '+p.kills);hudText('hudSpirit',p.realm===0?'尚未凝氣':Math.floor(p.spirit)+'/'+maxSpirit());hudBar('hudSpiritBar',maxSpirit()?p.spirit/maxSpirit()*100:0);hudText('hudWeapon',weapons[p.weapon].name+' Lv.'+p.weaponLevels[p.weapon]);hudText('hudReturn',used[p.realm]?'回溯已用':'回溯 1次');hudText('hudFaction',p.trial?'天劫 '+p.trial.done+'/'+p.trial.total:p.sectWanted?'通緝 '+p.sectWanted+'級':p.route==='demon'?'正道敵對':p.affiliation?FACTIONS[p.affiliation].name:'散修');$('hudFaction').classList.toggle('hud-danger',!!p.trial||p.sectWanted>0||p.route==='demon');$('breakthrough').disabled=p.realm>=9||!!p.trial||!!p.dungeon;updateCombatBar();$('breakthrough').style.opacity=p.xp<need()?'.65':'1';hudText('routeAction',p.route==='genius'?'宗門補給':p.route==='common'?'經營產業':'魔道引敵');hudText('cultivate',p.actionCd>0?'調息中':p.route==='demon'?'煉化魂魄':p.realm>=4?'閉關':'修煉');hudText('attackStick',weapons[p.weapon].icon);hudText('attackLabel',p.weapon==='sword'?'揮劍 · 180°':p.weapon==='bow'?'射箭 · 遠程':'引雷 · 範圍');$('attackJoy').setAttribute('aria-label',weapons[p.weapon].name+'攻擊搖桿')}
+function hud(){if(!p)return;stepLabel();initHud();if($('face').dataset.route!==p.route){$('face').innerHTML=portrait(p.route,'mini-face',true);$('face').dataset.route=p.route}const r=routes[p.route],z=p.dungeon?zones.find(z=>z.id===p.dungeon.id):zoneAt(p.x,p.y),hp=maxhp(),n=need();hudText('storyBook','劇情／任務 '+p.story.chapter+'/'+STORIES[p.route].chapters.length);hudText('hudMark',p.route==='genius'?'道':p.route==='common'?'凡':'魔');hudText('hudIdentity',r.name+' · '+realms[p.realm]);hudText('hudRegion',p.dungeon?BOSSES[p.dungeon.id].name+' · 秘境':z.name+' · '+(z.id==='sect'&&(p.route==='demon'||p.sectWanted)?'敵對':z.safe?'安全':'野外'));hudText('hudHP',Math.max(0,Math.ceil(p.hp))+'/'+hp);hudBar('hudHPBar',100*p.hp/hp);hudText('hudXP',Math.floor(p.xp)+'/'+n);hudBar('hudXPBar',100*p.xp/n);hudText('hudFood',p.realm>=4?'辟穀':p.biguDays>0?'辟穀 '+p.biguDays.toFixed(1)+'日':Math.ceil(p.hunger)+'/100');hudBar('hudFoodBar',p.realm>=4||p.biguDays>0?100:p.hunger);hudText('hudLife',p.age+' / '+LIFE[p.realm]+'歲');hudBar('hudLifeBar',p.ageDays/(LIFE[p.realm]*365)*100);hudText('hudMoney',p.money);hudText('hudHerb',p.herb);hudText('hudSpecial',p.route==='demon'?'魂魄 '+p.souls:p.route==='common'?'收益 '+income()+'/10秒':'根骨 '+r.root);hudText('hudKills','擊敗 '+p.kills);hudText('hudSpirit',p.realm===0?'尚未凝氣':Math.floor(p.spirit)+'/'+maxSpirit());hudBar('hudSpiritBar',maxSpirit()?p.spirit/maxSpirit()*100:0);hudText('hudWeapon',weapons[p.weapon].name+' Lv.'+p.weaponLevels[p.weapon]);hudText('hudReturn',used[p.realm]?'回溯已用':'回溯 1次');hudText('hudFaction',p.trial?'天劫 '+p.trial.done+'/'+p.trial.total:p.sectWanted?'通緝 '+p.sectWanted+'級':p.route==='demon'?'正道敵對':p.affiliation?FACTIONS[p.affiliation].name:'散修');$('hudFaction').classList.toggle('hud-danger',!!p.trial||p.sectWanted>0||p.route==='demon');$('breakthrough').disabled=p.realm>=9||!!p.trial||!!p.dungeon;updateCombatBar();$('breakthrough').style.opacity=p.xp<need()?'.65':'1';hudText('routeAction',p.route==='genius'?'宗門補給':p.route==='common'?'經營產業':'魔道引敵');hudText('cultivate',p.actionCd>0?'調息中':p.route==='demon'?'煉化魂魄':p.realm>=4?'閉關':'修煉');hudText('attackStick',weapons[p.weapon].icon);hudText('attackLabel',p.weapon==='sword'?'揮劍 · 180°':p.weapon==='bow'?'射箭 · 遠程':'引雷 · 範圍');$('attackJoy').setAttribute('aria-label',weapons[p.weapon].name+'攻擊搖桿')}
 function inSlash(e,angle){const dx=e.x-p.x,dy=e.y-p.y;return Math.hypot(dx,dy)<=34&&(dx*Math.cos(angle)+dy*Math.sin(angle)>=-1e-8)}
 function weaponDamage(){return artifactPower()*(weapons[p.weapon].damage+(p.weaponLevels[p.weapon]-1)*12+p.manuals.reduce((n,k)=>n+(manuals[k].type===p.weapon?manuals[k].bonus:0),0))*POWER[p.realm]*traitBonus('damage')*legacyBonus('damage')*gearBonus('damage')*(p.craft.buffs.attack>0?1.25:1)}
 function collectKills(){if(p.dungeon){finishRoom();return}for(let i=enemies.length-1;i>=0;i--){let e=enemies[i];if(e.hp<=0){deathFX(e);enemies.splice(i,1);p.kills++;if(p.quest.accepted&&!p.quest.claimed)p.quest[e.human?'humans':'beasts']++;const rank=e.realm??0,cash=Math.round(5*Math.pow(1.6,rank)+(e.hunter?5:0));p.money+=cash;if(p.route==='demon'&&e.human){const n=e.hunter?2:1;p.souls+=n;p.soulRanks[rank]+=n;p.karma++;say('收取 '+realms[rank]+'魂魄 ×'+n+'，靈石 +'+cash)}else if(!e.human){p.food.meat++;say('擊敗'+e.kind+'，獸肉 +1，靈石 +'+cash)}else say('擊敗'+e.kind+'，靈石 +'+cash);p.hp=Math.min(maxhp(),p.hp+maxhp()*.02);if(e.caveGuard){const c=p.caves.find(c=>c.id===e.caveGuard);if(c){c.stage='soul';say('守護者已敗，殘魂甦醒。')}}factionKill(e)}}}
 function attack(angle=facing){if((p&&attackLocked(p))||p?.flight?.active||queuedArt||paused||!p||p.hp<=0||p.cd>0||p.dungeon?.won||(!p.dungeon&&zoneAt(p.x,p.y).safe&&!enemies.some(e=>canHit(e)&&dist(p,e)<125)))return;endStealth('主動攻擊，隱息解除。');const w=p.weapon,damage=weaponDamage();p.combatLock=5;p.cd=weapons[w].cd;playSfx(w);flash=.20;slashAngle=angle;facing=angle;if(w==='sword'){for(const e of combatTargets())if(canHit(e)&&inSlash(e,angle))strike(e,damage)}else if(w==='bow'){arrows.push({x:p.x+Math.cos(angle)*8,y:p.y+Math.sin(angle)*8,vx:Math.cos(angle)*180,vy:Math.sin(angle)*180,life:.64,damage,zone:combatZone()})}else{let target={x:clamp(p.x+Math.cos(angle)*62,8,WORLD_W-8),y:clamp(p.y+Math.sin(angle)*62,8,WORLD_H-8)};const candidates=combatTargets().filter(e=>{const d=dist(p,e),a=Math.atan2(e.y-p.y,e.x-p.x);return canHit(e)&&d<=105&&Math.cos(a-angle)>.90}).sort((a,b)=>dist(p,a)-dist(p,b));if(candidates.length)target={x:candidates[0].x,y:candidates[0].y};lightning={...target,life:.28};for(const e of combatTargets())if(canHit(e)&&dist(e,target)<=25)strike(e,damage)}collectKills();hud()}
 function updateEffects(dt){if(lightning){lightning.life-=dt;if(lightning.life<=0)lightning=null}for(let i=arrows.length-1;i>=0;i--){const a=arrows[i];a.life-=dt;const x=a.x,y=a.y;a.x+=a.vx*dt;a.y+=a.vy*dt;if(combatBlocked(a.x,a.y,2)||combatZone()!==a.zone||!p.dungeon&&zoneAt(a.x,a.y).id!==a.zone){arrows.splice(i,1);continue}const enemy=combatTargets().find(e=>{if(!canHit(e)||!p.dungeon&&e.zone!==a.zone)return false;let dx=a.x-x,dy=a.y-y,t=clamp(((e.x-x)*dx+(e.y-y)*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(e.x-x-t*dx,e.y-y-t*dy)<9});if(enemy){if(a.artKey)creditArt(a.artKey,a.artSerial);strike(enemy,a.damage);arrows.splice(i,1);collectKills();hud()}else if(a.life<=0||a.x<0||a.x>WORLD_W||a.y<0||a.y>WORLD_H)arrows.splice(i,1)}}
-function interact(){if(paused||!p)return;if(p.flight.active){say('請先降落再互動。');return}if(sectInteract())return;if(p.dungeon){dungeonRoomMenu();return}if(nearPortal()){portalMenu(nearPortal().id);return}if(p.trial){say('天劫進行中，請走位。');return}if(atHome()&&dist(p,HOME_POINT)<25){homeMenu();return}if(storyInteract())return;if(rivalInteract())return;if(adventureInteract())return;const nearby=enemies.filter(e=>e.human&&dist(e,p)<42&&e.zone===zoneAt(p.x,p.y).id).sort((a,b)=>dist(a,p)-dist(b,p))[0];if(nearby){if(threat(nearby))endStealth('主動接觸敵人，隱息解除。');talkWanderer(nearby);return}const q=p.secrets.filter(q=>!q.claimed&&q.zone===zoneAt(p.x,p.y).id&&dist(p,q)<=35).sort((a,b)=>dist(p,a)-dist(p,b))[0];if(q){awardSecret(q);return}let h=herbs.filter(h=>dist(h,p)<25).sort((a,b)=>dist(a,p)-dist(b,p))[0];if(h){herbs.splice(herbs.indexOf(h),1);const n=p.legacies.includes('herb')?2:1;p.herb+=n;if(p.quest.accepted&&!p.quest.claimed)p.quest.herbs+=n;say('採得 '+n+' 株靈藥。');hud();return}
+function interact(){if(paused||!p)return;if(p.flight.active){say('請先降落再互動。');return}if(reunionReady()&&p.rivals.companion!==previousPupil().id){reunionTalk();return}if(sectInteract())return;if(p.dungeon){dungeonRoomMenu();return}if(nearPortal()){portalMenu(nearPortal().id);return}if(p.trial){say('天劫進行中，請走位。');return}if(atHome()&&dist(p,HOME_POINT)<25){homeMenu();return}if(storyInteract())return;if(rivalInteract())return;if(adventureInteract())return;const nearby=enemies.filter(e=>e.human&&dist(e,p)<42&&e.zone===zoneAt(p.x,p.y).id).sort((a,b)=>dist(a,p)-dist(b,p))[0];if(nearby){if(threat(nearby))endStealth('主動接觸敵人，隱息解除。');talkWanderer(nearby);return}const q=p.secrets.filter(q=>!q.claimed&&q.zone===zoneAt(p.x,p.y).id&&dist(p,q)<=35).sort((a,b)=>dist(p,a)-dist(p,b))[0];if(q){awardSecret(q);return}let h=herbs.filter(h=>dist(h,p)<25).sort((a,b)=>dist(a,p)-dist(b,p))[0];if(h){herbs.splice(herbs.indexOf(h),1);const n=p.legacies.includes('herb')?2:1;p.herb+=n;if(p.quest.accepted&&!p.quest.claimed)p.quest.herbs+=n;say('採得 '+n+' 株靈藥。');hud();return}
 const b=buildings.filter(b=>zoneAt(b.x+b.w/2,b.y+b.h/2).id===zoneAt(p.x,p.y).id&&edgeDistance(b)<45).sort((a,b)=>edgeDistance(a)-edgeDistance(b))[0];if(!b){say('靠近藥草、NPC、建築或機緣微光再互動。');return}
 if(NPC_NAMES[b.type]){talkBuilding(buildings.indexOf(b));return}useBuilding(b)}
 function useBuilding(b){if(!b||edgeDistance(b)>45)return;if(zoneAt(b.x,b.y).id==='sect'&&(p.route==='demon'||p.sectWanted>0)){say('青雲宗拒絕敵對修士使用設施。');return}if(b.type==='gate')say('極惡淵已開放，沿東方道路前往。深處至少金丹境界。');else if(b.type==='trial')breakthrough();else if(b.type==='quest'){if(b===questBuilding())questMenu();else modal('<h2>行腳修士</h2><p>道友，各地造化多藏於偏遠之地，萬妖山脈北部尤其危險。</p><button onclick="resumeGame()">告辭</button>')}else if(b.type==='business'){if(p.route==='common')business();else say('產業經營為平民專屬。')}else if(b.type==='shop')shop();else if(b.type==='weapon')weaponShop();else if(b.type==='manual')manualShop();else if(b.type==='food')foodMenu();else if(b.type==='sect'&&p.route==='genius')routeAction();else if(b.type==='village'){const cost=5;if(p.money<cost){say('休息需要5靈石。');return}p.money-=cost;p.hp=maxhp();say('休息完畢，氣血恢復，花費5靈石。');hud()}else if(b.type==='cave'){const id='cave-'+b.name;if(p.discoveries.includes(id)){say('此洞府的造化已被你取走。');return}p.discoveries.push(id);p.money+=30;if(p.route!=='demon')p.xp+=15;say('洞府機緣：靈石 +30'+(p.route==='demon'?'':'，修為 +15'));hud()}else say('此地只接待宗門弟子。')}
@@ -402,8 +493,14 @@ function startRobbery(e){if(!e||!e.evil||!['idle','demand'].includes(e.state))re
 function payRobber(){const e=pendingRobbery();if(!e)return;const fee=robberyPrice(e);if(p.money<fee){say('靈石不足，邪修不肯放行。');return}p.money-=fee;e.state='paid';e.wind=0;e.cd=0;hud();persistLife();resumeGame();say('邪修收下 '+fee+' 靈石，讓開道路。')}
 function refuseRobber(){const e=pendingRobbery();if(!e)return;e.state='pursuit';e.wind=0;e.cd=.25;persistLife();resumeGame();say('邪修大怒！即使逃入安全區也不會放過你。')}
 function canHit(e){if(p.dungeon)return combatTargets().includes(e)&&e.hp>0;const z=zoneAt(p.x,p.y);return e.zone===z.id&&(!z.safe||e.state==='pursuit'||sectHostile(e))}
+function trainingYield(raw){
+  const value=Math.max(1,raw)+(p.trainingRemainder||0);
+  const whole=Math.floor(value+1e-8);
+  p.trainingRemainder=Math.max(0,value-whole);
+  return whole
+}
 function cultivate(){if(p?.flight?.active){say('請先降落再修煉。');return}if(paused||!p||p.trial||p.dungeon)return;if(p.actionCd>0){say('正在調息，請稍候 '+Math.ceil(p.actionCd)+' 秒。');return}const days=DAYS[p.realm],required=hungerCost(days);if(p.route==='demon'&&!p.souls){say('沒有魂魄，先擊敗修士。');return}if(required>p.hunger&&p.autoFood&&required<=100&&p.hunger+foodValue()>=required)autoEat(required);if(required>p.hunger){say('食物不足以完成本次修行，請先進食或使用辟穀丹。');return}const efficiency=p.hunger<20?.5:p.hunger<50?.8:1;
-if(p.route==='demon'){if(!p.souls){say('沒有魂魄，先擊敗修士。');return}let left=5,gain=0,n=0;if(!advanceTime(days))return;for(let rank=0;rank<p.soulRanks.length&&left>0;rank++){const count=Math.min(left,p.soulRanks[rank]);p.soulRanks[rank]-=count;left-=count;n+=count;gain+=count*SOUL_XP[rank]}p.souls-=n;p.xp+=Math.max(1,Math.floor(gain*efficiency*traitBonus('soul')*legacyBonus('soul')));p.actionCd=1.5;say('煉化 '+n+' 魂魄，修為 +'+Math.max(1,Math.floor(gain*efficiency*traitBonus('soul')*legacyBonus('soul')))+'（'+TRAIN_TEXT[p.realm]+'）')}else{if(!advanceTime(days))return;const n=Math.max(1,Math.floor((p.route==='genius'?Math.max(10,need()/12):Math.max(2,need()/40))*efficiency*traitBonus('training')*legacyBonus('training')*(atHome()?1+.15*p.craft.home.array:1)));p.xp+=n;p.actionCd=2;say((p.realm>=4?'閉關':'修煉')+TRAIN_TEXT[p.realm]+'，修為 +'+n)}hud()}
+if(p.route==='demon'){if(!p.souls){say('沒有魂魄，先擊敗修士。');return}let left=5,gain=0,n=0;if(!advanceTime(days))return;for(let rank=0;rank<p.soulRanks.length&&left>0;rank++){const count=Math.min(left,p.soulRanks[rank]);p.soulRanks[rank]-=count;left-=count;n+=count;gain+=count*SOUL_XP[rank]}p.souls-=n;const earned=trainingYield(gain*efficiency*traitBonus('soul')*legacyBonus('soul'));p.xp+=earned;p.actionCd=1.5;say('煉化 '+n+' 魂魄，修為 +'+earned+'（'+TRAIN_TEXT[p.realm]+'）')}else{if(!advanceTime(days))return;const n=trainingYield((p.route==='genius'?Math.max(10,need()/12):Math.max(2,need()/40))*efficiency*traitBonus('training')*legacyBonus('training')*(atHome()?1+.15*p.craft.home.array:1));p.xp+=n;p.actionCd=2;say((p.realm>=4?'閉關':'修煉')+TRAIN_TEXT[p.realm]+'，修為 +'+n)}hud()}
 function routeAction(){if(paused||p.dungeon)return;if(p.route==='genius'){if(!requireNearby('sect'))return;if(p.grant===p.realm+1){say('本境界補給已領取。');return}if(p.affiliation!=='qing'||!liveFaction('qing')||p.world.sects.qing.cash<50+p.realm*25){say('宗門庫存不足或已非青雲宗弟子。');return}p.world.sects.qing.cash-=50+p.realm*25;p.grant=p.realm+1;p.money+=50+p.realm*25;p.xp+=12;say('宗門補給：修為 +12，另獲靈石。')}else if(p.route==='common'){business();return}else{if(p.actionCd>0){say('引敵冷卻中，請稍候 '+Math.ceil(p.actionCd)+' 秒。');return}const z=zoneAt(p.x,p.y);if(z.safe){say('安全區不可引敵，請到野外。');return}if(localCount(enemies,z)>=z.cap+4){say('附近敵人過多，請先擊敗敵人。');return}p.actionCd=4;let n=0;for(let i=0;i<2;i++)if(addEnemy(z,true))n++;say('魔氣外放，引來 '+n+' 名修士。')}hud()}
 function business(){if(p.route!=='common'||!requireNearby('business'))return;modal(`<h2>平民經營</h2><p>靈石 ${p.money} · 藥草 ${p.herb} · 每10秒收入 ${income()}</p><button onclick="sellHerbs()">販售所有藥草 · 每株 ${p.legacies.includes('merchant')?22:18} 靈石</button><p>坊市貨物：每件 ${p.tradePrice} 靈石，持有 ${p.tradeStock} 件。遊戲中每25秒隨機調價。</p><button onclick="trade(1)">買入貨物一件</button><button onclick="trade(-1)">賣出貨物一件</button><h3>購買產業（每種最多5間）</h3>${Object.keys(industryDefs).map(k=>{const d=industryDefs[k],n=p.industries[k];return '<button '+(n>=5?'disabled':'')+' onclick="buyIndustry(\''+k+'\')">'+d.name+' · '+(d.cost+n*Math.round(d.cost*.4))+' 靈石<br><small>持有 '+n+' 間，每10秒每間 +'+d.income+'</small></button>'}).join('')}<p class="muted">遊玩時自動收入；商店暫停及離線期間不計。</p><button onclick="resumeGame()">離開</button>`)}
 function sellHerbs(){if(p.route!=='common'||!requireNearby('business'))return;if(!p.herb){say('沒有藥草。');return}if(p.quest.accepted&&!p.quest.claimed)p.quest.sold+=p.herb;p.money+=p.herb*(p.legacies.includes('merchant')?22:18);p.herb=0;hud();business();say('藥草已售出。')}
@@ -416,10 +513,10 @@ function equipWeapon(k){if(p.dungeon||!weapons[k]||!p.weaponLevels[k]||(p.bound&
 function buyWeapon(k){if(!requireNearby('weapon')||!weapons[k]||(p.bound&&p.bound!==k)||p.weaponLevels[k]>=3)return;const lv=p.weaponLevels[k],cost=60+lv*85;if(p.money<cost){say('靈石不足。');return}p.money-=cost;p.weaponLevels[k]++;equipWeapon(k);say('已取得 '+weapons[k].name+' LV.'+p.weaponLevels[k])}
 function manualShop(){if(!requireNearby('manual'))return;modal(`<h2>武功秘笈店</h2><p>靈石 ${p.money} · 秘笈與武技購買後此生永久習得</p>${Object.keys(manuals).map(k=>{const m=manuals[k],owned=p.manuals.includes(k);return '<button '+(owned?'disabled':'')+' onclick="buyManual(\''+k+'\')">'+m.name+' · '+(owned?'已習得':m.cost+' 靈石')+'<br><small>'+(k==='body'?'受到傷害降低20%':weapons[m.type].name+'傷害 +'+m.bonus)+'</small></button>'}).join('')}${artsShopHTML()}<button onclick="resumeGame()">離開</button>`)}
 function buyManual(k){if(!requireNearby('manual')||!manuals[k]||p.manuals.includes(k))return;if(p.money<manuals[k].cost){say('靈石不足。');return}p.money-=manuals[k].cost;p.manuals.push(k);hud();manualShop();say('已習得 '+manuals[k].name)}
-function breakthrough(){if(paused||!p||p.realm>=9||p.trial||p.dungeon)return;if(p.xp<need()){say('修為不足，還需要 '+Math.ceil(need()-p.xp)+' 點。');return}let next=realms[p.realm+1];modal(`<h2>突破 ${next}</h2><p>天劫共有 ${trialWaves()} 道落雷。紅色預警圈出現後必須走位閃避；被命中會扣除氣血，魔修業力增加傷害。請在空曠處迎劫。</p><button onclick="tribulation()">迎接天劫</button><button onclick="resumeGame()">暫緩突破</button>`)}function trialWaves(){return Math.min(9,3+p.realm)}
+function breakthrough(){if(paused||!p||p.realm>=9||p.trial||p.dungeon)return;if(p.xp<need()){say('修為不足，還需要 '+Math.ceil(need()-p.xp)+' 點。');return}let next=realms[p.realm+1];modal(`<h2>突破 ${next}</h2><p>天劫共有 ${trialWaves()} 道落雷。紅色預警圈出現後必須走位閃避；被命中會扣除氣血，魔修業力增加傷害。請在空曠處迎劫。多出的修為可保留至下一境，最多為下一境的兩成。</p><button onclick="tribulation()">迎接天劫</button><button onclick="resumeGame()">暫緩突破</button>`)}function trialWaves(){return Math.min(9,3+p.realm)}
 function tribulation(){if(p?.flight?.active){say('請先降落再渡劫。');return}if(!p||p.dungeon||p.hp<=0||p.realm>=9||p.xp<need()||p.trial)return;endStealth('天劫降臨，隱息解除。');p.trial={total:trialWaves(),done:0,phase:'rest',timer:.6,x:p.x,y:p.y,radius:25,hit:0};resumeGame();showSceneCue('天劫降臨','逆天而行 · 凝神避雷','#b8d7ff',1.8);playSfx('trial');persistLife();say('天劫降臨！紅圈出現後立即閃避。')}
 function updateTrial(dt){const t=p.trial;if(!t)return true;t.timer-=dt;if(t.timer>0)return true;if(t.phase==='rest'){t.x=p.x;t.y=p.y;t.radius=Math.min(45,23+p.realm*2);t.phase='warning';playSfx('warning');t.timer=Math.max(.65,1.15-p.realm*.05);return true}if(t.phase==='warning'){playSfx('thunder');if(Math.hypot(p.x-t.x,p.y-t.y)<=t.radius+4){t.hit++;p.hp-=maxhp()*(.12+p.realm*.025)+Math.min(p.karma,25)*.55;playerHit=.24;if(p.hp<=0){die();return false}}t.phase='strike';t.timer=.22;persistLife();return true}t.done++;if(t.done>=t.total){completeTribulation();return p.hp>0}t.phase='rest';t.timer=.45;return true}
-function completeTribulation(){if(!p.trial||p.trial.done<p.trial.total||p.hp<=0)return false;const hits=p.trial.hit;p.trial=null;p.xp=0;p.realm++;p.spirit=maxSpirit();if(p.realm===9&&!p.rivals.firstEmperor)p.rivals.firstEmperor='player';arrows=[];lightning=null;damageTexts=[];enemyEffects=[];flash=0;p.hp=maxhp();const pursuing=enemies.filter(e=>e.state==='pursuit'||factionId(e)||e.caveGuard);seedWorld(false);enemies.push(...pursuing);save();hud();showSceneCue('突破 · '+realms[p.realm],'道心不滅 · 修為更進','#f3d08b',2.7,true);playSfx('breakthrough');if(p.realm===9){victoryMenu()}else say('渡劫成功！'+realms[p.realm]+'，中雷 '+hits+' 次。');return true}
+function completeTribulation(){if(!p.trial||p.trial.done<p.trial.total||p.hp<=0)return false;const hits=p.trial.hit;p.trial=null;const excess=Math.max(0,p.xp-need());p.realm++;p.xp=p.realm<9?Math.min(excess,Math.floor(need()*.2)):0;p.spirit=maxSpirit();if(p.realm===9&&!p.rivals.firstEmperor)p.rivals.firstEmperor='player';arrows=[];lightning=null;damageTexts=[];enemyEffects=[];flash=0;p.hp=maxhp();const pursuing=enemies.filter(e=>e.state==='pursuit'||factionId(e)||e.caveGuard);seedWorld(false);enemies.push(...pursuing);save();hud();showSceneCue('突破 · '+realms[p.realm],'道心不滅 · 修為更進','#f3d08b',2.7,true);playSfx('breakthrough');if(p.realm===9){victoryMenu()}else say('渡劫成功！'+realms[p.realm]+'，中雷 '+hits+' 次。');return true}
 function die(){playSfx('death');p.hp=0;persistLife();hud();modal(`<h2>身死道消</h2><p>${routes[p.route].name} · ${realms[p.realm]} · 享年 ${ageText()}</p>${used[p.realm]?' <p>本境界回溯已使用。</p>':'<button onclick="revive()">模擬觀看廣告 · 回溯境界存檔（清空食物）</button>'}<button onclick="settle()">結束此生 · 結算 ${reward(p)} 點</button><button onclick="mainMenu()">返回主選單</button>`)}function revive(){if(!p||p.hp>0||used[p.realm])return;resetRender();used[p.realm]=true;p=JSON.parse(JSON.stringify(checkpoint));p.food=emptyFood();const restoredActors=p.factionActors;delete p.factionActors;ensureAdventure(p);p.trial=null;p.sectKills=p.sectKills||0;p.sectWanted=p.sectWanted||0;p.sectVersion=1;ensureFaction(p);if(!restoredActors&&p.war.phase==='war'){p.war.phase='peace';p.war.timer=30}playerHit=0;arrows=[];lightning=null;damageTexts=[];enemyEffects=[];flash=0;currentZone=zoneAt(p.x,p.y).id;seedWorld(!restoredActors);if(restoredActors)enemies.push(...restoredActors.map(styleFemale));seedSecrets();seedCaves(p);revealFog();persistLife();resumeGame();say('逆天改命！已回到境界初期，食物已清空，回溯機會已使用。');hud()}
 let camera=null,renderDt=1/60,renderDirty=true,fogPoint=null,frameStamp=0,displayFPS=0,fpsSum=0,fpsFrames=0,canvasScale=0;const CHUNK=240,chunkCache=new Map();
 const ART_BEASTS=['rabbit','boar','wolf','fox','bear','crow','deer','snake'];
@@ -432,7 +529,7 @@ function atlasFrame(q,key,sx,sy,sw,sh,x,y,w,h){const a=artAssets[key];if(!a?.rea
 function drawBeastAsset(e){if(e.species==='bull'){drawBull(e);return true}const i=ART_BEASTS.indexOf(e.species);if(i<0||!artAssets.beasts.ready)return false;const frame=e.hit>0?5:e.wind>0||e.cast?4:e.moving?1+Math.floor(((e.phase||0)%(Math.PI*2))/(Math.PI*2)*3):e.species==='crow'?1+Math.floor(last/145)%3:0;const x=e.x,y=e.y;g.save();g.fillStyle='#17291f66';g.beginPath();g.ellipse(x,y+10,15,4,0,0,Math.PI*2);g.fill();if(e.realm>=3){g.strokeStyle='#e9c8a766';g.beginPath();g.ellipse(x,y+10,17,6,0,0,Math.PI*2);g.stroke()}g.translate(x,y);if(e.dir==='left'||!e.dir&&p.x<x)g.scale(-1,1);atlasFrame(g,'beasts',frame*64,i*48,64,48,-24,-25,48,36);g.restore();return true}
 function drawWeaponFX(row,progress,x,y,angle=0,alpha=1){if(!artAssets.combat.ready)return false;const frame=Math.min(5,Math.max(0,Math.floor(progress*6)));g.save();g.translate(x,y);g.rotate(angle);g.globalAlpha=alpha;atlasFrame(g,'combat',frame*96,row*96,96,96,-48,row===2?-76:-48,96,96);g.restore();return true}
 
-function resetRender(){hitStop=0;companionActor=null;resetBattleFX();clearQueuedArt();resetPetActor();combatVisuals=[];sceneCue=null;stepDistance=0;lightCache=null;camera=null;fogPoint=null;frameStamp=0;displayFPS=0;fpsSum=0;fpsFrames=0;renderDirty=true;factionTargets=new WeakMap()}
+function resetRender(){clearStep();hitStop=0;companionActor=null;resetBattleFX();clearQueuedArt();resetPetActor();combatVisuals=[];sceneCue=null;stepDistance=0;lightCache=null;camera=null;fogPoint=null;frameStamp=0;displayFPS=0;fpsSum=0;fpsFrames=0;renderDirty=true;factionTargets=new WeakMap()}
 function recordFrame(t){if(frameStamp>0&&t>frameStamp){const gap=t-frameStamp;if(gap<1000){fpsSum+=gap;fpsFrames++;if(fpsSum>=500){displayFPS=1000*fpsFrames/fpsSum;fpsSum=fpsFrames=0}}else fpsSum=fpsFrames=0}frameStamp=t}
 
 function updateCamera(x,y,dt){const tx=clamp(x-VIEW_W/2,0,WORLD_W-VIEW_W),ty=clamp(y-VIEW_H/2,0,WORLD_H-VIEW_H);if(!camera||!heroMoving||Math.hypot(tx-camera.x,ty-camera.y)>190){camera={x:tx,y:ty}}else{const a=1-Math.exp(-Math.max(dt,1/240)*24);camera.x+=(tx-camera.x)*a;camera.y+=(ty-camera.y)*a;if(Math.abs(tx-camera.x)<.025)camera.x=tx;if(Math.abs(ty-camera.y)<.025)camera.y=ty}return camera}
@@ -471,7 +568,11 @@ function sprite(x,y,col,hero){x=Math.round(x);y=Math.round(y);g.fillStyle='#3444
 const FOG_CELL=80,FOG_W=Math.ceil(WORLD_W/FOG_CELL),FOG_H=Math.ceil(WORLD_H/FOG_CELL);
 const BLOODLINES={dragon:{name:'真龍血脈',desc:'氣血 +30%、傷害 +15%',hp:1.3,damage:1.15},phoenix:{name:'天鳳血脈',desc:'普通修煉 +25%、承傷 -15%',training:1.25,def:.85},asura:{name:'修羅血脈',desc:'煉魂 +35%、傷害 +20%',soul:1.35,damage:1.2}};
 const ARTIFACTS={spirit:{name:'上品靈器',mult:1.25,min:1},ancient:{name:'上古聖器',mult:1.65,min:3},emperor:{name:'本系帝兵',mult:2.25,min:4}};
-function ensureAdventure(v){ensureJourney(v);ensureExpansion(v);ensureCraft(v);ensureFood(v);ensureStory(v);ensureCompanions(v);ensureRivals(v);ensureWeather(v);ensureCombat(v);if(!v.fog||typeof v.fog!=='object'||Array.isArray(v.fog))v.fog={};v.caves=v.caves||[];v.fragments=v.fragments||0;v.bloodline=v.bloodline||null;v.artifact=v.artifact||null;v.trial=v.trial||null;v.anomaly=v.anomaly||{active:false,timer:70,round:0,history:[]}}
+function ensureAdventure(v){
+ if(!Number.isInteger(v.seal)||!seals[v.seal])delete v.seal;
+ if(![1,2].includes(v.reunion))delete v.reunion;
+ v.stepCD=clamp(Number(v.stepCD)||0,0,3.4);
+ ensureJourney(v);ensureExpansion(v);ensureCraft(v);ensureFood(v);ensureStory(v);ensureCompanions(v);ensureRivals(v);ensureWeather(v);ensureCombat(v);if(!v.fog||typeof v.fog!=='object'||Array.isArray(v.fog))v.fog={};v.caves=v.caves||[];v.fragments=v.fragments||0;v.bloodline=v.bloodline||null;v.artifact=v.artifact||null;v.trial=v.trial||null;v.anomaly=v.anomaly||{active:false,timer:70,round:0,history:[]}}
 function artifactName(){if(!p.artifact)return '普通法器';const prefix={spirit:'上品靈',ancient:'上古聖',emperor:'帝'}[p.artifact],suffix={sword:'劍',bow:'弓',book:'經'}[p.weapon];return prefix+suffix}function artifactPower(){return ARTIFACTS[p.artifact]&&p.realm>=ARTIFACTS[p.artifact].min?ARTIFACTS[p.artifact].mult:1}
 function revealFog(){if(p.dungeon)return;for(const c of p.caves)if(dist(p,c)<125)c.seen=true;const ix=Math.floor(p.x/FOG_CELL),iy=Math.floor(p.y/FOG_CELL);for(let j=Math.max(0,iy-2);j<=Math.min(FOG_H-1,iy+2);j++)for(let i=Math.max(0,ix-2);i<=Math.min(FOG_W-1,ix+2);i++)if(Math.hypot((i+.5)*FOG_CELL-p.x,(j+.5)*FOG_CELL-p.y)<155)p.fog[j*FOG_W+i]=1}
 function discovered(x,y){return !!p.fog[Math.floor(y/FOG_CELL)*FOG_W+Math.floor(x/FOG_CELL)]}
@@ -490,11 +591,11 @@ function adventureInteract(){const a=p.anomaly;if(a.active&&dist(p,a)<=38){claim
 function drawAdventure(visible){for(const c of p.caves){if(!visible(c.x,c.y)||dist(p,c)>125||c.stage==='claimed')continue;g.fillStyle='#182c38';g.fillRect(c.x-10,c.y-10,20,18);g.strokeStyle='#b6a8de';g.lineWidth=2;g.strokeRect(c.x-10,c.y-10,20,18);g.fillStyle='#d4c6f7';g.font='9px sans-serif';g.textAlign='center';g.fillText(c.stage==='soul'?'上古殘魂':'神秘洞府',c.x,c.y-17)}const a=p.anomaly;if(a.active&&visible(a.x,a.y)){g.save();g.fillStyle='#e9d29455';g.fillRect(a.x-4,a.y-105,8,105);g.strokeStyle='#f5dc94';g.beginPath();g.arc(a.x,a.y,14+4*Math.sin(last*.008),0,Math.PI*2);g.stroke();g.fillStyle='#ffe2a0';g.font='10px sans-serif';g.textAlign='center';g.fillText('異寶出世',a.x,a.y-19);g.restore()}}
 function drawTrial(){const t=p.trial;if(!t)return;g.save();g.strokeStyle=t.phase==='strike'?'#e8f4ff':'#ff8a73';g.fillStyle=t.phase==='strike'?'#d6e6ff88':'#f45c4a44';if(t.phase!=='rest'){g.lineWidth=2;g.beginPath();g.arc(t.x,t.y,t.radius,0,Math.PI*2);g.fill();g.stroke();if(t.phase==='strike'){g.lineWidth=5;g.beginPath();g.moveTo(t.x-15,t.y-100);g.lineTo(t.x+7,t.y-65);g.lineTo(t.x-8,t.y-34);g.lineTo(t.x,t.y);g.stroke()}}g.restore()}
 
-function mapSVG(detail){const z=typeof detail==='string'?zones.find(z=>z.id===detail)||zoneAt(p.x,p.y):zoneAt(p.x,p.y),bx=detail?z.x:0,by=detail?z.y:0,bw=detail?z.w:WORLD_W,bh=detail?z.h:WORLD_H,scale=detail?Math.max(.85,bw/950):2.8;let h='<svg style="width:100%;height:auto;max-height:65vh;background:#111c20;border:1px solid #8b947c" viewBox="'+[bx,by,bw,bh].join(' ')+'" xmlns="http://www.w3.org/2000/svg">';const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';h+=atlasFog(bx,by,bw,bh,detail);const known={};for(const k of Object.keys(p.fog)){const n=Number(k),x=(n%FOG_W)*FOG_CELL,y=Math.floor(n/FOG_W)*FOG_CELL;if(x+FOG_CELL<bx||x>bx+bw||y+FOG_CELL<by||y>by+bh)continue;const area=zoneAt(x+40,y+40);known[area.id]={x:x+40,y:y+40};h+=rect(x,y,FOG_CELL+1,FOG_CELL+1,swatches[area.id][0]);for(const rx of ROAD_X)if(rx>=x&&rx<x+FOG_CELL)h+=rect(rx-10,y,20,FOG_CELL,'#a99b75');for(const ry of ROAD_Y)if(ry>=y&&ry<y+FOG_CELL)h+=rect(x,ry-10,FOG_CELL,20,'#a99b75')}
+function mapSVG(detail){const z=typeof detail==='string'?zones.find(z=>z.id===detail)||zoneAt(p.x,p.y):zoneAt(p.x,p.y),bx=detail?z.x:0,by=detail?z.y:0,bw=detail?z.w:WORLD_W,bh=detail?z.h:WORLD_H,scale=detail?Math.max(.85,bw/950):2.8;let h='<svg style="width:100%;height:auto;max-height:65vh;background:#111c20;border:1px solid #8b947c" viewBox="'+[bx,by,bw,bh].join(' ')+'" xmlns="http://www.w3.org/2000/svg">';const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>';h+=atlasFog(bx,by,bw,bh,detail);const known={};for(const k of Object.keys(p.fog)){const n=Number(k),x=(n%FOG_W)*FOG_CELL,y=Math.floor(n/FOG_W)*FOG_CELL;if(x+FOG_CELL<bx||x>bx+bw||y+FOG_CELL<by||y>by+bh)continue;const area=zoneAt(x+40,y+40);known[area.id]={x:x+40,y:y+40};h+=rect(x,y,FOG_CELL+1,FOG_CELL+1,swatches[area.id][0]+(detail?'':'75'));for(const rx of ROAD_X)if(rx>=x&&rx<x+FOG_CELL)h+=rect(rx-10,y,20,FOG_CELL,'#a99b75');for(const ry of ROAD_Y)if(ry>=y&&ry<y+FOG_CELL)h+=rect(x,ry-10,FOG_CELL,20,'#a99b75')}
 if(detail)for(const o of terrain){if(o.x<bx||o.x>bx+bw||o.y<by||o.y>by+bh||!discovered(o.x,o.y))continue;h+=o.kind==='tree'?'<path d="M'+o.x+' '+(o.y-13)+'l-9 17h18Z" fill="#274c37" opacity=".8"/>':rect(o.x-8,o.y-5,16,10,'#b4b0a1')}const label=(x,y,t,c,size=32)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size*scale+'" stroke="#15211f" stroke-width="'+3*scale+'" paint-order="stroke" text-anchor="middle">'+t+'</text>';if(!detail){
   for(const area of zones){
     const found=known[area.id];
-    h+='<g opacity="'+(found?1:.79)+'">'+label(area.x+area.w/2,area.y+area.h-105,area.name,found?'#ffdf89':'#eff3db',area.w<800?55:65)+'</g>';
+    h+='<g opacity="'+(found?1:.94)+'">'+label(area.x+area.w/2,area.y+area.h-73,area.name,found?'#ffdf89':'#fff9e5',area.w<800?60:67)+'</g>';
   }
   h+=atlasMarks(6,false);
   return h+'<circle cx="'+p.x+'" cy="'+p.y+'" r="104" fill="#ffe69c33" stroke="#ffe69c" stroke-width="12"/><circle cx="'+p.x+'" cy="'+p.y+'" r="52" fill="#ffe69c" stroke="#14211d" stroke-width="15"/></svg>';
@@ -528,6 +629,7 @@ function ensureJourney(v){
   const j=v.journey, stamps=Array.isArray(j?.stamps)?j.stamps:[];
   v.journey={stamps:zones.filter(z=>stamps.includes(z.id)).map(z=>z.id),target:null};
   const t=j?.target;
+  if(t?.kind==='pupil')v.journey.target={kind:'pupil'};
   if(t?.kind==='story')v.journey.target={kind:'story'};
   if(t?.kind==='stone'&&zones.some(z=>z.id===t.id))v.journey.target={kind:'stone',id:t.id};
   if(t?.kind==='pin'&&Number.isFinite(t.x)&&Number.isFinite(t.y)&&t.x>=8&&t.x<=WORLD_W-8&&t.y>=8&&t.y<=WORLD_H-8)
@@ -536,6 +638,12 @@ function ensureJourney(v){
 function destination(){
   const t=p.journey.target;
   if(!t)return null;
+  if(t.kind==='pupil'){
+    const a=previousPupil();
+    if(!a?.alive||a.mission||p.reunion)return null;
+    if(p.rivals.companion===a.id)return {x:p.x,y:p.y,name:a.name,radius:32};
+    return {x:a.x,y:a.y,name:a.name,radius:32}
+  }
   if(t.kind==='story'){
     const n=storyNPC();
     return n&&{x:n.x,y:n.y,name:n.npc,radius:34};
@@ -553,7 +661,7 @@ function trackJourney(kind,id){
 function tickJourney(){
   if(p.dungeon||p.trial||p.hp<=0)return;
   const j=p.journey,z=zoneAt(p.x,p.y);
-  const story=j.target?.kind==='story',target=destination();
+  const story=['story','pupil'].includes(j.target?.kind),target=destination();
   if(j.target&&(!target||dist(p,target)<=target.radius)){
     j.target=null;
     if(target)say('已抵達'+target.name+(story?'，按互動對話。':'。'));
@@ -587,17 +695,7 @@ function drawStones(visible){
     outlineText(s.name+(lit?'':' · 靠近拓印'),0,-34,ink,9,true);g.restore();
   }
 }
-function drawCompass(cx,cy){
-  const d=destination();if(!d||p.trial)return;
-  const x=p.x-cx,y=p.y-cy,a=Math.atan2(d.y-p.y,d.x-p.x);
-  const r=Math.min(44,Math.max(0,dist(p,d)-6));
-  g.save();g.translate(x+r*Math.cos(a),y+r*Math.sin(a));g.rotate(a);
-  g.beginPath();g.moveTo(6,0);g.lineTo(-5,5);g.lineTo(-2,0);g.lineTo(-5,-5);g.closePath();
-  g.strokeStyle='#122722';g.lineWidth=2;g.stroke();g.fillStyle='#83ffdf';g.fill();g.restore();
-  g.save();g.fillStyle='#102622ed';g.fillRect(VIEW_W/2-50,6,108,18);
-  outlineText(d.name+' · '+Math.ceil(dist(p,d))+' 步',VIEW_W/2+4,18,'#a3ffe3',9,true);
-  g.restore();
-}
+
 // 霧中只有裝飾山紋和疆界，不提前揭露建築、人物或機緣。
 function atlasFog(x,y,w,h,detail){
   const unit=Math.min(w,h)/480;
@@ -639,7 +737,7 @@ function pinMap(event){
     const px=Math.round(x+r*Math.cos(k*Math.PI/12)),py=Math.round(y+r*Math.sin(k*Math.PI/12));
     if(blocked(px,py,8))continue;
     p.journey.target={kind:'pin',x:px,y:py};
-    say('標記落在（'+px+'，'+py+'）· 箭頭指向目的地，沿途請自行繞障。');
+    say('標記落在（'+px+'，'+py+'）· 沿青色光點前進。');
     persistLife();resumeGame();return;
   }
   say('此處無法落腳，請點選附近空地。');
@@ -673,7 +771,7 @@ function showWorldMap(detail=0){
   modal(`<div class="atlas"><h2>${view?view.name+' · 詳圖':'天下輿圖'}</h2>
     <p>身在${here.name}　探索 ${pct}%　足跡 ${Object.keys(counts).length}/13 境</p>
     ${mapSVG(view?.id||0)}
-    <p>輕點地圖標記目的地。箭頭只指方向，請自行繞障。</p>
+    <p>點地圖設目的地，跟隨青色光點繞過地形。步數為直線距離。</p>
     ${d?`<button class="atlas-active" onclick="trackJourney('clear')">取消指引 · ${d.name}　${Math.ceil(dist(p,d))} 步</button>`:''}
     <div class="quick-grid">
       <button onclick="showWorldMap(${view?0:"'"+here.id+"'"})">${view?'天下全圖':'所在區域詳圖'}</button>
@@ -681,6 +779,7 @@ function showWorldMap(detail=0){
       ${npc?`<button onclick="trackJourney('story')">主線 · ${npc.npc}</button>`:''}
       ${next?`<button onclick="trackJourney('stone','${next.id}')">尋碑 · ${stoneAt(next.id).name}</button>`:''}
     </div>
+    ${previousPupil()?.alive&&!p.reunion?bondPanel():''}
     <button class="lens" onclick="toggleLens()">切換至${config.wideView?'近景 · 看清角色':'遠景 · 擴大視野'}</button>
     <details><summary>輿圖圖例</summary>● 位置　■ 建築　金菱 未拓碑　青菱 已拓碑　◎ 首領　！ 主線　◇ 洞府／天驕　✦ 異寶　⚔ 戰場　⚑ 宗門　◆ 領地　全圖顯示各地風貌。詳圖山紋為迷霧，建築與人物需探索後才會出現。</details>
     <h3>各境探索度</h3><div class="quick-grid">${zones.filter(z=>counts[z.id]).map(z=>`<button onclick="showWorldMap('${z.id}')">${z.name} · ${Math.floor(counts[z.id]*FOG_CELL**2*100/(z.w*z.h))}%</button>`).join('')}</div>
@@ -716,9 +815,11 @@ function persistLife(){if(!activeLife||!p||!checkpoint)return false;const ok=sto
 
 function newGameRequest(){chosenTrait='';const life=readLife();if(life&&(life.player.hp<=0||life.player.realm===9)){loadLife();return}if(life){modal('<h2>開始新的一世？</h2><p>選擇新角色後將覆蓋現有存檔，無法復原。</p><button onclick="startScreen()">確認，選擇出身</button><button onclick="mainMenu()">取消</button>')}else startScreen()}
 function abandonLife(){activeLife=false;if(!storageWrite(SAVE_KEY,{version:1,lineage,ended:true})){activeLife=true;say(storageError);return}chosenTrait='';p=null;checkpoint=null;mainMenu()}
-function victoryMenu(){modal(`<h2>證道成帝！</h2><p>${routes[p.route].name} · 享年 ${ageText()} · 擊敗 ${p.kills} 名敵人</p><p>你走完了這一世的修行。</p><h3>帝路紀錄</h3><p>${p.rivals.firstEmperor==='player'?'你是這一世首位成帝者。':(p.rivals.people.find(a=>a.id===p.rivals.firstEmperor)?.name||'無名修士')+'曾先一步證道，你亦走出了自己的帝路。'}</p><h3>此生道心</h3><p>${storyEpilogue()}</p><button onclick="settle()">成帝輪迴 · 結算 ${reward(p)} 點</button><button onclick="mainMenu()">返回主選單</button>`)}
+function victoryMenu(){modal(`<h2>證道成帝！</h2><div class="glass"><canvas id="moon" width="720" height="374"></canvas></div><p class="echo-verse">第 ${lineage.count+1} 世　·　山河為證，萬象歸心</p><p>${routes[p.route].name} · ${ageText()} · 擊敗 ${p.kills} 名敵人</p><p>行旅碑 ${p.journey.stamps.length} / 13　·　秘境 ${Object.values(p.bossClears||{}).filter(Boolean).length} / 13</p>
+${seals[p.seal]?'<p>「'+seals[p.seal].name+'」心印，隨你走到了帝路盡頭。</p>':''}
+${p.reunion&&previousPupil()?'<p>'+previousPupil().name+' 的半枚舊玉，也在此刻映出了金光。</p>':''}<h3>帝路紀錄</h3><p>${p.rivals.firstEmperor==='player'?'你是這一世首位成帝者。':(p.rivals.people.find(a=>a.id===p.rivals.firstEmperor)?.name||'無名修士')+'曾先一步證道，你亦走出了自己的帝路。'}</p><h3>此生道心</h3><p>${storyEpilogue()}</p><button class="mirror-gold" onclick="settle()">成帝輪迴 · 結算 ${reward(p)} 點</button><button onclick="mainMenu()">返回主選單</button>`);mountReflection('emperor')}
 function loadLife(){resetRender();playerHit=0;walkPhase=0;heroMoving=false;heroDir='down';chasePaths=new WeakMap();const v=readLife();if(!v){mainMenu();say(storageError||'沒有存檔');return}activeLife=true;p=clone(v.player);checkpoint=clone(v.checkpoint);used=clone(v.used);enemies=clone(v.enemies);for(const e of enemies){e.cast=null;e.wind=0;styleFemale(e);if(!e.state){e.evil=e.human&&!e.hunter&&Math.random()<.48;e.state=e.hunter?'hostile':e.evil?'idle':e.human?'neutral':'hostile';if(e.evil)e.kind='邪修';e.origin=e.zone}}herbs=clone(v.herbs);p.sectKills=p.sectKills||0;p.sectWanted=p.sectWanted||0;checkpoint.sectKills=checkpoint.sectKills||0;checkpoint.sectWanted=checkpoint.sectWanted||0;ensureAdventure(p);ensureAdventure(checkpoint);if(!p.sectVersion){p.sectVersion=1;seedSect()}const migrateFaction=!p.factionVersion;ensureFaction(p);ensureFaction(checkpoint);if(migrateFaction)seedOtherFactions();if(!p.dungeon){seedSecrets();seedCaves(p);revealFog()}seedExpansionActors();p.war.contribution=p.war.contribution||{};checkpoint.war.contribution=checkpoint.war.contribution||{};arrows=Array.isArray(v.arrows)?clone(v.arrows):[];lightning=v.lightning||null;damageTexts=[];enemyEffects=[];logs=[];spawn=clock=autoSaveClock=flash=0;facing=Number(v.facing)||0;currentZone=p.dungeon?p.dungeon.id:zoneAt(p.x,p.y).id;$('game').hidden=false;applyLayout();hud();if(p.hp<=0)die();else if(p.realm===9)victoryMenu();else{resumeGame();if(!paused)say('已讀取上一世的修行紀錄。')}}
-function credits(){modal('<h2>製作資訊</h2><p>製作　pipiliang</p><p>一世成帝 · 雲海繪卷　V0.12.0</p><p>題字採用 Ma Shan Zheng，依 SIL OFL 1.1 授權。</p><button onclick="mainMenu()">返回主選單</button>')}
+function credits(){modal('<h2>製作資訊</h2><p>製作　pipiliang</p><p>一世成帝 · 宿命回響　V0.13.0</p><p>題字採用 Ma Shan Zheng，依 SIL OFL 1.1 授權。</p><button onclick="mainMenu()">返回主選單</button>')}
 function loadConfig(){const d=clone(DEFAULT_CONFIG);try{const v=JSON.parse(storageRead(CONFIG_KEY)||'null');if(!v)return d;d.size=clamp(Number(v.size)||100,80,150);d.opacity=clamp(Number(v.opacity)||100,30,100);d.quality=['fast','high','ultra'].includes(v.quality)?v.quality:'ultra';d.showFPS=v.showFPS===true;d.wideView=!!v.wideView;d.musicVolume=Number.isFinite(v.musicVolume)?clamp(v.musicVolume,0,100):45;d.sfxVolume=Number.isFinite(v.sfxVolume)?clamp(v.sfxVolume,0,100):65;d.weatherEffects=v.weatherEffects!==false;d.ambientLight=v.ambientLight!==false;d.sceneDetails=v.sceneDetails!==false;d.enemyLabels=v.enemyLabels!==false;d.damageNumbers=v.damageNumbers!==false;if(JSON.stringify(v.layout)!==JSON.stringify({joystick:[.23,.31],attackJoy:[.77,.31],interact:[.14,.80],cultivate:[.38,.80],food:[.62,.80],breakthrough:[.86,.80]}))for(const id of layoutIds){const a=v.layout?.[id];if(Array.isArray(a)&&a.length===2&&a.every(Number.isFinite))d.layout[id]=a.map(n=>clamp(n,0,1))}const candidate=Object.fromEntries(Object.keys(d.keys).map(k=>[k,/^(Key[A-Z]|Digit[0-9]|Arrow(Up|Down|Left|Right)|Space)$/.test(v.keys?.[k]||'')?v.keys[k]:d.keys[k]]));if(new Set(Object.values(candidate)).size===Object.keys(candidate).length)d.keys=candidate}catch(e){}return d}
 let config=loadConfig();
 function keyLabel(code){return code.replace('Key','').replace('Digit','').replace('Arrow','方向 ' ).replace('Space','空白鍵')}
@@ -739,9 +840,14 @@ function resetSettings(){settingsDraft=clone(DEFAULT_CONFIG);waitingKey=null;dra
 function saveSettings(){if(!settingsDraft)return;const next=clone(settingsDraft);if(!storageWrite(CONFIG_KEY,next)){say(storageError);return}config=next;applyAudioVolumes();chunkCache.clear();lightCache=null;renderDirty=true;applyLayout();cancelSettings()}
 function cancelSettings(){applyAudioVolumes();settingsDraft=null;waitingKey=null;dragging=null;if(settingsFromGame&&activeLife)resumeGame();else mainMenu()}
 function actionFor(code){const explicit=Object.keys(config.keys).find(k=>config.keys[k]===code);if(explicit)return explicit;return ({ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'})[code]}
-window.onkeydown=e=>{if(waitingKey){e.preventDefault();if(e.code==='Escape'){waitingKey=null;say('已取消鍵位選擇。')}else changeKey(e.code);return}if(e.code==='Escape'&&settingsDraft){cancelSettings();return}if(e.key==='Escape'&&paused&&activeLife&&p&&p.hp>0&&p.realm<9&&$('panel').querySelector('.exit-top')){resumeGame();return}if(paused||!activeLife)return;if(e.code==='Escape'&&queuedArt){e.preventDefault();clearQueuedArt();hud();return}const a=actionFor(e.code);if(!a){if(!e.repeat&&/^Digit[123]$/.test(e.code)){e.preventDefault();selectWeaponArt(p.skillPage*3+Number(e.code.slice(-1))-1)}else if(!e.repeat&&e.code==='KeyH'){e.preventDefault();useHeal()}else if(!e.repeat&&e.code==='KeyQ'){e.preventDefault();toggleStealth()}else if(!e.repeat&&e.code==='KeyG'){e.preventDefault();activateHaste()}return}e.preventDefault();if(['up','down','left','right'].includes(a))keys[a]=true;else if(a==='attack'){if(queuedArt){if(!e.repeat){const selected=queuedArt;clearQueuedArt();castWeaponSkill(selected.index,facing);hud()}}else attack()}else if(!e.repeat){({interact,cultivate,food:foodMenu,breakthrough}[a])?.();persistLife()}};
+window.onkeydown=e=>{
+  if(reflection?.type==='play'){
+    if(e.code==='Escape'){e.preventDefault();mirrorMenu()}
+    if(/^Digit[123]$/.test(e.code)){e.preventDefault();if(!e.repeat)answerMirror(Number(e.code.slice(-1))-1)}
+    return
+  }if(waitingKey){e.preventDefault();if(e.code==='Escape'){waitingKey=null;say('已取消鍵位選擇。')}else changeKey(e.code);return}if(e.code==='Escape'&&settingsDraft){cancelSettings();return}if(e.key==='Escape'&&paused&&activeLife&&p&&p.hp>0&&p.realm<9&&$('panel').querySelector('.exit-top')){resumeGame();return}if(paused||!activeLife)return;if(e.code==='Escape'&&queuedArt){e.preventDefault();clearQueuedArt();hud();return}const a=actionFor(e.code);if(!a){if(e.code==='ShiftLeft'||e.code==='ShiftRight'){e.preventDefault();if(!e.repeat)evade();return}if(!e.repeat&&/^Digit[123]$/.test(e.code)){e.preventDefault();selectWeaponArt(p.skillPage*3+Number(e.code.slice(-1))-1)}else if(!e.repeat&&e.code==='KeyH'){e.preventDefault();useHeal()}else if(!e.repeat&&e.code==='KeyQ'){e.preventDefault();toggleStealth()}else if(!e.repeat&&e.code==='KeyG'){e.preventDefault();activateHaste()}return}e.preventDefault();if(['up','down','left','right'].includes(a))keys[a]=true;else if(a==='attack'){if(queuedArt){if(!e.repeat){const selected=queuedArt;clearQueuedArt();castWeaponSkill(selected.index,facing);hud()}}else attack()}else if(!e.repeat){({interact,cultivate,food:foodMenu,breakthrough}[a])?.();persistLife()}};
 window.onkeyup=e=>{const a=actionFor(e.code);if(a)keys[a]=false};window.onblur=()=>{keys={};resetJoy();resetAttackJoy();persistLife()};window.onresize=()=>{applyLayout();if(settingsDraft)updatePreview()};window.addEventListener('pagehide',()=>{setMusicGate(false);persistLife()});document.addEventListener('visibilitychange',()=>{if(document.hidden){setMusicGate(false);keys={};resetJoy();resetAttackJoy();persistLife();if(audio.ctx?.state==='running')audio.ctx.suspend().catch(()=>{})}else{last=performance.now();if(audio.ctx?.state==='suspended')audio.ctx.resume().then(()=>setMusicGate(activeLife&&!paused)).catch(()=>{});else setMusicGate(activeLife&&!paused)}});
-$('interact').onclick=interact;$('food').onclick=foodMenu;$('journal').onclick=journal;$('factions').onclick=factionMenu;$('cultivate').onclick=cultivate;$('breakthrough').onclick=breakthrough;$('shop').onclick=shop;$('weaponShop').onclick=weaponShop;$('manualShop').onclick=manualShop;$('routeAction').onclick=routeAction;$('settingsGame').onclick=openSettings;$('menuGame').onclick=()=>{persistLife();mainMenu()};$('restart').onclick=()=>modal('<h2>放棄此生？</h2><button onclick="abandonLife()">重新輪迴（刪除存檔）</button><button onclick="resumeGame()">繼續修行</button>');$('worldMap').onclick=()=>showWorldMap(0);$('help').onclick=showHelp;function showHelp(){modal('<h2>修行指南</h2><p>玩家命中有 12% 機率造成 1.5 倍暴擊。從更多選單開啟輪迴錄，可查歷世紀錄。死亡若選擇回溯，本世不結算。</p><p>開啟地圖可點選目的地，或追蹤主線、尋找最近的行旅碑。青色箭頭顯示直線方向，靠近石碑會自動拓印。集滿 3、7、13 碑可獲得本世加成，詳見地圖中的行旅錄。</p><p>左搖桿移動，靠近金色標記的角色即可互動。凡人可點選章節卡追蹤任務，點頭像開啟人物頁，點消息列查看近期紀錄。點圓形小地圖可切換遠近視野。右側搖桿普通攻擊；點選攻擊武技後，拖動右搖桿瞄準並放開才施放，再點同一武技取消。回春丹、隱息術、疾風步仍直接生效。電腦使用1／2／3選擇武技，再按攻擊鍵施放。天驕選本命武器，領宗門補給；平民採藥、交易、購買產業賺錢；魔修擊敗修士取得魂魄，按煉化魂魄才能增加修為。低階聚靈丹固定增加8修為，魔修無法使用。武器店購買或強化武器，秘笈店學習武功。修為滿後突破。商店需要靠近對應建築才能購買；快捷按鈕會提示方向。進食可隨時使用行囊中的食物。任務修士提供一次性出身試煉。機緣藏於偏遠角落，靠近微光後互動。沿道路探索九個區域，迷霧隨步行解鎖。極惡淵、天雷峰、落星古戰場及上古秘境已開放；隨機洞府有守護者及殘魂試煉，異寶吸引各宗修士。血脈、隱藏功法、法器可從機緣取得；突破需閃避落雷。一般安全區禁止戰鬥，但邪修與宗門追兵例外。青雲宗弟子會攻擊魔修及闖入的邪修；擊殺任何青雲宗戰鬥修士會觸發宗門通緝。結丹長老與元嬰太上長老鎮守宗門。天劍門、血煞殿為新勢力；靠近宗門領袖可拜入、領俸祿，聲望與境界決定弟子階級。正邪戰鬥會自主發生，宗門／天下可查戰報、庫存與領地。宗門每10秒結算資源，弟子可自主修煉突破，招募須付靈石，失去領地且無修士的勢力會滅亡。靠近NPC或散修按互動可對話；邪修主動索要靈石，付錢放行、拒絕則持續追擊。魔修只從修士取得魂魄。妖獸境界固定，萬妖山脈越往北越強。高境界敵人減傷、攻擊更重更快。橘色圓圈是敵人的攻擊預警，請走位躲開。進食補充飽食，築基可服辟穀丹，元嬰完全辟穀。修煉會推進遊戲時間，壽元耗盡同樣死亡。回春丹購入後存入行囊，可在戰鬥服用。武技在練氣、築基、金丹解鎖，各地首領秘境有三種固定輪替技能，紅色預警區需閃避。日夜跟隨遊戲時間，天氣僅影響畫面。設定可獨立調整音樂、音效及關閉天氣效果。</p><p>每境界死亡可模擬廣告回溯一次，第二次死亡只能輪迴。每2秒自動保存進度，離開網頁及死亡時也會儲存。本機存檔可由瀏覽器資料清除，不支援跨裝置同步。</p>'+(activeLife?'<button onclick="resumeGame()">繼續</button>':'<button onclick="mainMenu()">返回主選單</button>'))}function runPanelAction(action){const m=/^(\w+)\((.*)\)$/.exec(action||'');if(!m)return;const allowed={wheel,settle,invest,selectFate,resumeGame,startScreen,chooseWeapon,start,sellHerbs,trade,buyIndustry,buy,equipWeapon,buyWeapon,buyManual,tribulation,revive,eatFood,buyFood,takeBigu,buyBigu,acceptQuest,claimQuest,mainMenu,newGameRequest,loadLife,credits,openSettings,captureKey,resetSettings,saveSettings,cancelSettings,showHelp,abandonLife,buildingAction,buildingHint,wandererHint,payRobber,refuseRobber,joinFaction,claimFactionGrant,showWorldMap,toggleLens,journeyBook,trackJourney,openCave,answerSoul,forgeArtifact,previewSound,useHeal,portalMenu,enterDungeon,dungeonExitMenu,exitDungeon,gearMenu,equipGear,unequipGear,buyArt,buyUtility,alchemyMenu,brewPill,refineGear,dungeonRoomMenu,advanceRoom,claimRoomEvent,storyBook,storyTalk,storyChoose,moreMenu,quickAction,petMenu,tamePet,selectPet,feedPet,petRest,discipleGift,rivalMenu,rivalTalk,rivalGift,formBond,sharedPractice,rescueRival,bondMenu,sharedExpedition,inviteCompanion,dismissCompanion,mentorTeach,sendDisciple,claimDiscipleMission,healCompanion,petHeal,hatchEgg,releasePet,toggleAutoFood,craftMenu,craftItem,useCraftItem,homeMenu,buyHome,upgradeHome,plantHome,harvestHome,restHome,homePractice,auctionMenu,auctionOpen,auctionBid,auctionPass,buyFlight,toggleFlight,ownSectMenu,foundSect,recruitOwn,upgradeSect,sectDeposit,sectWithdraw,sectPolicy,claimSectLand,appointElder};if(!Object.prototype.hasOwnProperty.call(allowed,m[1]))return;const args=m[2]?m[2].split(',').map(v=>{v=v.trim();return /^-?\d+$/.test(v)?Number(v):v.replace(/^['"]|['"]$/g,'')}):[];allowed[m[1]](...args);if(activeLife)persistLife()}$('panel').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b||b.disabled||!paused)return;runPanelAction(b.dataset.action)});for(const id of ['interact','cultivate','breakthrough','routeAction','food','shop','weaponShop','manualShop']){const el=$(id),fn=el.onclick;el.onclick=e=>{fn(e);persistLife()}}
+$('interact').onclick=interact;$('food').onclick=foodMenu;$('journal').onclick=journal;$('factions').onclick=factionMenu;$('cultivate').onclick=cultivate;$('breakthrough').onclick=breakthrough;$('shop').onclick=shop;$('weaponShop').onclick=weaponShop;$('manualShop').onclick=manualShop;$('routeAction').onclick=routeAction;$('settingsGame').onclick=openSettings;$('menuGame').onclick=()=>{persistLife();mainMenu()};$('restart').onclick=()=>modal('<h2>放棄此生？</h2><button onclick="abandonLife()">重新輪迴（刪除存檔）</button><button onclick="resumeGame()">繼續修行</button>');$('worldMap').onclick=()=>showWorldMap(0);$('help').onclick=showHelp;function showHelp(){modal('<h2>修行指南</h2><p>踏影步 · 按右下角的「踏影」或 Shift，配合方向閃身，靜止時格擋。前 0.18 秒內化解攻擊，2.4 秒內的下一擊必定暴擊。踏影不能擋下天雷與持續傷害。</p><p>問心鏡 · 凡人可點「問心鏡」，也能從「更多」入鏡。接住六式中的四式，選擇本世心印。前世弟子可在「更多」追蹤。回溯會還原境界起點的心印與重逢進度。</p><p>玩家一般命中有 12% 機率造成 1.5 倍暴擊。從更多選單開啟輪迴錄，可查歷世紀錄。死亡若選擇回溯，本世不結算。</p><p>開啟地圖可點選目的地，或追蹤主線、尋找最近的行旅碑。青色箭頭顯示直線方向，靠近石碑會自動拓印。集滿 3、7、13 碑可獲得本世加成，詳見地圖中的行旅錄。</p><p>左搖桿移動，靠近金色標記的角色即可互動。凡人可點選章節卡追蹤任務，點頭像開啟人物頁，點消息列查看近期紀錄。點圓形小地圖可切換遠近視野。右側搖桿普通攻擊；點選攻擊武技後，拖動右搖桿瞄準並放開才施放，再點同一武技取消。回春丹、隱息術、疾風步仍直接生效。電腦使用1／2／3選擇武技，再按攻擊鍵施放。天驕選本命武器，領宗門補給；平民採藥、交易、購買產業賺錢；魔修擊敗修士取得魂魄，按煉化魂魄才能增加修為。低階聚靈丹固定增加8修為，魔修無法使用。武器店購買或強化武器，秘笈店學習武功。修為滿後突破。商店需要靠近對應建築才能購買；快捷按鈕會提示方向。進食可隨時使用行囊中的食物。任務修士提供一次性出身試煉。機緣藏於偏遠角落，靠近微光後互動。沿道路探索十三個區域，迷霧隨步行解鎖。極惡淵、天雷峰、落星古戰場及上古秘境已開放；隨機洞府有守護者及殘魂試煉，異寶吸引各宗修士。血脈、隱藏功法、法器可從機緣取得；突破需閃避落雷。一般安全區禁止戰鬥，但邪修與宗門追兵例外。青雲宗弟子會攻擊魔修及闖入的邪修；擊殺任何青雲宗戰鬥修士會觸發宗門通緝。結丹長老與元嬰太上長老鎮守宗門。天劍門、血煞殿為新勢力；靠近宗門領袖可拜入、領俸祿，聲望與境界決定弟子階級。正邪戰鬥會自主發生，宗門／天下可查戰報、庫存與領地。宗門每10秒結算資源，弟子可自主修煉突破，招募須付靈石，失去領地且無修士的勢力會滅亡。靠近NPC或散修按互動可對話；邪修主動索要靈石，付錢放行、拒絕則持續追擊。魔修只從修士取得魂魄。妖獸境界固定，萬妖山脈越往北越強。高境界敵人減傷、攻擊更重更快。橘色圓圈是敵人的攻擊預警，請走位躲開。進食補充飽食，築基可服辟穀丹，元嬰完全辟穀。修煉會推進遊戲時間，壽元耗盡同樣死亡。回春丹購入後存入行囊，可在戰鬥服用。武技在練氣、築基、金丹解鎖，各地首領秘境有三種固定輪替技能，紅色預警區需閃避。日夜跟隨遊戲時間，天氣僅影響畫面。設定可獨立調整音樂、音效及關閉天氣效果。</p><p>每境界死亡可模擬廣告回溯一次，第二次死亡只能輪迴。每2秒自動保存進度，離開網頁及死亡時也會儲存。本機存檔可由瀏覽器資料清除，不支援跨裝置同步。</p>'+(activeLife?'<button onclick="resumeGame()">繼續</button>':'<button onclick="mainMenu()">返回主選單</button>'))}function runPanelAction(action){const m=/^(\w+)\((.*)\)$/.exec(action||'');if(!m)return;const allowed={mirrorMenu,beginMirror,answerMirror,claimSeal,reunionTalk,resolveReunion,wheel,settle,invest,selectFate,resumeGame,startScreen,chooseWeapon,start,sellHerbs,trade,buyIndustry,buy,equipWeapon,buyWeapon,buyManual,tribulation,revive,eatFood,buyFood,takeBigu,buyBigu,acceptQuest,claimQuest,mainMenu,newGameRequest,loadLife,credits,openSettings,captureKey,resetSettings,saveSettings,cancelSettings,showHelp,abandonLife,buildingAction,buildingHint,wandererHint,payRobber,refuseRobber,joinFaction,claimFactionGrant,showWorldMap,toggleLens,journeyBook,trackJourney,openCave,answerSoul,forgeArtifact,previewSound,useHeal,portalMenu,enterDungeon,dungeonExitMenu,exitDungeon,gearMenu,equipGear,unequipGear,buyArt,buyUtility,alchemyMenu,brewPill,refineGear,dungeonRoomMenu,advanceRoom,claimRoomEvent,storyBook,storyTalk,storyChoose,moreMenu,quickAction,petMenu,tamePet,selectPet,feedPet,petRest,discipleGift,rivalMenu,rivalTalk,rivalGift,formBond,sharedPractice,rescueRival,bondMenu,sharedExpedition,inviteCompanion,dismissCompanion,mentorTeach,sendDisciple,claimDiscipleMission,healCompanion,petHeal,hatchEgg,releasePet,toggleAutoFood,craftMenu,craftItem,useCraftItem,homeMenu,buyHome,upgradeHome,plantHome,harvestHome,restHome,homePractice,auctionMenu,auctionOpen,auctionBid,auctionPass,buyFlight,toggleFlight,ownSectMenu,foundSect,recruitOwn,upgradeSect,sectDeposit,sectWithdraw,sectPolicy,claimSectLand,appointElder};if(!Object.prototype.hasOwnProperty.call(allowed,m[1]))return;const args=m[2]?m[2].split(',').map(v=>{v=v.trim();return /^-?\d+$/.test(v)?Number(v):v.replace(/^['"]|['"]$/g,'')}):[];allowed[m[1]](...args);if(activeLife)persistLife()}$('panel').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b||b.disabled||!paused)return;runPanelAction(b.dataset.action)});for(const id of ['interact','cultivate','breakthrough','routeAction','food','shop','weaponShop','manualShop']){const el=$(id),fn=el.onclick;el.onclick=e=>{fn(e);persistLife()}}
 /* Original pentatonic / modal procedural score. No external recordings. */
 const SCORE={
 sect:{name:'青雲晨鐘',root:62,beat:.48,scale:[0,2,4,7,9],notes:[0,2,3,4,3,2,1,-1,0,1,2,4,3,1,0,-1],wave:'sine'},
@@ -767,7 +873,10 @@ function hz(n){return 440*Math.pow(2,(n-69)/12)}
 function scorePitch(s,i){return hz(s.root+s.scale[i%s.scale.length]+12*Math.floor(i/s.scale.length))}
 function updateMusic(zone){if(!audioReady()||config.musicVolume===0||paused||!activeLife)return;const c=audio.ctx,s=SCORE[zone]||SCORE.sect;if(audio.zone!==zone){audio.zone=zone;audio.step=0;audio.next=c.currentTime+.04;setMusicGate(true)}if(audio.next<c.currentTime-.5)audio.next=c.currentTime+.03;let limit=0;while(audio.next<c.currentTime+.16&&limit++<4){const i=audio.step%s.notes.length,n=s.notes[i],t=audio.next;if(n>=0){tone(audio.music,scorePitch(s,n),s.beat*1.5,.18,s.wave,t);tone(audio.music,scorePitch(s,n+5),s.beat*.9,.035,'sine',t+.018)}if(i%4===0){tone(audio.music,hz(s.root-12),s.beat*3.7,.11,'sine',t);tone(audio.music,hz(s.root-5),s.beat*3.5,.045,'sine',t)}audio.step++;audio.next+=s.beat}}
 function playSfx(kind,zone='',preview=false){if(!audioReady()||(!preview&&config.sfxVolume===0))return;const c=audio.ctx,b=audio.sfx,t=c.currentTime;const delay=kind==='step'?.13:kind==='impact'?.09:kind==='hurt'?.15:.04;if((audio.lastSfx[kind]??-10)+delay>t)return;audio.lastSfx[kind]=t;const T=(f,d,a,w='sine',offset=0,end=null)=>tone(b,f,d,a,w,t+offset,end);
-switch(kind){case 'step':noiseBurst(b,.075,.12,['town','sect','ruins','mountain'].includes(zone)?620:1250);T(88,.07,.045,'triangle',0,45);break;case 'sword':noiseBurst(b,.16,.22,3400);T(710,.14,.12,'triangle',0,210);break;case 'bow':T(380,.14,.19,'triangle',0,120);noiseBurst(b,.08,.11,1700);break;case 'book':case 'thunder':noiseBurst(b,.38,.23,550);T(100,.32,.19,'triangle',0,35);T(780,.12,.08,'sine',0,250);break;case 'impact':noiseBurst(b,.07,.12,1700);T(175,.09,.08,'triangle',0,80);break;case 'hurt':noiseBurst(b,.10,.12,450);T(145,.18,.18,'triangle',0,60);break;case 'warning':T(370,.20,.14,'sine',0,550);break;case 'trial':T(98,.5,.15,'triangle',0,52);T(220,.6,.1,'sine',.1,110);break;case 'breakthrough':case 'reward':case 'anomaly':{const base=kind==='anomaly'?55:60;[0,7,12,16,19].forEach((n,i)=>T(hz(base+n),.44,.13,'sine',i*.10));T(hz(base-12),.95,.10,'triangle');break}case 'death':T(160,.6,.15,'triangle',0,43);break}}
+switch(kind){
+case 'parry':T(880,.35,.16,'sine',0,1000);T(1318,.41,.16,'sine',.052);T(1760,.45,.1,'sine',.091);break;
+case 'stepWind':noiseBurst(b,.12,.17,1850);T(410,.18,.08,'sine',0,980);break;
+case 'step':noiseBurst(b,.075,.12,['town','sect','ruins','mountain'].includes(zone)?620:1250);T(88,.07,.045,'triangle',0,45);break;case 'sword':noiseBurst(b,.16,.22,3400);T(710,.14,.12,'triangle',0,210);break;case 'bow':T(380,.14,.19,'triangle',0,120);noiseBurst(b,.08,.11,1700);break;case 'book':case 'thunder':noiseBurst(b,.38,.23,550);T(100,.32,.19,'triangle',0,35);T(780,.12,.08,'sine',0,250);break;case 'impact':noiseBurst(b,.07,.12,1700);T(175,.09,.08,'triangle',0,80);break;case 'hurt':noiseBurst(b,.10,.12,450);T(145,.18,.18,'triangle',0,60);break;case 'warning':T(370,.20,.14,'sine',0,550);break;case 'trial':T(98,.5,.15,'triangle',0,52);T(220,.6,.1,'sine',.1,110);break;case 'breakthrough':case 'reward':case 'anomaly':{const base=kind==='anomaly'?55:60;[0,7,12,16,19].forEach((n,i)=>T(hz(base+n),.44,.13,'sine',i*.10));T(hz(base-12),.95,.10,'triangle');break}case 'death':T(160,.6,.15,'triangle',0,43);break}}
 function previewSound(){unlockAudio();if(!audio.ctx){say('此瀏覽器不支援遊戲音訊。');return}const level=settingsDraft?.sfxVolume??config.sfxVolume;const fire=()=>{if(!audioReady()){say('音訊尚未啟用，請再點一次。');return}audio.sfx.gain.setTargetAtTime(level/100*.5,audio.ctx.currentTime,.015);playSfx('reward','',true);say('試聽音效 · '+level+'%')};if(audio.ctx.state==='running')fire();else audio.ctx.resume().then(fire).catch(()=>say('瀏覽器未允許音訊。'))}
 document.addEventListener('pointerdown',unlockAudio,{capture:true,passive:true});document.addEventListener('keydown',unlockAudio,{capture:true,passive:true});
 const WEATHER={sect:['clear','clear','mist','rain'],town:['clear','clear','rain','mist'],valley:['clear','mist','rain','mist'],forest:['mist','rain','clear','mist'],mountain:['clear','mist','snow','wind'],abyss:['ash','mist','ash','wind'],thunder:['storm','rain','wind','storm'],ruins:['wind','ash','clear','wind'],secret:['spirit','mist','spirit','clear']};
@@ -815,7 +924,7 @@ function combatZone(){return p.dungeon?'dungeon':zoneAt(p.x,p.y).id}
 function combatBlocked(x,y,r=6){return p.dungeon?x<12+r||y<26+r||x>ARENA_W-12-r||y>ARENA_H-12-r:blocked(x,y,r)}
 function combatLOS(a,b){if(p.dungeon)return true;return clearLine(a,b)}
 function useHeal(){if(!activeLife||!p||p.hp<=0)return false;if(p.healCd>0){say('回春丹冷卻中。');return false}if(!p.healStock){say('沒有回春丹，請到丹藥店購買。');return false}if(p.hp>=maxhp()){say('氣血已滿。');return false}p.healStock--;p.healCd=5;p.hp=Math.min(maxhp(),p.hp+maxhp()*.6);playSfx('reward');say('服用回春丹，剩餘 '+p.healStock+' 顆。');hud();persistLife();return true}
-function updateCombatTimers(dt){updateBondTimers(dt);updateExpansion(dt);updateCraft(dt);updateUtility(dt);recoverSpirit(dt);p.healCd=Math.max(0,p.healCd-dt);for(const k of Object.keys(p.skillCd))p.skillCd[k]=Math.max(0,p.skillCd[k]-dt);for(const q of combatVisuals)q.life-=dt;combatVisuals=combatVisuals.filter(q=>q.life>0)}
+function updateCombatTimers(dt){tickStep(dt);updateBondTimers(dt);updateExpansion(dt);updateCraft(dt);updateUtility(dt);recoverSpirit(dt);p.healCd=Math.max(0,p.healCd-dt);for(const k of Object.keys(p.skillCd))p.skillCd[k]=Math.max(0,p.skillCd[k]-dt);for(const q of combatVisuals)q.life-=dt;combatVisuals=combatVisuals.filter(q=>q.life>0)}
 function updateCombatBar(){
   updateFirstSteps();
   $('game').classList.toggle('in-arena',!!p.dungeon);
@@ -1045,7 +1154,7 @@ function rivalRelicWinner(an){return p.rivals.people.filter(a=>a.alive&&a.injury
 function rivalNearby(id){return !p.dungeon&&!p.trial&&!p.flight.active&&p.rivals.people.find(a=>a.id===id&&a.alive&&!a.mission&&dist(a,p)<=40&&zoneAt(a.x,a.y).id===zoneAt(p.x,p.y).id)}
 function nearbyRivals(){return p.rivals.people.filter(a=>rivalNearby(a.id)).sort((a,b)=>dist(a,p)-dist(b,p)||a.id.localeCompare(b.id))}
 function rivalInteract(){const list=nearbyRivals();if(!list.length)return false;if(list.length>1&&dist(list[1],p)-dist(list[0],p)<10){modal('<h2>選擇交談對象</h2>'+list.map(a=>'<button onclick="rivalTalk(\''+a.id+'\')">'+a.name+' · '+realms[a.rank]+'<br><small>距離 '+Math.round(dist(a,p))+'</small></button>').join('')+'<button onclick="resumeGame()">返回遊戲</button>');return true}return rivalTalk(list[0].id)}
-function rivalTalk(id){const a=rivalNearby(id);if(!a)return false;const line=a.injury>0?'這次歷練受了重傷，若能得些靈藥，或可渡過此劫。':a.bond>=60?'與道友相識已久，願共探大道。':'仙途漫長，各有其道。';dialogue(a.name+' · '+realms[a.rank],line,'<p>羈絆 '+a.bond+'/100 · '+a.relation+'</p><p>修行近況：'+a.status+'</p>'+bondActions(a)+'<button onclick="rivalGift(\''+id+'\')">贈送靈藥 ×3（每境界一次）</button>'+(a.injury>0?'<button onclick="rescueRival(\''+id+'\')">援助療傷（回春丹2顆）</button>':'')+'<button onclick="formBond(\''+id+'\',\'friend\')">結交道友（羈絆20）</button><button onclick="formBond(\''+id+'\',\'master\')">拜師（對方高至少2境界，羈絆40）</button><button onclick="formBond(\''+id+'\',\'student\')">收徒（自身高至少2境界，羈絆40）</button><button onclick="formBond(\''+id+'\',\'partner\')">結為道侶（雙方成年，羈絆80）</button><button onclick="sharedPractice(\''+id+'\')">切磋修行（每境界一次）</button><button onclick="sharedExpedition(\''+id+'\')">共同歷練（每境界一次，2株靈藥）</button><button onclick="resumeGame()">告辭</button>',false,a.look);return true}
+function rivalTalk(id){const a=rivalNearby(id);if(!a)return false;if(a===previousPupil()&&reunionReady()){reunionTalk();return true}const line=a.injury>0?'這次歷練受了重傷，若能得些靈藥，或可渡過此劫。':a.bond>=60?'與道友相識已久，願共探大道。':'仙途漫長，各有其道。';dialogue(a.name+' · '+realms[a.rank],line,'<p>羈絆 '+a.bond+'/100 · '+a.relation+'</p><p>修行近況：'+a.status+'</p>'+bondActions(a)+'<button onclick="rivalGift(\''+id+'\')">贈送靈藥 ×3（每境界一次）</button>'+(a.injury>0?'<button onclick="rescueRival(\''+id+'\')">援助療傷（回春丹2顆）</button>':'')+'<button onclick="formBond(\''+id+'\',\'friend\')">結交道友（羈絆20）</button><button onclick="formBond(\''+id+'\',\'master\')">拜師（對方高至少2境界，羈絆40）</button><button onclick="formBond(\''+id+'\',\'student\')">收徒（自身高至少2境界，羈絆40）</button><button onclick="formBond(\''+id+'\',\'partner\')">結為道侶（雙方成年，羈絆80）</button><button onclick="sharedPractice(\''+id+'\')">切磋修行（每境界一次）</button><button onclick="sharedExpedition(\''+id+'\')">共同歷練（每境界一次，2株靈藥）</button><button onclick="resumeGame()">告辭</button>',false,a.look);return true}
 function rivalGift(id){const a=rivalNearby(id);if(!a||a.giftRealm===p.realm||p.herb<3)return false;p.herb-=3;a.giftRealm=p.realm;a.bond=Math.min(100,a.bond+25);hud();persistLife();rivalTalk(id);return true}
 function formBond(id,type){const a=rivalNearby(id);if(!a||a.injury>0||!['friend','master','student','partner'].includes(type))return false;const need=type==='friend'?20:type==='partner'?80:40;if(a.bond<need||type==='master'&&a.rank<p.realm+2||type==='student'&&p.realm<a.rank+2||type==='partner'&&(p.age<18||a.age<18||p.rivals.people.some(b=>b!==a&&b.alive&&b.relation==='道侶'))){say('尚未符合關係條件。');return false}a.relation={friend:'道友',master:'師尊',student:'弟子',partner:'道侶'}[type];if(p.rivals.companion===a.id&&!canAccompany(a))detachCompanion(a);addRivalNews('你與'+a.name+'結為'+a.relation);persistLife();rivalTalk(id);return true}
 function sharedPractice(id){const a=rivalNearby(id);if(!a||a.injury>0||a.relation==='陌路'||a.practiceRealm===p.realm||p.route==='demon'||p.realm>=9||p.combatLock>0)return false;a.practiceRealm=p.realm;const gain=Math.max(1,Math.floor(need()*(a.relation==='道侶'?.20:a.relation==='師尊'?.15:.08)));p.xp+=gain;a.xp+=6;a.bond=Math.min(100,a.bond+5);rivalPromote(a);hud();say('與'+a.name+'交流修行，修為 +'+gain);persistLife();rivalTalk(id);return true}
@@ -1207,7 +1316,7 @@ function artVictims(src,chosen,x,y,r){const list=src===p||src.companion?combatTa
 function dashAdvance(e,angle,step){const n=Math.max(1,Math.ceil(step/3));for(let i=0;i<n;i++){const x=e.x+Math.cos(angle)*step/n,y=e.y+Math.sin(angle)*step/n;if(combatBlocked(x,y,p.dungeon?18:8)||!p.dungeon&&zoneAt(x,y).id!==e.zone)break;e.x=x;e.y=y}}
 function fxMove(e,dx,dy){if(p.dungeon)arenaMove(e,dx,dy,e===p?8:16);else moveEntity(e,dx,dy,e===p?null:e.zone)}
 function applyStatus(v,type,src,base,point){if(!type||v.hp<=0)return;const st=statusOf(v);if(type==='stun'){if(st.immune<=0){st.stun=1;st.immune=3;v.cast=null;if(v===p)clearQueuedArt()}}else if(type==='frost')st.frost=3;else if(type==='poison'||type==='burn'){st[type]=type==='poison'?5:4;st[type+'Base']=base*.13;st[type+'Source']=src;st[type+'Rank']=src.realm;st[type+'Chosen']=v}else if(type==='paralyze')st.paralyze=.5;else if(type==='push'){const a=Math.atan2(v.y-point.y,v.x-point.x);fxMove(v,Math.cos(a)*18,Math.sin(a)*18)}else if(type==='pull'){st.pull=.8;st.pullX=point.x;st.pullY=point.y}}
-function battleHit(src,v,base,q,chosen,credit){if(!validVictim(src,v,chosen))return;if(v===p){if(!hurt(base,src.realm))return;applyStatus(v,q.status,src,base,q)}else if(v.companion){companionDamage(base,src.realm);if(v.hp>0)applyStatus(v,q.status,src,base,q)}else if(src.companion){const amount=Math.max(.1,base*pressure(v.realm-src.realm)*(v.def||1));v.hp-=amount;v.hit=.15;impactFX(v.x,v.y,q.color||'#b6e6cf',12);damageTexts.push({x:v.x,y:v.y-18,text:'同行 '+Math.round(amount*10)/10,color:'#b6e6cf',life:.7});if(factionId(v))v.state='pursuit';if(v.human&&!factionId(v))v.state=v.evil?'pursuit':'hostile';applyStatus(v,q.status,src,base,q);collectKills()}else if(src===p){strike(v,base);if(credit)creditArt(credit.key,credit.serial);applyStatus(v,q.status,src,base,q);collectKills()}else{v.hp-=Math.max(.1,base*pressure(v.realm-src.realm)*(v.def||1));v.hit=.2;impactFX(v.x,v.y,q.color||'#fff0b8',12);if(v.hp<=0)npcFactionDeath(v,src);else applyStatus(v,q.status,src,base,q)}}
+function battleHit(src,v,base,q,chosen,credit){if(!validVictim(src,v,chosen))return;if(v===p){if(deflect()||!hurt(base,src.realm,true))return;applyStatus(v,q.status,src,base,q)}else if(v.companion){companionDamage(base,src.realm);if(v.hp>0)applyStatus(v,q.status,src,base,q)}else if(src.companion){const amount=Math.max(.1,base*pressure(v.realm-src.realm)*(v.def||1));v.hp-=amount;v.hit=.15;impactFX(v.x,v.y,q.color||'#b6e6cf',12);damageTexts.push({x:v.x,y:v.y-18,text:'同行 '+Math.round(amount*10)/10,color:'#b6e6cf',life:.7});if(factionId(v))v.state='pursuit';if(v.human&&!factionId(v))v.state=v.evil?'pursuit':'hostile';applyStatus(v,q.status,src,base,q);collectKills()}else if(src===p){strike(v,base);if(credit)creditArt(credit.key,credit.serial);applyStatus(v,q.status,src,base,q);collectKills()}else{v.hp-=Math.max(.1,base*pressure(v.realm-src.realm)*(v.def||1));v.hit=.2;impactFX(v.x,v.y,q.color||'#fff0b8',12);if(v.hp<=0)npcFactionDeath(v,src);else applyStatus(v,q.status,src,base,q)}}
 function segmentDistance(v,x,y,nx,ny){const dx=nx-x,dy=ny-y,t=clamp(((v.x-x)*dx+(v.y-y)*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(v.x-x-t*dx,v.y-y-t*dy)}
 function prepareCast(e,t,a,scale=1){const q=makePattern(a.type,e,t,a.r*scale,a.w*scale,(a.inner||0)*scale);Object.assign(q,{name:a.name,mode:a.mode,color:a.color||FX_COLORS[a.mode],isNormal:!!a.isNormal,halfArc:!!a.halfArc,status:a.status,pool:a.pool,pulses:a.pulses||1,count:a.count||1,spread:a.spread||0,pierce:!!a.pierce,timer:a.wind,total:a.wind,mult:a.m,cd:a.cd,rank:e.realm,originX:e.x,originY:e.y});if(a.mode==='wave'&&a.count===3&&a.type==='line')q.w+=22;if(q.type==='charge'){let limit=q.r;for(let n=4;n<=q.r;n+=4){const x=e.x+Math.cos(q.a)*n,y=e.y+Math.sin(q.a)*n;if(combatBlocked(x,y,p.dungeon?18:8)||!p.dungeon&&zoneAt(x,y).id!==e.zone){limit=Math.max(0,n-4);break}}q.r=limit}e.artAngle=q.a;return q}
 function timerFor(e){if(!npcTimers.has(e))npcTimers.set(e,{next:1.5,cool:{},target:null});return npcTimers.get(e)}
@@ -1223,7 +1332,7 @@ function impactField(f){if(f.remaining<=0)return;f.remaining--;f.next=.48;const 
 function stepBattleFX(dt){const scene=sceneKey();battleShake=Math.max(0,battleShake-dt);for(const [e,a] of [...dashStates]){if(!validSource(e)||a.scene!==scene||attackLocked(e)){dashStates.delete(e);continue}const q=a.q,x=e.x,y=e.y,step=Math.min(a.remain,dt*(e.phaseTwo?335:270));dashAdvance(e,q.a,step);const actual=Math.hypot(e.x-x,e.y-y);animateMove(e,x,y);e.artAngle=q.a;a.remain-=step;a.trail-=dt;if(a.trail<=0){a.trail=.035;impactFX(e.x,e.y,q.color,5)}for(const v of artVictims(e,a.chosen,e.x,e.y,step+q.w+35)){if(!a.hits.has(v)&&segmentDistance(v,x,y,e.x+Math.cos(q.a)*23,e.y+Math.sin(q.a)*23)<=q.w+5&&combatLOS(e,v)){a.hits.add(v);battleHit(e,v,a.base,q,a.chosen,a.credit)}}if(petActor&&activePet()&&!a.petHit&&validVictim(e,p,a.chosen)&&segmentDistance(petActor,x,y,e.x+Math.cos(q.a)*23,e.y+Math.sin(q.a)*23)<q.w+7&&combatLOS(e,petActor)){a.petHit=true;petDamage(a.base,e.realm)}if(a.remain<=.01||actual<step*.25){dashStates.delete(e);battleBursts.push({q:{...q,type:'circle',x:e.x,y:e.y,r:25,mode:'shock'},life:.4,total:.4});if(q.repeat&&p.hp>0&&validSource(e)){const def=BOSS_ARTS.town[0];const second=prepareCast(e,p,{...def,name:'二連衝鋒',wind:.85},1.1);e.cast=second;timerFor(e).target=p}}if(p.hp<=0)return false}
 for(const m of [...missiles]){if(m.scene!==scene||!validSource(m.src)){m.life=0;continue}const x=m.x,y=m.y,step=Math.min(dt,Math.max(0,m.life));m.life-=dt;let nx=x+m.vx*step,ny=y+m.vy*step;const n=Math.max(1,Math.ceil(Math.hypot(nx-x,ny-y)/3));let wall=false;for(let i=1;i<=n;i++){const tx=x+(nx-x)*i/n,ty=y+(ny-y)*i/n;if(combatBlocked(tx,ty,2)){nx=x+(nx-x)*(i-1)/n;ny=y+(ny-y)*(i-1)/n;wall=true;break}}m.x=nx;m.y=ny;m.trail-=dt;if(m.trail<=0){m.trail=.035;impactFX(m.x,m.y,m.color,2)}const targets=artVictims(m.src,m.chosen,m.x,m.y,Math.hypot(nx-x,ny-y)+m.width+15).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y));for(const v of targets){if(m.hits.has(v)||segmentDistance(v,x,y,nx,ny)>m.width+5||!combatLOS({x,y},v))continue;m.hits.add(v);battleHit(m.src,v,m.base,{...m.q,x:m.x,y:m.y},m.chosen,m.credit);impactFX(v.x,v.y,m.color,16);if(!m.pierce){m.life=0;break}}if(m.life>0&&m.src!==p&&petActor&&activePet()&&!m.petHit&&validVictim(m.src,p,m.chosen)&&segmentDistance(petActor,x,y,nx,ny)<=m.width+5&&combatLOS({x,y},petActor)){m.petHit=true;petDamage(m.base,m.src.realm);if(!m.pierce)m.life=0}if(wall)m.life=0;if(p.hp<=0)return false}missiles=missiles.filter(m=>m.life>0);
 for(const f of [...battleFields]){if(f.scene!==scene||!validSource(f.src)){f.life=0;continue}f.life-=dt;f.next-=dt;if(f.remaining>0&&f.next<=0){if(f.pool){f.remaining--;f.next=1;for(const v of artVictims(f.src,f.chosen,f.q.x,f.q.y,(f.q.r||40)+80))if(patternHits(f.q,v)&&combatLOS(f.q,v))battleHit(f.src,v,f.base,f.q,f.chosen,f.credit);if(f.src!==p&&validVictim(f.src,p,f.chosen))petHazard(f.q,f.base,f.src.realm,p.dungeon?null:f.src)}else impactField(f)}if(p.hp<=0)return false}battleFields=battleFields.filter(f=>f.life>0);
-for(const v of [p,...combatTargets(),...(companionActor?[companionActor]:[])]){if(v.hp<=0||!statusMap.has(v))continue;const st=statusOf(v);for(const k of ['stun','immune','frost','poison','burn','paralyze','pull'])st[k]=Math.max(0,st[k]-dt);if(st.pull>0){const a=Math.atan2(st.pullY-v.y,st.pullX-v.x);fxMove(v,Math.cos(a)*25*dt,Math.sin(a)*25*dt)}st.tick-=dt;if(st.tick<=0){st.tick=1;for(const k of ['poison','burn'])if(st[k]>0){const src=st[k+'Source'];if(v===p){if(!hurt(st[k+'Base'],st[k+'Rank']))return false}else if(v.companion){companionDamage(st[k+'Base'],st[k+'Rank'])}else if(src&&validSource(src))battleHit(src,v,st[k+'Base'],{x:v.x,y:v.y,color:k==='burn'?'#ff9955':'#b0df68'},v,null)}}}for(const f of battleParticles){f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=.96;f.vy*=.96}battleParticles=battleParticles.filter(f=>f.life>0);for(const f of battleBursts)f.life-=dt;battleBursts=battleBursts.filter(f=>f.life>0);return p.hp>0}
+for(const v of [p,...combatTargets(),...(companionActor?[companionActor]:[])]){if(v.hp<=0||!statusMap.has(v))continue;const st=statusOf(v);for(const k of ['stun','immune','frost','poison','burn','paralyze','pull'])st[k]=Math.max(0,st[k]-dt);if(st.pull>0){const a=Math.atan2(st.pullY-v.y,st.pullX-v.x);fxMove(v,Math.cos(a)*25*dt,Math.sin(a)*25*dt)}st.tick-=dt;if(st.tick<=0){st.tick=1;for(const k of ['poison','burn'])if(st[k]>0){const src=st[k+'Source'];if(v===p){if(!hurt(st[k+'Base'],st[k+'Rank'],true))return false}else if(v.companion){companionDamage(st[k+'Base'],st[k+'Rank'])}else if(src&&validSource(src))battleHit(src,v,st[k+'Base'],{x:v.x,y:v.y,color:k==='burn'?'#ff9955':'#b0df68'},v,null)}}}for(const f of battleParticles){f.life-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=.96;f.vy*=.96}battleParticles=battleParticles.filter(f=>f.life>0);for(const f of battleBursts)f.life-=dt;battleBursts=battleBursts.filter(f=>f.life>0);return p.hp>0}
 function impactFX(x,y,color,n){const count=Math.ceil(n*(config.quality==='fast'?.4:config.quality==='ultra'?1.5:1));for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,s=15+Math.random()*85,life=.2+Math.random()*.55;battleParticles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life,total:life,color,size:1+Math.random()*2})}if(battleParticles.length>3500)battleParticles.splice(0,battleParticles.length-3500)}
 function deathFX(e){impactFX(e.x,e.y,e.human?'#e6d7ff':'#e0c498',e.realm>=4?85:30);battleBursts.push({q:{type:'circle',x:e.x,y:e.y,r:25+e.realm*5,mode:e.human?'void':'shock',color:'#ead9ba'},life:.65,total:.65})}
 function shakeOffset(){return config.quality==='fast'?0:Math.sin(last*.095)*battleShake*14}
@@ -1396,7 +1505,7 @@ function figure(q,x,y,role,phase,dir,moving,atk,hit,hero=false){
   q.imageSmoothingEnabled=false;
   q.drawImage(paintFigure(role,dir,frame,hero),Math.round(x-size/2),Math.round(y+11-size*.9),size,size);q.restore();
 }
-function drawHeroSprite(x,y){realmAura(x,y);figure(g,x,y,p.route,walkPhase,heroDir,heroMoving&&!paused,flash>0,playerHit,true)}
+function drawHeroSprite(x,y){drawStep(x,y);realmAura(x,y);figure(g,x,y,p.route,walkPhase,heroDir,heroMoving&&!paused,flash>0,playerHit,true)}
 function drawCultivator(x,y,role,phase,dir,moving,atk=false,hit=0){figure(g,x,y,role,phase,dir,moving,atk,hit)}
 function portrait(role,cls,hero=false){
   return '<img alt="" class="'+cls+'" src="'+paintFigure(role,'down',0,hero).toDataURL()+'">';
@@ -1699,7 +1808,7 @@ function mainMenu(){
         <button onclick="showHelp()">${glyph('storyQuick')}遊戲說明</button>
         <button onclick="wheel()">${glyph('credit')}輪迴錄</button>
       </div>
-      <button class="edition" onclick="credits()">輪 迴 因 果　·　V0.12.0　·　製作資訊</button>
+      <button class="edition" onclick="credits()">宿 命 回 響　·　V0.13.0　·　製作資訊</button>
       ${storageError?'<div class="muted">'+storageError+'</div>':''}
     </div></div>`);
   $('modal').classList.add('title-screen');
@@ -1709,8 +1818,8 @@ function startScreen(){
   if(lineage.choices.length&&!chosenTrait){
     const prev=lineage.records[0],a=RIVAL_DEFS.find(a=>a.id===prev?.pupil);
     modal(`<h2>第 ${lineage.count+1} 世 · 先天體質</h2><p>從三份前世機緣中選一份。選定出身後生效。</p>
-    ${a?'<p>前世弟子 '+a.name+' 會認出信物，以道友身分重逢，好感 +30。</p>':''}
-    ${lineage.choices.map((k,i)=>'<button onclick="selectFate('+i+')">'+TRAITS[k].name+'<br><small>'+TRAITS[k].desc+'</small></button>').join('')}
+    ${a?'<div class="memory">'+portrait(a.look,'echo-face')+'<div><b>前世弟子 · '+a.name+'</b><small>此生羈絆 +30。在「更多」尋人，可續半枚舊玉之約。</small></div></div>':''}
+    ${lineage.choices.map((k,i)=>'<button class="echo-choice fate-'+k+'" onclick="selectFate('+i+')"><i>'+({jade:'木',iron:'鐵',thunder:'雷',shadow:'幽'}[k])+'</i><span><b>'+TRAITS[k].name+'</b><small>'+TRAITS[k].desc+'</small></span></button>').join('')}
     <button onclick="wheel()">返回輪迴錄</button>`);return
   }
   const option=(id,action,line,town,desc)=>`<button class="origin ${id}" onclick="${action}">${portrait(id,'figure',true)}<span><strong>${routes[id].name}</strong><em>${town}</em><b>${line}</b><small>${desc}</small></span><i>›</i></button>`;
@@ -1763,7 +1872,8 @@ function moreMenu(){
     ['遊戲',[['settingsGame','設定'],['help','遊戲說明'],['menuGame','主選單'],['restart','重新輪迴']]]
   ];
   modal(`<h2>行囊與江湖</h2><p>${routes[p.route].name} · ${realms[p.realm]}　${ageText()}　靈石 ${p.money}</p>
-    <p class="muted">${$('saveStatus').textContent}</p><button onclick="wheel()">輪迴錄 · ${lineage.points} 點</button>
+    <p class="muted">${$('saveStatus').textContent}</p><div class="quick-grid"><button onclick="mirrorMenu()">問心鏡${seals[p.seal]?' · '+seals[p.seal].name:''}</button><button onclick="wheel()">輪迴錄 · ${lineage.points} 點</button></div>
+    ${bondPanel()}
     ${groups.map(([label,items])=>`<h3>${label}</h3><div class="quick-grid">${items.map(([id,name])=>`<button onclick="quickAction('${id}')">${name}</button>`).join('')}</div>`).join('')}
     <button onclick="resumeGame()">返回遊戲</button>`);
 }
@@ -1826,7 +1936,10 @@ function drawRivals(visible){
   for(const a of p.rivals.people){
     if(!a.alive||a.mission||p.rivals.companion===a.id||!visible(a.x,a.y))continue;
     drawCultivator(a.x,a.y,a.look,a.phase||0,a.dir||'down',a.moving,false,0);
-    if(a===nearest||a.injury>0||(dist(a,p)<118&&dist(a,p)>36))outlineText(a.name+(a===nearest?' · 互動':''),a.x,a.y-30,a===nearest?'#fff2b2':'#f0dbff',9,true);
+    if(a===previousPupil()&&!p.reunion){
+      outlineText('◇ '+a.name+' · 舊識',a.x,a.y-30,'#ffdf9b',10,true);
+      g.save();g.strokeStyle='#ffeab0';g.beginPath();g.ellipse(a.x,a.y+9,15,5,0,0,7);g.stroke();g.restore()
+    }else if(a===nearest||a.injury>0||(dist(a,p)<118&&dist(a,p)>36))outlineText(a.name+(a===nearest?' · 互動':''),a.x,a.y-30,a===nearest?'#fff2b2':'#f0dbff',9,true);
     if(a.injury>0)outlineText('重傷待援',a.x,a.y+17,'#efb096',8)
   }
 }
@@ -1909,26 +2022,98 @@ function weatherDetails(cx,cy,z){
   }
   g.restore()
 }
+// The overview is a decorative relief layer. Landmarks are drawn separately from explored cells.
+let reliefCache='';
 function reliefMap(){
-  let svg='<defs><linearGradient id="seaWash" x2="0" y2="1"><stop stop-color="#507d81"/><stop offset="1" stop-color="#173e56"/></linearGradient><pattern id="ripple" width="210" height="95" patternUnits="userSpaceOnUse"><path d="M0 36 Q52 -6 105 36 T210 36" fill="none" stroke="#a0d3bf" stroke-width="11"/></pattern></defs>';
-  for(const z of zones){
-    const colors=swatches[z.id],u=z.id==='sea',cold=['thunder','snow','heaven'].includes(z.id);
-    svg+=`<g transform="translate(${z.x} ${z.y})"><rect width="${z.w}" height="${z.h}" fill="${u?'url(#seaWash)':colors[1]}" opacity=".62"/>`;
-    if(u)svg+='<rect width="960" height="1440" fill="url(#ripple)" opacity=".4"/>';
-    for(let i=0;i<(z.w>960?24:9);i++){
-      const f=terrainNoise(z.x+13*i,z.y+15),x=100+(z.w-205)*f,y=215+(z.h-325)*terrainNoise(i+1,z.x+z.y);
-      svg+=`<g transform="translate(${x} ${y}) scale(${.7+.5*f})" opacity=".7">`;
-      if(u||['mountain','thunder','heaven','abyss','forbidden','snow','ruins'].includes(z.id)){
-        svg+=`<path d="M-122 0 L-48 -88 -14 -76 42 -180 130 0Z" fill="${colors[3]}"/><path d="M42 -180L9 -32 51 -49 122 0H-43Z" fill="${colors[4]}"/><path d="M42 -180L-3 -97 30 -122 46 -99 64 -118 85 -96Z" fill="${cold?'#fff2cc':colors[6]}"/>`;
-      }else svg+=`<path d="M0 -195L-58 -85H-25L-90 -14H-12V25H12V-14H90L25 -85H58Z" fill="${colors[3]}"/><path d="M0 -195L-20 -116H0L-57 -65H-9L-41 -27H10Z" fill="${colors[6]}"/>`;
-      svg+='</g>'
+  if(reliefCache)return reliefCache;
+  let out='<defs><linearGradient id="inkVeil" x2="0" y2="1"><stop stop-color="#051b2a" stop-opacity="0"/><stop offset="1" stop-color="#051422" stop-opacity=".95"/></linearGradient></defs>';
+  for(const [n,z] of zones.entries()){
+    const c=swatches[z.id],w=z.w,h=z.h,id=z.id,seed=n*737;
+    const cold=['snow','thunder','heaven'].includes(id),forest=['forest','sect','valley','town','secret'].includes(id);
+    const sky=id==='heaven'?'#f3a486':c[2];
+    out+=`<g transform="translate(${z.x},${z.y})"><clipPath id="boundary${n}"><rect width="${w}" height="${h}"/></clipPath><g clip-path="url(#boundary${n})">
+    <defs><linearGradient id="sky${n}" x2="0" y2="1"><stop stop-color="${c[3]}"/><stop offset=".43" stop-color="${sky}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>
+    <rect width="${w}" height="${h}" fill="url(#sky${n})"/>`;
+    if(['abyss','secret','heaven','ruins','sea','forbidden'].includes(id)){
+      const x=w*(id==='sea'?.68:.34),y=h*.29,r=h*.114;
+      out+=`<circle cx="${x}" cy="${y}" r="${r*1.37}" fill="none" stroke="#ffeec580" stroke-width="9"/><circle cx="${x}" cy="${y}" r="${r}" fill="${id==='abyss'?'#ff684c':'#ffeab9'}"/>`
     }
-    svg+=`<rect width="${z.w}" height="${z.h}" stroke="#ecd69f88" stroke-width="9" stroke-dasharray="36 24" fill="none"/></g>`
+    for(let i=0;i<6;i++){
+      const x=w*terrainNoise(i,seed),y=h*(.12+.33*terrainNoise(seed+98,i));
+      out+=`<path d="M${x-270} ${y}l220 -7 46 -14 64 12 145 6 -176 7z" fill="#fff8da66"/>`
+    }
+    for(let j=0;j<3;j++){
+      const count=Math.ceil(w/280)+2,base=h*(.60+j*.16);
+      for(let i=0;i<count;i++){
+        const x=w*(i-.23+terrainNoise(i+seed,j)*.46)/(count-1);
+        const peak=base-h*(.09+.32*terrainNoise(seed+i*11,j+72)+(id==='mountain'?.13:0));
+        const ww=160+terrainNoise(seed+j,i)*180;
+        out+=`<g transform="translate(${x} ${peak}) scale(${ww/200} ${(base-peak)/300})">
+          <path fill="${[c[1],c[4],c[3]][j]}" d="M-255 360L-114 150 -82 159 -45 55 -20 54 0 0 66 83 79 140 112 144 226 360Z"/>
+          <path fill="#061d38" opacity=".39" d="M0 0L66 83 79 140 112 144 226 360 45 360 -8 157 18 99Z"/>
+          <path fill="${cold?'#fff9e2':c[6]}" opacity="${cold?.95:.58}" d="M-80 151L-45 55 -20 54 0 0 66 83 76 132 26 66 8 86 -8 64 -36 103 -42 89Z"/></g>`
+      }
+      if(j!==2)out+=`<path d="M0 ${base-45}l${w*.58} -48 ${w*.42} 49 -${w*.41} 32 -${w*.59} -6Z" fill="#d7e7ce44"/>`
+    }
+    if(id==='sea'){
+      out+=`<rect y="650" width="960" height="790" fill="#206382"/>`;
+      for(let i=0;i<8;i++)out+=`<path d="M-100 ${678+i*77}q60 -57 120 0 ${'t120 0 '.repeat(9)}" fill="none" stroke="#a3ece2" stroke-width="14" opacity=".55"/>`
+    }
+    if(forest)for(let i=0;i<Math.ceil(w/56);i++){
+      const x=w*terrainNoise(i,seed+72),y=h*(.43+.39*terrainNoise(seed+4,i));
+      out+=`<path transform="translate(${x} ${y}) scale(${h/890})" d="M0 -143L-45 -43H-24L-69 25H-14V52H14V25H69L22 -43H45Z" fill="${c[3]}" stroke="${c[5]}" stroke-width="7"/>`
+    }
+    if(['secret','heaven','sect','town','forbidden'].includes(id)){
+      const floors=id==='town'?1:3;
+      out+=`<g transform="translate(${w*.53} ${h*.70}) scale(${h/880})" fill="#182638"><path d="M-4 -${floors===1?200:389}H4V0H-4Z"/>`;
+      for(let j=0;j<floors;j++)out+=`<g transform="translate(0 ${-j*88}) scale(${1-j*.12})"><path d="M-89 3V-90H-152L-202 -130 -149 -121 -37 -156 0 -192 37 -156 149 -121 202 -130 152 -90H89V3Z"/><path d="M-55 -66V-13M0 -66V-13M55 -66V-13" stroke="#ffce77" stroke-width="20"/></g>`;
+      out+='</g>'
+    }
+    if(id==='thunder')out+='<path d="M570 0L285 480 420 450 240 880 616 344 454 360 712 0Z" fill="#fff6c6"/>';
+    out+=`<rect y="${h-370}" width="${w}" height="370" fill="url(#inkVeil)"/><rect width="${w}" height="${h}" stroke="#f3ce91" stroke-width="16" fill="none"/></g></g>`
   }
-  return svg
+  reliefCache=out;return out
 }
 
-
+// Compass follows visible waypoints. Avoid searching again on every draw call.
+let compassCache=null;
+function guidedPath(d){
+  if(p.flight.active)return [d];
+  let c=compassCache;
+  if(!c||c.player!==p||c.key!==p.journey.target||dist(d,c.goal)>32||dist(p,c.origin)>112||
+     (dist(p,c.origin)>7&&!clearLine(p,c.points[0])&&last-c.time>300)){
+    const direct=clearLine(p,d);
+    const points=direct?[d]:findPath(p,d);
+    if(!points.length)points.push(d);
+    c=compassCache={player:p,key:p.journey.target,goal:{x:d.x,y:d.y},origin:{x:p.x,y:p.y},points,time:last}
+  }
+  while(c.points.length>1&&(dist(p,c.points[0])<5||clearLine(p,c.points[1])))c.points.shift();
+  if(c.points.length===1&&dist(c.points[0],d)<33)c.points[0]=d;
+  return c.points
+}
+function drawCompass(cx,cy){
+  const d=destination();if(!d||p.trial)return;
+  const path=guidedPath(d),guide=path[0];
+  const x=p.x-cx,y=p.y-cy,a=Math.atan2(guide.y-p.y,guide.x-p.x);
+  g.save();g.lineCap='round';g.setLineDash([2,7]);g.lineWidth=2.1;
+  g.lineDashOffset=still.matches?0:-last*.018;
+  g.strokeStyle='#a1ffe4c9';g.beginPath();
+  let from=p,budget=100;
+  g.moveTo(x,y);
+  for(const to of path){
+    const len=dist(from,to),rate=Math.min(1,budget/Math.max(.01,len));
+    g.lineTo(from.x+(to.x-from.x)*rate-cx,from.y+(to.y-from.y)*rate-cy);
+    budget-=len;if(budget<=0)break;from=to
+  }
+  g.stroke();g.restore();
+  const r=Math.min(42,Math.max(18,dist(p,guide)-4));
+  g.save();g.translate(x+r*Math.cos(a),y+r*Math.sin(a));g.rotate(a);
+  g.beginPath();g.moveTo(7,0);g.lineTo(-6,6);g.lineTo(-3,0);g.lineTo(-6,-6);g.closePath();
+  g.strokeStyle='#122722';g.lineWidth=2;g.stroke();g.fillStyle='#83ffdf';g.fill();g.restore();
+  g.save();g.fillStyle='#102622ed';g.fillRect(VIEW_W/2-50,6,108,18);
+  outlineText(d.name+' · '+Math.ceil(dist(p,d))+' 步',VIEW_W/2+4,18,'#a3ffe3',9,true);
+  g.restore()
+}
 
 function updateFirstSteps(){
   const early=p.realm===0;
@@ -1950,7 +2135,7 @@ function updateFirstSteps(){
 }
 function firstSteps(){
   const dock=document.querySelector('.combat-dock');
-  dock.insertAdjacentHTML('beforeend','<button id="objective"><b id="objectiveTitle"></b><small id="objectiveHint"></small></button><button id="artIndex">武技圖錄　›</button>');
+  dock.insertAdjacentHTML('beforeend','<button id="objective"><b id="objectiveTitle"></b><small id="objectiveHint"></small></button><button id="mirrorQuick">問心鏡</button><button id="artIndex">武技圖錄　›</button>');
   $('objective').onclick=()=>{
     if(paused||!activeLife)return;
     if(p.dungeon)return dungeonRoomMenu();
@@ -2020,7 +2205,19 @@ const gifts=[
 ];
 function loadLineage(){
   const empty={points:0,count:0,level:[0,0,0],records:[],choices:[]};
-  try{return JSON.parse(storageRead(SAVE_KEY)||'null')?.lineage||empty}catch{return empty}
+  const nat=v=>Number.isSafeInteger(v)&&v>=0?v:0;
+  try{
+    const raw=JSON.parse(storageRead(SAVE_KEY)||'null')?.lineage;
+    if(!raw)return empty;
+    const l={...empty,points:nat(raw.points),count:nat(raw.count),level:gifts.map((_,i)=>Math.min(5,nat(raw.level?.[i])))};
+    if(Array.isArray(raw.choices))l.choices=[...new Set(raw.choices.filter(k=>Object.hasOwn(TRAITS,k)))].slice(0,3);
+    if(Array.isArray(raw.records))for(const a of raw.records){
+      if(!a||!Object.hasOwn(routes,a.route)||!Number.isInteger(a.realm)||!realms[a.realm])continue;
+      l.records.push({no:nat(a.no),route:a.route,realm:a.realm,age:nat(a.age),kills:nat(a.kills),stamps:nat(a.stamps),
+        earned:nat(a.earned),pupil:a.pupil,weapon:a.weapon,seal:Number.isInteger(a.seal)?a.seal:undefined,reunion:a.reunion})
+    }
+    return l
+  }catch{return empty}
 }
 let lineage=loadLineage(),chosenTrait='',hitStop=0;
 const still=matchMedia('(prefers-reduced-motion: reduce)');
@@ -2038,7 +2235,7 @@ function settle(){
   const l=clone(lineage),earned=reward(p);
   l.count++;l.points+=earned;l.choices=rollFates();
   const pupil=p.rivals.people.filter(a=>a.alive&&a.relation==='弟子').sort((a,b)=>b.bond-a.bond)[0];
-  l.records.unshift({no:l.count,route:p.route,realm:p.realm,kills:p.kills,age:Math.floor(p.ageDays/365),earned,pupil:pupil?.id,stamps:p.journey.stamps.length});
+  l.records.unshift({no:l.count,route:p.route,weapon:p.weapon,seal:p.seal,reunion:p.reunion,realm:p.realm,kills:p.kills,age:Math.floor(p.ageDays/365),earned,pupil:pupil?.id,stamps:p.journey.stamps.length});
   if(!storageWrite(SAVE_KEY,{version:1,ended:true,lineage:l})){say(storageError);return}
   lineage=l;activeLife=false;p=null;checkpoint=null;chosenTrait='';$('game').hidden=true;
   wheel()
@@ -2047,14 +2244,14 @@ function wheel(){
   const l=lineage,canSpend=!activeLife&&!readLife();
   const rows=l.records.map(a=>{
     const pupil=RIVAL_DEFS.find(r=>r.id===a.pupil);
-    return '<div class="story-card"><h3>第 '+a.no+' 世　'+routes[a.route].name+' · '+realms[a.realm]+'</h3><p>'+a.age+' 歲　擊敗 '+a.kills+'　拓碑 '+a.stamps+'　獲 '+a.earned+' 點</p>'+(pupil?'<p>弟子 '+pupil.name+' 留下了前世信物。</p>':'')+'</div>'
+    return '<div class="memory">'+portrait(a.route,'echo-face',true)+'<div><b>第 '+a.no+' 世　'+routes[a.route].name+' · '+realms[a.realm]+'</b><small>'+a.age+' 歲　擊敗 '+a.kills+'　拓碑 '+a.stamps+'　獲 '+a.earned+' 點</small>'+(seals[a.seal]?'<small>心印 · '+seals[a.seal].name+'</small>':'')+(pupil?'<small>弟子 '+pupil.name+' 留下了前世信物。</small>':'')+'</div></div>'
   }).join('');
   modal(`<h2>輪迴因果 · 第 ${l.count+1} 世</h2>
-  <div class="atlas-boons">輪迴點　${l.points}　／　已結算 ${l.count} 世</div>
-  <p>身死或成帝後，結束此生可得 1 點。每升一境、每通關一處不同秘境、每拓三碑各加 1 點，成帝另加 10 點。回溯與中途放棄不結算。</p>
+  <div class="bank"><i>迴</i><div>輪迴點　<b>${l.points}</b><small>已結算 ${l.count} 世${canSpend&&l.records.length?'　·　上一世 +'+l.records[0].earned+' 點':''}</small></div></div>
+  <details class="point-rule"><summary>如何獲得輪迴點</summary>身死或成帝後，結束此生可得 1 點。每升一境、每通關一處不同秘境、每拓三碑各加 1 點，成帝另加 10 點。回溯與中途放棄不結算。</details>
   <h3>傳承修行</h3><p>${canSpend?'每項至多五級，效果跨世保留。':'結算後、下一世開始前可提升傳承。'}</p>
-  ${gifts.map(([n,desc],i)=>{const v=l.level[i];return `<button onclick="invest(${i})" ${!canSpend||v>=5||l.points<v+1?'disabled':''}>${n}　${v}/5　${v>=5?'圓滿':'消耗 '+(v+1)+' 點'}<br><small>每級${desc}</small></button>`}).join('')}
-  ${canSpend?'<button onclick="startScreen()">踏入下一世</button>':''}
+  ${gifts.map(([n,desc],i)=>{const v=l.level[i];return `<button class="talent" onclick="invest(${i})" ${!canSpend||v>=5||l.points<v+1?'disabled':''}><strong>${n}　${v}/5</strong><span>${v>=5?'圓滿':'消耗 '+(v+1)+' 點'}</span><small>每級${desc}</small><div>${[1,2,3,4,5].map(j=>'<i class="'+(v>=j?'lit':'')+'"></i>').join('')}</div></button>`}).join('')}
+  ${canSpend?'<button class="mirror-gold" onclick="startScreen()">踏入下一世</button>':''}
   <button onclick="${activeLife?'resumeGame()':'mainMenu()'}">返回</button>
   <h3>歷世紀錄</h3>${rows||'<p>此生尚未落筆。</p>'}`)
 }
@@ -2099,7 +2296,420 @@ function realmAura(x,y){
   g.restore()
 }
 
-styleDock();firstSteps();
+// 踏影步以短距離分段移動，沿用世界碰撞及秘境邊界。
+const shadowStep={time:0,riposte:0,trail:[],x:0,y:0,deflected:false};
+function clearStep(){
+  Object.assign(shadowStep,{time:0,riposte:0,trail:[],x:0,y:0,deflected:false})
+}
+function stepLabel(){
+  const b=$('evade'),cd=p.stepCD||0;
+  const label=shadowStep.riposte>0?'反擊':cd>0?Math.ceil(cd*10)/10+'s':'踏影';
+  if(b.textContent!==label)b.textContent=label;
+  b.classList.toggle('recharging',cd>0);
+  b.classList.toggle('riposte',shadowStep.riposte>0)
+}
+function evade(){
+  if(paused||!activeLife||!p||p.hp<=0||p.stepCD>0)return;
+  if(p.flight.active){say('御劍中無法踏影。');return}
+  const st=statusOf(p);
+  if(st.stun>0||st.paralyze>0){say('受制中，無法踏影。');return}
+  let x=(keys.right?1:0)-(keys.left?1:0),y=(keys.down?1:0)-(keys.up?1:0);
+  if(joyId!==null){x=joy.x;y=joy.y}
+  let len=Math.hypot(x,y);
+  if(len<.08){x=0;y=0;len=1}
+  if(p.trial&&!x&&!y){say('天雷無法格擋，搭配方向移動閃避。');return}
+  Object.assign(shadowStep,{time:.30,x:x/len,y:y/len,deflected:false,trail:[]});
+  p.stepCD=3.4;playSfx('stepWind');stepLabel();
+  if(!p.stepLearned){
+    p.stepLearned=true;say('配合方向踏影，原地按可格擋。精準閃避後一擊必暴。')
+  }
+}
+function tickStep(dt){
+  const s=shadowStep;
+  p.stepCD=Math.max(0,(p.stepCD||0)-dt);
+  s.riposte=Math.max(0,s.riposte-dt);
+  for(const pt of s.trail)pt.life-=dt;
+  if(s.trail.length)s.trail=s.trail.filter(pt=>pt.life>0);
+  if(s.time>0){
+    const travel=Math.min(dt,Math.max(0,s.time-.12))*245;
+    if(travel>0&&(s.x||s.y)){
+      if(!still.matches&&(!s.trail.length||dist(p,s.trail.at(-1))>7))
+        s.trail.push({x:p.x,y:p.y,life:.24});
+      if(p.dungeon)arenaMove(p,s.x*travel,s.y*travel);
+      else moveEntity(p,s.x*travel,s.y*travel)
+    }
+    s.time=Math.max(0,s.time-dt)
+  }
+  stepLabel()
+}
+function deflect(){
+  const s=shadowStep;
+  if(s.time<=0||p.trial)return false;
+  if(!s.deflected){
+    const perfect=s.time>=.12;
+    s.deflected=true;p.combatLock=5;
+    if(perfect){s.riposte=2.4;p.cd=0}
+    impactFX(p.x,p.y,'#7fffe2',perfect?22:9);
+    damageTexts.push({x:p.x,y:p.y-24,text:perfect?'完美 · 反擊':'化解',color:'#aaffee',life:.8});
+    if(perfect&&!still.matches)hitStop=performance.now()+62;
+    playSfx('parry');stepLabel()
+  }
+  return true
+}
+function drawStep(x,y){
+  const s=shadowStep;
+  if(!s.trail.length&&!s.time&&!s.riposte)return;
+  g.save();
+  for(const pt of s.trail){
+    g.globalAlpha=pt.life*1.7;
+    g.drawImage(paintFigure(p.route,heroDir,1,true),x+pt.x-p.x-24,y+pt.y-p.y-32,48,48)
+  }
+  g.globalAlpha=1;
+  if(s.time>0||s.riposte>0){
+    const col=s.riposte?'#ffe191':'#93ffe9',r=s.time>0?22:20;
+    g.translate(x,y-8);g.strokeStyle=col;g.lineWidth=1.5;
+    g.fillStyle=s.riposte?'#ffc45b27':'#62ffe62c';
+    g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.fill();g.stroke();
+    if(!still.matches)g.rotate(last*.004);
+    for(let i=0;i<4;i++){
+      g.rotate(Math.PI/2);polygon(g,col,-2,-r,0,-r-5,2,-r,0,-r+5)
+    }
+  }
+  g.restore()
+}
+function stepBindings(){
+  $('evade').onclick=evade;bindIndependentButton('evade');
+  $('mirrorQuick').onclick=mirrorMenu;bindIndependentButton('mirrorQuick')
+}
+
+// 問心鏡。鏡中時間獨立於大地圖，只有選定心印才會改動本世。
+const seals=[
+  {name:'長明',mark:'生',desc:'氣血上限 +15%，立即回滿氣血',hp:1.15},
+  {name:'破曉',mark:'破',desc:'武器傷害 +10%，暴擊率增加 4 個百分點',damage:1.1},
+  {name:'觀瀾',mark:'悟',desc:'修煉與煉魂收益 +25%，飢餓消耗 −15%',training:1.25,soul:1.25,hunger:.85}
+];
+const mirrorForms=[
+  {name:'劍',color:'#ffcd89',sound:'sword'},
+  {name:'弓',color:'#85f2df',sound:'bow'},
+  {name:'雷',color:'#d6b8ff',sound:'book'}
+];
+const mirrorRounds=6,mirrorGoal=4;
+let reflection=null,mirrorFrame=0;
+function endReflection(){
+  if(mirrorFrame)cancelAnimationFrame(mirrorFrame);
+  reflection=null;mirrorFrame=0
+}
+function mirrorOpen(){
+  return activeLife&&p&&p.hp>0&&p.realm<9&&!p.trial&&!p.dungeon&&!p.flight.active
+}
+function previousPupil(){
+  const id=lineage.records[0]?.pupil;
+  return id&&p?.rivals.people.find(a=>a.id===id)
+}
+function bondPanel(){
+  const a=previousPupil();
+  if(!a)return '';
+  const met=p.reunion;
+  const lead=met?'故人重逢 · '+(met===1?'傳燈':'同道'):a.alive?'前世弟子 · '+zoneAt(a.x,a.y).name:'故人已逝';
+  const note=met?(met===1?'你把玉佩交還給了故人。':'你們將玉佩各留一半。'):a.alive?'帶著半枚舊玉，去見曾與你同行的人。':'舊玉仍在，故人難尋。';
+  const near=rivalNearby(a.id)||p.rivals.companion===a.id;
+  const btn=met||!mirrorOpen()||!a.alive||a.mission?'':'<button onclick="'+(near?'reunionTalk()':"trackJourney('pupil')")+'">'+(near?'相認':'尋人')+'</button>';
+  return '<div class="memory">'+portrait(a.look,'echo-face')+'<div><b>'+a.name+'</b>　'+lead+'<small>'+note+'</small></div>'+btn+'</div>'
+}
+function reunionReady(){
+  const a=previousPupil();
+  return a&&a.alive&&!a.mission&&!p.reunion&&mirrorOpen()&&(rivalNearby(a.id)||p.rivals.companion===a.id)
+}
+function reunionTalk(){
+  if(!reunionReady())return;
+  const a=previousPupil(),r=lineage.records[0];
+  modal(`<h2>半枚舊玉</h2>
+    <div class="old-friends">${portrait(p.route,'echo-face',true)}<i>◇</i>${portrait(a.look,'echo-face')}</div>
+    <h3>${a.name}</h3><p>「師父，你從前說，若有來世，便拿這半枚玉來換一壺茶。我等了好久，茶都換了幾回。」</p>
+    <p>兩片殘玉在掌心合攏。第 ${r.no} 世，你以${realms[r.realm]}之身離去，曾經教過的那個孩子，如今已能獨當一面。</p>
+    <button class="echo-choice" onclick="resolveReunion(1)"><b>把玉交還，請故人指點</b><small>羈絆 +20 · 修為 +${Math.ceil(need()*.2)} · 靈藥 +3</small></button>
+    <button class="echo-choice" onclick="resolveReunion(2)"><b>各留一半，今生以友相稱</b><small>羈絆 +40 · 回春丹 +2 · 乾糧 +3</small></button>
+    <button onclick="resumeGame()">改日再談</button>`)
+}
+function resolveReunion(i){
+  if(!reunionReady()||![1,2].includes(i))return;
+  const a=previousPupil();p.reunion=i;
+  if(p.journey.target?.kind==='pupil')p.journey.target=null;
+  a.bond=Math.min(100,a.bond+(i===1?20:40));
+  if(i===1){p.xp+=Math.ceil(need()*.2);p.herb+=3}
+  else{p.healStock+=2;p.food.dry+=3}
+  addRivalNews(a.name+(i===1?' 與你在山中論道，將昔年所學傾囊相授。':' 繫上半枚玉佩，與你相約再闖江湖。'));
+  persistLife();playSfx('reward');hud();resumeGame();say(p.rivals.news[0]);
+  showSceneCue(i===1?'一燈傳一燈':'故人如初',a.name+' · 羈絆 '+a.bond,'#f2cc8d',2.4,true)
+}
+function reflectionName(){
+  const r=lineage.records[0];
+  return r?'第 '+r.no+' 世 · '+routes[r.route].name+' · '+realms[r.realm]:'心魔 · 未來之影'
+}
+function mirrorMenu(){
+  if(!activeLife||!p||p.hp<=0||p.realm===9)return;
+  const seal=seals[p.seal],r=lineage.records[0];
+  const lock=p.trial?'渡劫結束':p.dungeon?'離開秘境':p.flight.active?'落地':'';
+  modal(`<h2>問心鏡</h2><div class="glass"><canvas id="moon" width="720" height="374"></canvas>
+      <div class="echo-caption">今生<span>${reflectionName()}</span></div></div>
+    <p class="echo-verse">${r?'「你還記得，那一世為何踏上仙途嗎？」':'「若前路無人，你敢與自己一戰嗎？」'}</p>
+    ${seal?'<div class="memory"><i>'+seal.mark+'</i><div><b>心印 · '+seal.name+'</b><small>'+seal.desc+'。本世已領取，可再切磋。</small></div></div>':'<p>六式接下四式，便可自選一枚本世心印。落敗不扣氣血，隨時能再挑戰。</p>'}
+    <button class="mirror-gold" onclick="beginMirror()" ${lock?'disabled':''}>${lock?lock+'後方可入鏡':seal?'再戰鏡影':'入 鏡 問 心'}</button>
+    <p class="echo-help">金圈縮入光環、顯示「接招」時，按下同字的招式。每式只能按一次。電腦可按 1、2、3。</p>
+    ${bondPanel()}<button onclick="resumeGame()">返回遊戲</button>`);
+  mountReflection('idle')
+}
+// Each hand contains two of every sign, seeded with the previous weapon.
+function mirrorHand(){
+  const w=lineage.records[0]?.weapon;
+  const first=w?['sword','bow','book'].indexOf(w):0;
+  const deck=[0,0,1,1,2,2],out=deck.splice(Math.max(0,deck.indexOf(first)),1);
+  while(deck.length){
+    const choices=deck.filter(n=>n!==out.at(-1));
+    const pick=choices.length?choices[Math.floor(Math.random()*choices.length)]:deck[0];
+    out.push(deck.splice(deck.indexOf(pick),1)[0])
+  }
+  return out
+}
+function beginMirror(){
+  if(!mirrorOpen())return;
+  modal(`<section id="duel">
+    <header><b>問心鏡</b><span id="roundMark"></span><button onclick="mirrorMenu()">離鏡</button></header>
+    <div class="glass"><canvas id="moon" width="720" height="374"></canvas>
+    <div class="echo-caption">今生<span>${reflectionName()}</span></div></div>
+    <div class="scoreline"><div id="scoreGems"></div><span id="scoreCount"></span></div>
+    <div id="signHint" role="status"></div>
+    <div id="signs">${mirrorForms.map((a,i)=>'<button style="--glow:'+a.color+'" onclick="answerMirror('+i+')"><b>'+a.name+'</b><small>'+(i+1)+'</small></button>').join('')}</div>
+  </section>`);
+  mountReflection('play');nextMirrorSign()
+}
+function nextMirrorSign(){
+  const d=reflection;
+  d.phase='wait';d.elapsed=0;d.result='';
+  d.form=d.hand[d.hits.length];
+  d.windup=[1.65,1.4,1.2,1.5,1.05,1.2][d.hits.length];
+  d.window=d.hits.length<2?.85:.64;
+  $('roundMark').textContent='第 '+(d.hits.length+1)+' / 6 式';
+  $('scoreCount').textContent='接招 '+d.hits.filter(Boolean).length+' / '+mirrorGoal;
+  $('scoreGems').innerHTML=Array.from({length:mirrorRounds},(_,i)=>'<i class="'+(i===d.hits.length?'now':d.hits[i]?'hit':i<d.hits.length?'miss':'')+'"></i>').join('');
+  signalMirror('凝神 · 等待光圈收攏','#f8d496');
+  playSfx('warning')
+}
+function signalMirror(text,color){
+  const b=$('signHint');b.textContent=text;b.style.color=color;
+  for(const [i,btn] of [...$('signs').children].entries())btn.classList.toggle('ready',reflection.phase==='open'&&i===reflection.form)
+}
+function answerMirror(i){
+  const d=reflection;
+  if(!d||d.type!=='play'||d.phase==='hit'||!mirrorOpen())return;
+  const good=i===d.form&&d.phase==='open',perfect=good&&d.elapsed<.31;
+  if(perfect)d.perfect++;
+  d.hits.push(good);
+  d.result=good?(perfect?'完美化解':'化解'):(i<0?'慢了一步':d.phase==='wait'?'出手太早':'招式不合');
+  d.phase='hit';d.elapsed=0;
+  signalMirror(d.result,good?'#95f7df':'#ffae9f');
+  $('scoreGems').children[d.hits.length-1].className=good?'hit':'miss';
+  $('scoreCount').textContent='接招 '+d.hits.filter(Boolean).length+' / '+mirrorGoal;
+  playSfx(good?'parry':'hurt')
+}
+function stepMirror(d,dt){
+  d.elapsed+=dt;
+  if(d.phase==='wait'&&d.elapsed>=d.windup){
+    d.elapsed=0;d.phase='open';
+    const form=mirrorForms[d.form];signalMirror('接招　·　'+form.name,form.color);
+    playSfx(form.sound)
+  }else if(d.phase==='open'&&d.elapsed>=d.window)answerMirror(-1);
+  else if(d.phase==='hit'&&d.elapsed>=.78){
+    if(d.hits.length===mirrorRounds)mirrorResult(d);
+    else nextMirrorSign()
+  }
+}
+function mirrorResult(d){
+  const score=d.hits.filter(Boolean).length,won=score>=mirrorGoal;
+  const canClaim=won&&!seals[p.seal];
+  modal(`<h2>${won?'鏡心澄明':'鏡影未散'}</h2>
+    <div class="glass"><canvas id="moon" width="720" height="374"></canvas></div>
+    <p class="echo-verse">化解 ${score} / 6　·　完美 ${d.perfect} 次</p>
+    ${canClaim?'<p>選擇一枚心印，效力持續至本世結束。</p>'+seals.map((a,i)=>'<button class="echo-choice" onclick="claimSeal('+i+')"><i>'+a.mark+'</i><span><b>'+a.name+'</b><small>'+a.desc+'</small></span></button>').join(''):
+    '<p>'+(won?'你已擁有本世心印，鏡中故人向你拱手作別。':'湊足四次化解便能破鏡。等到按鍵發光時再出手。')+'</p><button class="mirror-gold" onclick="beginMirror()">再戰一次</button>'}
+    <button onclick="${canClaim?'mirrorMenu()':'resumeGame()'}">${canClaim?'放棄本次獎勵，返回鏡前':'返回遊戲'}</button>`);
+  mountReflection(won?'won':'lost');
+  reflection.canClaim=canClaim;playSfx(won?'reward':'trial')
+}
+function claimSeal(i){
+  if(!mirrorOpen()||!reflection?.canClaim||seals[p.seal]||!seals[i])return;
+  reflection.canClaim=false;p.seal=i;if(i===0)p.hp=maxhp();
+  persistLife();hud();resumeGame();playSfx('reward');
+  showSceneCue('心印 · '+seals[i].name,'鏡中得悟 · 今世相隨','#ffe0a4',2.5,true);
+  say('心印 · '+seals[i].name+'，'+seals[i].desc)
+}
+function mountReflection(type){
+  const canvas=$('moon'),ctx=canvas.getContext('2d');
+  const d=reflection={type,t:0,ctx,hand:mirrorHand(),hits:[],perfect:0,back:mirrorLandscape(type==='emperor')};
+  let time=performance.now();
+  function frame(now){
+    if(d!==reflection||!paused||!canvas.isConnected)return;
+    const dt=clamp((now-time)/1000,0,.06);time=now;
+    if(!document.hidden){
+      if(!still.matches)d.t+=dt;
+      if(type==='play')stepMirror(d,dt);
+      if(d!==reflection)return;
+      paintMirror(d)
+    }
+    if(!still.matches||type==='play')mirrorFrame=requestAnimationFrame(frame)
+  }
+  mirrorFrame=requestAnimationFrame(frame)
+}
+
+// 雙層畫布。只在開場時畫山脊、塔與倒影，逐幀繪製人物和招式。
+function mirrorLandscape(gold){
+  const layer=document.createElement('canvas');layer.width=720;layer.height=374;
+  const q=layer.getContext('2d');q.scale(2,2);
+  const sky=q.createLinearGradient(0,0,0,154);
+  (gold?['#271f3a','#994941','#ffb866','#ffefaf']:['#071532','#1d4673','#72bac1','#ffc186']).forEach((c,i)=>sky.addColorStop(i/3,c));
+  q.fillStyle=sky;q.fillRect(0,0,360,187);
+  const light=q.createRadialGradient(180,70,17,180,70,112);
+  light.addColorStop(0,gold?'#ffcd71bb':'#abfdff99');light.addColorStop(1,'#fffacd00');
+  q.fillStyle=light;q.fillRect(0,0,360,146);
+  const disc=(x,y,r,c)=>{q.fillStyle=c;q.beginPath();q.arc(x,y,r,0,7);q.fill()};
+  for(let i=0;i<146;i++)disc(terrainNoise(i,22)*360,terrainNoise(i,73)*82,.15+terrainNoise(i,19)*.65,'#fff5ceaa');
+  q.lineWidth=.55;
+  for(let i of [38,41,58,59,78]){
+    q.strokeStyle=gold?'#ffee9ebb':'#c7feff70';q.beginPath();q.arc(180,72,i,0,7);q.stroke()
+  }
+  disc(180,72,34,gold?'#fff6b3':'#fafff1');
+  for(let i=0;i<50;i++){
+    const x=terrainNoise(i,54)*360,y=terrainNoise(i,90)*63+49;
+    polygon(q,'#ffefc630',x-44,y,x-2,y-1.5,x+4,y-2,x+36,y,x+4,y+1)
+  }
+  for(let j=0;j<3;j++){
+    const c=(gold?['#a1534a','#643847','#332438']:['#438299','#265376','#102d4b'])[j];
+    for(let i=0;i<12;i++){
+      const x=i*35-12+terrainNoise(i,j+7)*24,y=104+14*j-36*terrainNoise(i,j+16)-Math.abs(180-x)*.18,
+        a=terrainNoise(i,j+56)*10+10;
+      polygon(q,c,x-42,145,x-a,y+24,x-6,y+17,x-4,y+3,x,y,x+4,y+2,x+a,y+34,x+a+4,y+37,x+39,145);
+      polygon(q,'#ffdea82e',x,y,x+4,y+2,x+a,y+34,x+4,y+22,x-2,y+9)
+    }
+    for(let i=0;i<16;i++){
+      const y=99+j*10+terrainNoise(i,j+92)*16,x=terrainNoise(i,j)*360;
+      q.fillStyle='#d7edf324';q.beginPath();q.ellipse(x,y,35,1.9,0,0,7);q.fill()
+    }
+  }
+  const dark=gold?'#311d32':'#0c203d';
+  for(let x of [22,331]){
+    const y=x===22?86:96;
+    q.fillStyle=dark;q.fillRect(x-1,y-48,2,68);
+    for(let i=0;i<4;i++){
+      const w=13-i*2,b=y-i*10;
+      q.fillStyle=dark;q.fillRect(x-w*.65,b-1,w*1.3,11);
+      for(let s of [-1,1])polygon(q,dark,x,b-8,x+s*w,b-1,x+s*(w+3),b-3,x+s*w,b+1,x,b+2);
+      q.fillStyle='#ffd18d';q.fillRect(x-3,b+3,1,3);q.fillRect(x+2,b+3,1,3)
+    }
+    polygon(q,dark,x-32,141,x-21,y+11,x-4,y+6,x+23,y+14,x+43,141)
+  }
+  const lake=q.createLinearGradient(0,131,0,187);
+  lake.addColorStop(0,gold?'#cb7644':'#4a9bac');lake.addColorStop(.2,gold?'#843e34':'#155378');lake.addColorStop(1,'#081530');
+  q.fillStyle=lake;q.fillRect(0,131,360,56);
+  for(let i=0;i<430;i++){
+    const y=terrainNoise(i,91)*56;
+    q.fillStyle=i<200?'#ddfaff66':i<260?'#fcf1ac66':'#08183050';
+    q.fillRect(i<200?180+(terrainNoise(i,33)-.5)*(25+y*2):360*terrainNoise(i,33),131+y,terrainNoise(i,78)*14,.48)
+  }
+  return layer
+}
+function paintMirror(d){
+  const q=d.ctx,t=d.t,playing=d.type==='play',imperial=d.type==='emperor',
+    struck=d.phase==='hit',good=struck&&d.hits.at(-1),r=lineage.records[0];
+  const k=struck?Math.min(1,d.elapsed/.62):0,move=still.matches?0:Math.sin(k*Math.PI);
+  q.save();q.setTransform(2,0,0,2,0,0);q.drawImage(d.back,0,0,360,187);
+  function ring(x,y,rx,ry,c,w=1){
+    q.lineWidth=w;q.strokeStyle=c;q.beginPath();q.ellipse(x,y,rx,ry,0,0,Math.PI*2);q.stroke()
+  }
+  function motes(x,y,s,w,c){
+    q.save();q.translate(x,y);q.rotate(s);
+    polygon(q,c,0,-w*2.6,.7*w,-.65*w,2*w,0,.7*w,.65*w,0,w*2.6,-.7*w,.65*w,-2*w,0,-.7*w,-.65*w);q.restore()
+  }
+  function actor(role,x,y,size,side,c,frame){
+    q.save();q.translate(x,y);
+    q.fillStyle='#071730ac';q.beginPath();q.ellipse(0,0,size*.48,9,0,0,7);q.fill();
+    for(const v of [.36,.46,.5])ring(0,0,size*v,size*v*.24,c,v===.46?1.35:.5);
+    for(let i=0;i<10;i++){
+      const a=t+i*Math.PI/5;motes(size*.47*Math.cos(a),size*.115*Math.sin(a),0,.9,c)
+    }
+    q.imageSmoothingEnabled=false;
+    const pixel=paintFigure(role,side,frame,true);
+    q.save();q.scale(1,-.67);q.globalAlpha=.2;
+    q.drawImage(pixel,-size*.5,-size*.9,size,size);q.restore();
+    q.shadowColor=c;q.shadowBlur=12;
+    if(side==='left'){
+      q.filter='hue-rotate(-38deg) saturate(.68) brightness(1.16)';
+      q.globalAlpha=.88
+    }
+    q.drawImage(pixel,-size*.5,-size*.89+Math.sin(t*2)*1.5,size,size);q.restore()
+  }
+  if(imperial||d.type==='won'){
+    q.save();q.translate(180,73);q.rotate(t*.16);
+    for(let i=0;i<32;i++){
+      q.rotate(Math.PI/16);
+      const l=i%4?60:90;
+      polygon(q,'#ffefac88',-1,-41,-1,-l+6,0,-l,1,-l+6,1,-41);
+      motes(0,-57,0,i%4?1.5:2.9,'#fff5b1')
+    }
+    q.restore();
+    actor(p.route,180,150,104,'down','#ffdf81',0)
+  }else{
+    const other=r?.route||'demon';
+    actor(p.route,69+(good?20:-9)*move,148,85,'right','#88ffea',struck?(good?5:6):0);
+    actor(other,291+(good?9:-20)*move,148,85,'left','#ffcb8c',struck?(good?6:5):playing?5:0);
+    if(playing){
+      const form=mirrorForms[d.form],open=d.phase==='open';
+      if(!struck){
+        const f=open?1:Math.min(1,d.elapsed/d.windup);
+        const rad=open?30:63-33*f;
+        q.fillStyle='#09172cf2';q.beginPath();q.arc(180,72,30,0,7);q.fill();
+        ring(180,72,31,31,form.color,2);
+        ring(180,72,rad,rad,'#ffde85',open?4:1.45);
+        if(open){
+          q.lineWidth=4;q.strokeStyle='#ffffff';q.beginPath();
+          q.arc(180,72,35,-Math.PI/2,Math.PI*(1.5-2*d.elapsed/d.window));q.stroke()
+        }
+        for(let i=0;i<4;i++){
+          const a=t+i*Math.PI/2;motes(180+Math.cos(a)*rad,72+Math.sin(a)*rad,a,2,'#fff4aa')
+        }
+        q.font='bold 32px serif';q.textAlign='center';q.fillStyle=form.color;q.fillText(form.name,180,83);
+        const start=266-55*f;
+        for(let j=0;j<3;j++){
+          const y=103+(j-1)*10,x=start+7*j;
+          if(d.form===0)polygon(q,'#ffedc7',x-10,y,x+15,y-2,x+33,y+1,x+15,y+2);
+          if(d.form===1)polygon(q,'#bdffee',x-12,y,x,y-3,x-2,y-.7,x+33,y,x-2,y+.7,x,y+3);
+          if(d.form===2)polygon(q,'#eee0ff',x+34,55+j*14,x+11,y-8,x+15,y-5,x-10,y+8,x+9,y-5,x+6,y-8)
+        }
+      }else{
+        const tone=good?'#abffed':'#ff947c',x=180+(good?1:-1)*Math.min(1,k*2)*107;
+        q.globalAlpha=1-k;
+        ring(x,104,16+31*k,21+44*k,tone,2.5);
+        for(let i=0;i<16;i++){
+          const a=i*2.4,length=9+terrainNoise(i,3)*78*k;
+          motes(x+Math.cos(a)*length,104+Math.sin(a)*length,a,1.9,tone)
+        }
+        polygon(q,tone,51,141,177,94,313,58,185,102);q.globalAlpha=1
+      }
+    }else{
+      const color='#c49a57';
+      q.fillStyle='#fff9db';q.beginPath();q.arc(180,72,17,0,7);q.fill();
+      ring(180,72,17,17,color);
+      q.fillStyle='#194261';q.textAlign='center';q.font='bold 20px serif';q.fillText('心',180,79)
+    }
+  }
+  for(let i=0;i<32;i++){
+    const x=(i*77+t*(3+i%8))%360,y=178-(i*37+t*(4+i%10))%145;
+    motes(x,y,t+i, .47+(i%4)*.25,imperial?'#fff4b7':'#ffdf95cf')
+  }
+  q.restore()
+}
+
+
+styleDock();firstSteps();stepBindings();
 c.addEventListener('click',event=>{
   if(!activeLife||p.dungeon||paused)return;
   const bounds=c.getBoundingClientRect();
