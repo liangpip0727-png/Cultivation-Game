@@ -74,8 +74,8 @@ function createRealm3D(){
  function channel(i,z){return rivers[i]+sin(z*.012+i)*21+sin(z*.004)*22}
  function wet(x,z){let d=999;for(let i=0;i<4;i++)if(abs(x-rivers[i])<140)d=min(d,abs(x-channel(i,z)));return d}
  function height(x,z){
-   const plain=1-smooth(115,255,Math.hypot(x-320,z-360));
-   const village=1-smooth(132,260,Math.hypot(x-320,z-1080));
+   const plain=1-smooth(115,255,Math.hypot(x-births.genius.x,z-births.genius.y));
+   const village=1-smooth(132,260,Math.hypot(x-births.common.x,z-births.common.y));
    const camp=1-smooth(130,220,Math.hypot(x-960,z-1080));
    const ridge=smooth(1220,1540,x)*(1-smooth(1600,2000,x));
    const coast=smooth(3840,4010,x)*(1-smooth(4620,4800,x))*(1-smooth(1330,1510,z));
@@ -85,7 +85,8 @@ function createRealm3D(){
    h=h*(1-plain-village-camp)+plain*32+village*14+camp*11;
    h=h*(1-coast)+coast*(6+17*sin(x*.018)*sin(z*.019));
    const d=wet(x,z);
-   return h*smooth(20,92,d)-5*(1-smooth(17,29,d))
+   const approach=smooth(45,340,edgeRange(x,z));
+   return (h*approach+9*(1-approach))*smooth(20,92,d)-5*(1-smooth(17,29,d))
  }
  function ground(x,z){
    if(p?.dungeon)return 0;
@@ -107,7 +108,7 @@ function createRealm3D(){
    }
    return water.done()
  }
- const colorsByZone={sect:'#80b877',town:'#a8bf61',valley:'#95c967',forest:'#488470',abyss:'#723550',ruins:'#c37f47',secret:'#518680',snow:'#daeff7',sea:'#68ada5',thunder:'#6b77a0',forbidden:'#614763',heaven:'#98cbb6',mountain:'#6b9563'};
+ const colorsByZone={beyond:'#1a1026',sect:'#80b877',town:'#a8bf61',valley:'#95c967',forest:'#488470',abyss:'#723550',ruins:'#c37f47',secret:'#518680',snow:'#daeff7',sea:'#68ada5',thunder:'#6b77a0',forbidden:'#614763',heaven:'#98cbb6',mountain:'#6b9563'};
  const tileSize=240,tiles=new Map();
  function makeTile(tx,tz){
    const x=tx*tileSize,z=tz*tileSize,end=x+tileSize,b=batch(landscape);
@@ -115,13 +116,13 @@ function createRealm3D(){
    for(let u=x;u<end;u+=8)for(let v=z;v<z+tileSize;v+=8){
      const h=height(u,v),zone=zoneAt(u,v).id,d=wet(u,v),a=N(u,v);
      const track=road(u+4,v+4),village=zone==='sect'||zone==='town';
-     const tint=track?(village?'#d7c8aa':'#c4a87d'):d<39?'#d3c8a6':colorsByZone[zone];
-     const co=color(tint).clone().multiplyScalar(.85+.2*a+.05*sin(v*.2+u*.1));
+     const tint=zone==='beyond'?'#23182d':track?(village?'#d7c8aa':'#c4a87d'):d<39?'#d3c8a6':colorsByZone[zone];
+     const co=color(tint).clone().lerp(color('#261a2f'),.91*(1-smooth(0,42,edgeRange(u,v)))).multiplyScalar(.85+.2*a+.05*sin(v*.2+u*.1));
      const c='#'+co.getHexString();
      const A=[u,h,v],B=[u,height(u,v+8),v+8],C=[u+8,height(u+8,v+8),v+8],D=[u+8,height(u+8,v),v];
      b.quad(A,B,C,D,c);
      if(h<0&&zone==='sea')b.quad([u,0,v],[u,0,v+8],[u+8,0,v+8],[u+8,0,v],'#3699ae');
-     if(!track&&h>0&&a>.56){
+     if(zone!=='beyond'&&!track&&h>0&&a>.56){
        for(let j=0;j<4;j++)b.tri([u-1+j,h-.6,v],[u+1+j,h-.6,v],[u+j-.5,h+1+N(u+j,v)*2,v+.6],j%2?'#71a558':'#bed877');
        if(a>.94)b.rock(u,h+2,v,2,1.6,2,a>.98?'#ff9fa1':'#fff794')
      }
@@ -229,13 +230,17 @@ function createRealm3D(){
        const X=o.x,Z=o.y,Y=height(X,Z),a=N(X,Z),id=zoneAt(X,Z).id;
        if(o.kind==='tree')tree(X,Y,Z,.61+.55*a,['sect','town','valley'].includes(id)&&a>.28);
        else{
+         if(o.low){
+           b.rock(X,Y+2,Z,19,13,15,'#485366');b.rock(X,Y+5,Z,16,6,15,'#94a8a5');
+           b.box(X,Y+5,Z,4,4,14,'#f7d589');continue
+         }
          const scale=(id==='mountain'||id==='thunder'?2.2:1);
          b.rock(X,Y+5,Z,25,scale*(20+33*a),26,swatches[id][3],.14,a,.11);
          b.rock(X-4,Y+scale*(11+12*a),Z,21,scale*(7+17*a),23,swatches[id][2],.12,a,.2)
        }
      }
    }
-   for(let X of [232,407])for(let Z of [301,401,1021,1121])if(X>=x&&X<x+240&&Z>=z&&Z<z+240)tree(X,height(X,Z),Z,1.22,true);
+   for(let X of [2792,2967])for(let Z of [1021,1121,1741,1841])if(X>=x&&X<x+240&&Z>=z&&Z<z+240)tree(X,height(X,Z),Z,1.22,true);
    for(let X of ROAD_X)for(let Z of ROAD_Y){
      if(X<x-45||X>=x+195||Z<z-42||Z>=z+198)continue;
      for(const i of [-1,1])for(const j of [-1,1]){
@@ -475,7 +480,7 @@ function createRealm3D(){
      legs.forEach((l,i)=>l.rotation.x=walk?sin(t*10)*(i===0||i===3?.7:-.7):0)}}
  }
  // Effects are pooled independently of the simulation and its damage tests.
- const baseGeo={glow:new T.OctahedronGeometry(1),disk:new T.CircleGeometry(1,36),ring:new T.TorusGeometry(1,.024,5,48),bar:new T.BoxGeometry(1,1,1),ring2:new T.TorusGeometry(1,.06,5,24)};
+ const baseGeo={vapor:new T.IcosahedronGeometry(1,0),glow:new T.OctahedronGeometry(1),disk:new T.CircleGeometry(1,36),ring:new T.TorusGeometry(1,.024,5,48),bar:new T.BoxGeometry(1,1,1),ring2:new T.TorusGeometry(1,.06,5,24)};
  const fx=[],actors=new Map();let count=0,frame=0;
  function effect(k,x,y,z,sx,sy,sz,c,opacity=1){
    let m=fx[count++];
@@ -592,7 +597,74 @@ function createRealm3D(){
      if(hp!==null){g.fillStyle='#62251e';g.fillRect(x-22,y+5,44,3);g.fillStyle='#ff7962';g.fillRect(x-22,y+5,44*clamp(hp,0,1),3)}
    }
  }
- let yaw=0,pitch=.22,zoom=94,jump=0,vertical=0,lift=54,up=0;
+ let yaw=0,pitch=.22,zoom=94,lift=54,up=0;
+ // The distinct drifting layers reveal the terrain when viewed from behind.
+ const shroud=new T.ShaderMaterial({
+   transparent:true,side:T.DoubleSide,depthWrite:false,forceSinglePass:true,
+   uniforms:{time:{value:0},inside:{value:0},focusDepth:focus},
+   vertexShader:`varying vec2 flow;
+    varying float depth;
+    void main(){
+      vec4 pt=modelViewMatrix*vec4(position,1.);
+      depth=-pt.z;flow=position.xy;
+      gl_Position=projectionMatrix*pt;
+    }`,
+   fragmentShader:`varying vec2 flow;
+    varying float depth;
+    uniform float focusDepth,time,inside;
+    float rnd(vec2 p){return fract(sin(dot(p,vec2(72.31,39.22)))*3198.47);}
+    float n(vec2 p){
+      vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);
+      return mix(mix(rnd(i),rnd(i+vec2(1,0)),u.x),mix(rnd(i+vec2(0,1)),rnd(i+1.),u.x),u.y);
+    }
+    void main(){
+      vec2 q=flow*vec2(.019,.013)+vec2(time*.13,-time*.18);
+      float a=n(q*.72+time*.04);
+      q+=vec2(a,n(q*.85-time*.14))*2.1;
+      float v=n(q)*.52+.27*n(q*2.4+time*.14)+.14*n(q*5.)+.07*n(q*12.);
+      float lit=pow(max(0.,1.-abs(v-.52)*16.),3.)*.37;
+      vec3 col=mix(vec3(.012,.009,.035),vec3(.25,.15,.31),smoothstep(.31,.83,v))+lit*vec3(.55,.18,.44)*(1.-a);
+      float nearFade=smoothstep(focusDepth-10.,focusDepth+14.,depth);
+      float alpha=(.68+.32*a)*mix(.07,1.,nearFade)*(1.-.57*inside);
+      gl_FragColor=vec4(col,alpha*(1.-smoothstep(350.,500.,flow.y+v*120.))*(1.-smoothstep(440.,750.,depth)));
+    }`
+ });
+
+ const veils=[];
+ for(const [x,z,angle,length] of [[WORLD_W/2,0,0,WORLD_W],[WORLD_W/2,WORLD_H,0,WORLD_W],[0,WORLD_H/2,PI/2,WORLD_H],[WORLD_W,WORLD_H/2,PI/2,WORLD_H]]){
+   const mesh=new T.Mesh(new T.PlaneGeometry(length+90,1010),shroud);
+   mesh.rotation.y=angle;mesh.position.set(x,240,z);mesh.renderOrder=1;landscape.add(mesh);veils.push(mesh)
+ }
+ function outerWind(t){
+   const range=edgeRange(p.x,p.y),inside=zoneAt(p.x,p.y)===BEYOND;
+   shroud.uniforms.time.value=t;shroud.uniforms.inside.value=inside?1:0;
+   for(const veil of veils)veil.visible=range<730;
+   const dark=inside?1:1-smooth(0,88,range);
+   scene.fog.color.lerp(color('#190f25'),dark);
+   scene.fog.density+=dark*.0052;
+   if(range>180)return;
+   // The low, drifting bank is a visible threshold even when flying above the road.
+   for(let i=0;i<44;i++){
+     const u=(t*.35+i*.618)%1,dx=sin(t*.54+i*8)*5;
+     const r=i*7-145,side=range===p.x?0:range===p.y?1:range===WORLD_W-p.x?2:3;
+     const off=Math.abs(dx)*2+u*3;
+     const x=side===0?off:side===2?WORLD_W-off:p.x+r;
+     const z=side===1?off:side===3?WORLD_H-off:p.y+r;
+     const y=ground(x,z);
+     const size=10+8*N(i,46);
+     effect('vapor',x,y+u*size,z,size,1.43*size,size,'#160f25',.48*(1-u));
+     effect('glow',x,y+1+u*5,z,1,3,1,'#ec78a8',.7*(1-u))
+   }
+   for(let j=0;j<38;j++){
+     const x=p.x+N(j,0)*204-102,z=p.y+N(j,1)*204-102;
+     if(!inside&&edgeRange(x,z)>7)continue;
+     const y=ground(x,z)+(t*12+N(j,5)*102)%102+(p.flight.active?lift*.85:0);
+     const m=effect('glow',x+sin(t+j)*5,y,z,.6,1.6,.64,j%3?'#ca598c':'#ce9ff5',.56);
+     m.rotation.z=t+j
+   }
+ }
+
+
  function actor(id,e,role,kind,hero=false,scale=1){
    const w=e.human||e.companion?npcWeapon(e):e.weapon;
    const set=hero?p.equipped:{},s=hero?armStyle():w&&isArm(w)?armStyle(w,{},Math.min(3,1+floor((e.realm||0)/3))):null;
@@ -604,7 +676,7 @@ function createRealm3D(){
      a.key=key;actors.set(id,a)
    }
    a.frame=frame;
-   const y=ground(e.x,e.y),fly=hero&&p.flight.active,h=hero?(fly?lift:jump):0;
+   const y=ground(e.x,e.y),fly=hero&&p.flight.active,h=hero?(fly?lift+(p.flight.walk?sin(last*.004)*.65:0):jumpHeight()):0;
    const t=last*.001;
    const walking=hero?heroMoving:e.moving||a.x!=null&&Math.hypot(e.x-a.x,e.y-a.z)>.1;
    if(hero)a.angle=PI/2-facing;
@@ -612,11 +684,23 @@ function createRealm3D(){
    else if(!a.angle||dist(e,p)<80)a.angle=Math.atan2(p.x-e.x,p.y-e.y);
    a.root.rotation.y=a.angle||0;a.x=e.x;a.z=e.y;
    a.root.position.set(e.x,y+h,e.y);a.root.scale.setScalar(scale);
-   a.pose(t,walking,hero&&castStyle?castStyle.time/.4:e.cast?.timer>0?.5:-1,fly,hero?playerHit:e.hit||0);
+   a.pose(t,walking,hero&&castStyle?castStyle.time/.4:e.cast?.timer>0?.5:-1,(fly&&!p.flight.walk)||(hero&&jumpHeight()>2),hero?playerHit:e.hit||0);
    circle(e.x,y+.57,e.y,7*scale,'#071420',.34,'disk');
    if(hero){
      a.root.visible=true;if(p.stealth)circle(e.x,y+2,e.y,16,'#9f8bff',.54);
-     if(fly){
+     if(fly&&p.flight.walk){
+       for(let j=0;j<4;j++){
+         const u=(t*1.64+j*.25)%1,step=j%2?1:-1;
+         const x=e.x-cos(facing)*u*(walking?39:0)+sin(facing)*step*2.1;
+         const z=e.y-sin(facing)*u*(walking?39:0)-cos(facing)*step*2.1;
+         circle(x,y+h-1-u*2,z,2+u*11,'#95ffeb',1-u);
+         circle(x,y+h-1-u*2,z,2+u*8,'#c8fffb',.33*(1-u),'disk');
+         for(let i=0;i<4;i++){
+           const a=i*PI/2+t;
+           effect('glow',x+cos(a)*u*9,y+h+u*5,z+sin(a)*u*9,.5,1.25,.5,'#e8ffed',1-u)
+         }
+       }
+     }else if(fly){
        const blade=effect('glow',e.x,y+h-.5,e.y,27,1.5,3.6,s.color);blade.rotation.y=-facing;
        const back=l=>new V(e.x-l*cos(facing),y+h,e.y-l*sin(facing));
        line(back(-23),back(18),1,'#ffffff');line(back(18),back(27),2.2,'#b45a25');
@@ -711,8 +795,7 @@ function createRealm3D(){
  });
  for(let type of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(type,e=>pointers.delete(e.pointerId));
  c.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom+e.deltaY*.09,42,230)},{passive:false});
- function hop(){if(!paused&&p&&!p.flight.active&&jump<=0)vertical=61}
- $('hop').onclick=hop;
+ function stride(){lift=34;up=0}
  for(const [id,k] of [['rise',1],['sink',-1]]){
    const b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);up=k};
    b.onlostpointercapture=b.onpointercancel=b.onpointerup=()=>up=0
@@ -720,14 +803,13 @@ function createRealm3D(){
  $('center3').onclick=()=>{yaw=-facing-PI/2;pitch=.31;zoom=97};
  window.addEventListener('keydown',e=>{
    if(paused)return;
-   if(e.code==='KeyJ')hop();if(e.code==='KeyR')up=1;if(e.code==='KeyF')up=-1
+   if(e.code==='KeyR')up=1;if(e.code==='KeyF')up=-1
  });
  window.addEventListener('keyup',e=>{if(['KeyR','KeyF'].includes(e.code))up=0});
  function orient(x,y){return [x*cos(yaw)+y*sin(yaw),y*cos(yaw)-x*sin(yaw)]}
- function reset(){pointers.clear();span=0;jump=vertical=up=0;zoom=94;pitch=.22;yaw=0;lift=54;castStyle=null}
+ function reset(){pointers.clear();span=0;up=0;zoom=94;pitch=.22;yaw=0;lift=54;castStyle=null}
  function move(dt){
-   if(p.flight.active){jump=vertical=0;lift=clamp(lift+up*dt*75,31,215)}
-   else{vertical-=dt*140;jump=max(0,jump+vertical*dt);if(!jump)vertical=0}
+   if(p.flight.active)lift=clamp(lift+up*dt*75,p.flight.walk?18:31,215)
  }
  function draw(){
    const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;
@@ -743,14 +825,14 @@ function createRealm3D(){
    landscape.visible=!d;arena.visible=!!d;
    document.querySelector('.world-frame').classList.toggle('flying',!!fly);
    if(!d)updateTiles();
-   const h=ground(p.x,p.y),alt=fly?lift:jump*.5;
+   const h=ground(p.x,p.y),alt=fly?lift:jumpHeight()*.76;
    const R=zoom*(config.wideView?1.34:1)*(d?1.3:1),el=fly?max(pitch,.53):pitch;
    const dx=R*cos(el)*sin(yaw),dz=R*cos(el)*cos(yaw);
    const tx=p.x+dx,tz=p.y+dz,Y=h+alt+18;
    let cy=Y+sin(el)*R;
    if(!d)for(let i=1;i<=10;i++){
      const u=i/10;
-     cy=max(cy,Y+(height(p.x+dx*u,p.y+dz*u)+6-Y)/u)
+     cy=max(cy,Y+(height(p.x+dx*u,p.y+dz*u)+5-(Y-15)*(1-u)-Y*u)/u)
    }
    focus.value=Math.hypot(dx,cy-Y,dz);cam.position.set(tx,cy,tz);cam.aspect=W/H;cam.fov=H<330?61:51;cam.updateProjectionMatrix();
    cam.lookAt(p.x,Y,p.y);cam.updateMatrixWorld();
@@ -765,8 +847,9 @@ function createRealm3D(){
    const night=dayPhase(p).dark/.23,weather=p.weather.kind;
    scene.fog.color.set(d?'#6b7997':'#ffedce').lerp(color('#22334a'),night);
    scene.fog.density=d?.0034:weather==='mist'?.004:fly?.0019:.00237;
+   if(!d)outerWind(t);
    dome.position.copy(cam.position);const u=dome.material.uniforms;
-   u.mist.value.copy(scene.fog.color).convertLinearToSRGB();u.night.value=night;u.time.value=t;
+   u.mist.value.copy(scene.fog.color).convertLinearToSRGB();u.night.value=!d&&zone===BEYOND?1:night;u.time.value=t;
    ambient.intensity=1.9-night;sun.intensity=2.1-1.7*night;rim.intensity=1-.36*night;
    if(!d)markers();else chamber(d,t);
    actor('self',p,p.route,null,true);
@@ -806,12 +889,12 @@ function createRealm3D(){
        outlineText(dest.name+' · '+Math.ceil(dist(dest,p))+' 步',W/2,38,'#9affe7',12,true)
      }
    }
-   if(fly)outlineText('高度 '+Math.round(lift),45,58,'#ffdfa6',13,true);
+   if(fly)outlineText((p.flight.walk?'踏空 ':'御劍 ')+Math.round(lift),45,58,'#ffdfa6',13,true);
    const st=statusOf(p),status=[];
    for(const [k,n] of [['stun','暈眩'],['poison','中毒'],['burn','燃燒'],['frost','冰霜'],['paralyze','麻痺']])if(st[k]>0)status.push(n+' '+Math.ceil(st[k])+'s');
    if(p.trial)status.push('渡劫 '+(p.trial.done+1)+' / '+p.trial.total);
    if(status.length)outlineText(status.join(' · '),W/2,H-57,'#ffe992',13,true);
-   drawSceneCue()
+   drawSceneCue();mistWarning(yaw)
  }
 
  // Render the same rig as the player in the wardrobe and mirror encounter.
@@ -834,6 +917,6 @@ function createRealm3D(){
    r.render(world,cam);
    return r.domElement
  }
- return {portrait,draw,orient,reset,move,hop,angle:()=>yaw,renderer,scene,cam,actors,height,ground}
+ return {portrait,draw,orient,reset,move,stride,hop:jumpNow,angle:()=>yaw,renderer,scene,cam,actors,height,ground}
 }
 
