@@ -605,6 +605,10 @@ function createRealm3D(){
    const drawn=[];
    for(const a of labels){
      const {x,y,text,col,hp,priority}=a;
+     const u=(x-fieldView.x)/fieldView.k,v=(y-fieldView.y)/fieldView.k;
+     // Keep scenery names behind the controls out of the way of combat warnings.
+     if(priority<=4&&(v<75||v<131&&(u<255||u>fieldView.w-178)||
+       priority<=2&&v>fieldView.h-190&&(u<210||u>fieldView.w-255)))continue;
      if(!text||y<15||y>VIEW_H-8||priority<3&&abs(x-VIEW_W/2)<39&&abs(y-VIEW_H/2)<56||drawn.some(b=>abs(x-b.x)<(b.text.length+text.length)*5+12&&abs(y-b.y)<20))continue;
      drawn.push(a);g.font='600 12px sans-serif';const width=g.measureText(text).width+12;
      g.fillStyle='#0b2237bf';g.beginPath();g.roundRect(x-width/2,y-13,width,18,4);g.fill();
@@ -800,7 +804,7 @@ function createRealm3D(){
  });
  c.addEventListener('pointermove',e=>{
    const v=pointers.get(e.pointerId);if(!v||paused)return;
-   const dx=e.clientX-v[0],dy=e.clientY-v[1];
+   const mx=e.clientX-v[0],my=e.clientY-v[1],dx=fieldView.turn?my:mx,dy=fieldView.turn?-mx:my;
    v[0]=e.clientX;v[1]=e.clientY;
    if(pointers.size===1){yaw-=dx*.008;pitch=clamp(pitch+dy*.006,-.1,1.31)}
    else{
@@ -878,7 +882,7 @@ function createRealm3D(){
      actor(a,a,a.look||(a.evil?'demon':'wanderer'),a.human?null:a.species||'wolf',false,size);
      const name=d?(d.room===2?BOSSES[d.id].boss:'守衛'):a.name||a.kind||realms[a.realm];
      if(a.hover)circle(a.x,world3.feet(a),a.y,10,'#66f4ed',.8);
-     if(dist(a,p)<110||a.cast||d)tag(a.x,world3.feet(a)+(a.human?30:22)*size,a.y,a.cast?.name||name+' · '+(realms[a.realm]||''),a.cast?(a.practice?a.cast.color:'#ff9763'):'#ffe1ac',3,a.hp/(a.maxHp||a.maxhp||a.max||a.hp));
+     if(dist(a,p)<110||a.cast||d)tag(a.x,world3.feet(a)+(a.human?30:22)*size,a.y,a.cast?.name||name+' · '+(realms[a.realm]||''),a.cast?(a.practice?a.cast.color:'#ff9763'):'#ffe1ac',a.cast?5:3,a.hp/(a.maxHp||a.maxhp||a.max||a.hp));
      if(a.cast){
        pattern(a.cast,a.practice?a.cast.color:'#ff4d36');
        if(!a.practice&&a.cast.mode==='arrow'&&a.cast.count===1&&abs(a.cast.pitch)>.05){
@@ -906,15 +910,15 @@ function createRealm3D(){
    }
    if(d)arenaTitle(d);
    else{
-     zoneCaption(zone);drawMiniMap();
+     fieldCompass(yaw);fieldMini();
      const dest=destination();if(dest){
        const a=Math.atan2(dest.y-p.y,dest.x-p.x)+yaw;
        g.save();g.translate(W/2+cos(a)*59,H/2+sin(a)*55);g.rotate(a);polygon(g,'#59fed8',9,0,-6,-6,-3,0,-6,6);g.restore();
-       outlineText(dest.name+' · '+Math.ceil(dist(dest,p))+' 步',W/2,38,'#9affe7',12,true)
+       outlineText(dest.name+' · '+Math.ceil(dist(dest,p))+' 步',W/2,fieldView.y+78*fieldView.k,'#9affe7',12,true)
      }
    }
-   if(fly||jumpHeight()>.4)outlineText((fly?(p.flight.walk?'踏空 ':'御劍 '):'跳躍 ')+Math.round(lift),45,58,'#ffdfa6',13,true);
-   if(aimMode===2&&!$('aimHeight').hidden)outlineText('射角 '+Math.round(aimPitch()*180/PI)+'°',W-43,86,'#8bffee',13,true);
+   if(fly||jumpHeight()>.4)outlineText((fly?(p.flight.walk?'踏空 ':'御劍 '):'跳躍 ')+Math.round(lift),W/2,fieldView.y+(d?65:92)*fieldView.k,'#ffdfa6',13,true);
+   if(aimMode===2&&!$('aimHeight').hidden)outlineText('射角 '+Math.round(aimPitch()*180/PI)+'°',W-fieldView.x-93*fieldView.k,fieldView.y+139*fieldView.k,'#8bffee',13,true);
    const archer=touring&&!d&&enemies.find(e=>e.practice&&dist(e,p)<170);
    if(archer){
      const aligned=world3.vertical(p,world3.body(archer).mid,1.25);
@@ -924,7 +928,7 @@ function createRealm3D(){
      const warning=archer.cast?arrowWarning(archer.cast):wait;
      const txt=!archer.hill&&!archer.hover&&warning.startsWith('射線')?'射線交會　跳躍或踏空':warning;
      const col=archer.cast?(txt.startsWith('射線')?'#ffad91':'#86fff2'):'#f9e6bf';
-     const y=H-73;
+     const y=H-94*fieldView.k;
      g.fillStyle='#091d29dc';g.beginPath();g.roundRect(W/2-92,y-15,184,28,7);g.fill();
      g.fillStyle=col;g.font='bold 13px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,W/2,y-1);
      if(archer.cast)g.fillRect(W/2-85,y+9,170*(1-archer.cast.timer/archer.cast.total),2)
@@ -932,7 +936,7 @@ function createRealm3D(){
    const st=statusOf(p),status=[];
    for(const [k,n] of [['stun','暈眩'],['poison','中毒'],['burn','燃燒'],['frost','冰霜'],['paralyze','麻痺']])if(st[k]>0)status.push(n+' '+Math.ceil(st[k])+'s');
    if(p.trial)status.push('渡劫 '+(p.trial.done+1)+' / '+p.trial.total);
-   if(status.length)outlineText(status.join(' · '),W/2,H-57,'#ffe992',13,true);
+   if(status.length)outlineText(status.join(' · '),W/2,H-78*fieldView.k,'#ffe992',13,true);
    drawSceneCue();mistWarning(yaw)
  }
 
