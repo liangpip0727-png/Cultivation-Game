@@ -1,0 +1,85 @@
+#game #fieldUI #forgeKey{border-radius:7px;background:linear-gradient(105deg,#0a222deb,#102639bf);border-color:#ffda9296;color:var(--blade)}
+#game #fieldUI #forgeKey:before{inset:12% auto 12% 5%;width:30px}
+#game #fieldUI #forgeKey:after{left:43px;bottom:21px;transform:none;padding:0;background:none;color:var(--blade);font:700 13px/1 system-ui;box-shadow:none}
+#game #fieldUI #forgeKey span{position:absolute;display:block;left:43px;bottom:4px;color:#f6ecd4;font:500 10px/1.15 system-ui;letter-spacing:1px;white-space:nowrap}
+#game #fieldUI #forgeKey span:before{content:attr(data-info)}
+#game #fieldUI #swapKey{border-radius:8px;color:#ffe1a5}
+#game #fieldUI #swapKey:before{inset:9% 17% 22%}
+#game #fieldUI #swapKey:after{bottom:-2px}
+#game #fieldUI #focusKey{color:#ffe3af;border-color:#fce8bb}
+#game #fieldUI #orderKey{color:#b3ffde}
+#game #fieldUI #sealKey{color:#caefff}
+#game #fieldUI.scoped #focusKey,#game #fieldUI .disc.lit{background:#167e72;border-color:#aeffea;box-shadow:0 0 12px #66e8cc78}
+#game #fieldUI #log,body.touring #game #fieldUI #log{left:50%;top:110px;transform:translateX(-50%);max-width:280px;text-align:center;color:white;padding:3px 8px;border:none;border-radius:4px;font:600 11px/1.35 system-ui;background:none;pointer-events:none}
+#game #fieldUI #log div{animation:huntmsg 3.4s both;white-space:normal;max-height:31px}
+#game #fieldUI #log div:first-child{background:#091828c7;border-radius:5px;padding:3px 8px}
+#game #fieldUI #log:not(.quiet) div:first-child{pointer-events:auto}
+@keyframes huntmsg{0%,80%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+.spatial #game .world-frame #cv{z-index:1}
+#game.early #fieldUI #objective{top:132px;max-width:203px}
+#game #fieldUI #dot{display:none}
+#sight{display:none;position:absolute;left:50%;top:50%;width:28px;height:28px;transform:translate(-50%,-50%);color:#fff;filter:drop-shadow(0 1px 1px #001323)}
+#sight.visible{display:block}
+#sight i,#sight span{position:absolute;background:currentColor;left:13px;top:1px;width:2px;height:6px;transform-origin:1px 13px;border-radius:2px}
+#sight i:nth-child(2){transform:rotate(90deg)}#sight i:nth-child(3){transform:rotate(180deg)}#sight i:nth-child(4){transform:rotate(270deg)}
+#sight span{height:3px;width:3px;left:12.5px;top:12.5px}
+#sight.locked{color:#ffca74}
+#sight.confirm{transform:translate(-50%,-50%) rotate(45deg) scale(1.25);color:#fff29b}
+#fieldUI.wounded:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 54px #ff32256e;pointer-events:none}
+#huntNotice{position:absolute;top:124px;left:25px;color:#ffe2a7;font:700 12px/1.4 system-ui;text-shadow:0 1px 3px black,0 0 4px #201308}
+#game.early #huntNotice{left:215px;top:auto;bottom:72px}
+#modal #panel:has(#forge){width:min(944px,97vw);max-width:none;padding:13px;background:linear-gradient(120deg,#143440,#0b1b26 57%,#122936);border:1px solid #dbb275b5}
+#panel:has(#forge)>.exit-top,#panel #forge+button,#panel:has(#forge)>.panel-feedback:empty{display:none}
+#forge{display:grid;grid-template-columns:1.09fr 1fr;gap:16px;font:14px/1.4 system-ui;color:#fff3dd}
+#forge header,#forgeActions,#forge .materials,#forge .relicStats{display:flex;gap:6px;align-items:center}
+#forge header{height:34px;justify-content:space-between;color:#fce3b1}
+#forge header b{font:700 19px var(--serif,serif);letter-spacing:3px}
+#stock{font-size:12px}
+#forge button{position:relative;min-height:36px;letter-spacing:0;padding:4px;margin:0;border:1px solid #dbbe8654;border-radius:6px;font:600 13px system-ui;text-align:center;color:#fff4df;background:#21404b;box-shadow:none;touch-action:manipulation}
+#forge button:disabled{opacity:.55}
+#blueprints{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:6px 0}
+#forge [data-recipe]{height:clamp(51px,calc((100dvh - 154px)/4),88px);color:var(--hue);background:radial-gradient(ellipse at 50% 95%,color-mix(in srgb,var(--hue) 16%,#122b37),#0d212d);display:flex;flex-direction:column;align-items:center;justify-content:center}
+#forge [data-recipe][aria-pressed=true]{border-color:var(--hue);box-shadow:inset 0 0 16px #ffe89242;background-color:#695031}
+#forge [data-recipe] span{font:600 clamp(11px,1.55vw,14px) system-ui;color:#fff5db}
+#forge [data-recipe] small{position:absolute;right:3px;top:2px;color:#ffdda2;font-size:9px;line-height:1}
+#forge svg{width:auto;height:60%;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9;filter:drop-shadow(0 1px 4px #011920)}
+#forge #nativeArm{background:#0e1f2a;color:#fce2ad;font-size:12px}
+#forge .anvilRight{display:flex;flex-direction:column;justify-content:space-between;gap:8px;border-left:1px solid #f5da9929;padding-left:16px}
+#forge .turntable{height:clamp(85px,calc(100dvh - 262px),218px);background:radial-gradient(circle at 70% 75%,#63869173,transparent 66%),linear-gradient(125deg,#153542,#101d2a);position:relative;border-radius:8px;overflow:hidden}
+#forge .turntable div{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:grid;gap:3px;pointer-events:none}
+#forge .turntable b{font:700 clamp(19px,2.6vw,25px) var(--serif,serif);letter-spacing:2px;color:var(--tint)}
+#forge .turntable em{font:12px system-ui;color:#ffdb93}
+#forge .turntable canvas{height:100%;width:58%;object-fit:contain;position:absolute;right:0;top:0;touch-action:none}
+#forge .relicStats,#forge .materials{flex-wrap:wrap;font-size:12px}
+#forge .relicStats{margin-top:8px;color:#e5f8f7}
+#forge .relicStats span,#forge .materials span{background:#9ddde012;padding:3px 5px;border-radius:4px}
+#forge .need{color:#ffae9a}#forge .enough{color:#95f3cc}
+#forge p{line-height:1.42;font-size:13px;margin:7px 0}
+#forge p.source{font-size:12px;color:#edd3a3;margin-bottom:0}
+#forgeActions button{flex:1;min-height:40px}
+#forgeActions [data-forge=craft],#forgeActions [data-forge=wear]:enabled{background:linear-gradient(#eccc88,#d9a95d);color:#382312}
+#forgeActions [data-forge=track]{color:#ffdfbf;background:#783e31}
+#forgeActions [data-forge=back]{max-width:72px}
+@media(orientation:landscape) and (max-height:360px){
+ #modal #panel:has(#forge){padding:8px}
+ #forge{gap:9px}#forge .anvilRight{padding-left:9px;gap:5px}
+ #forge .turntable{height:clamp(80px,calc(100dvh - 228px),138px)}
+ #forge p{font-size:12px;margin:4px 0}
+ #forge .relicStats,#forge .materials{font-size:11px;gap:4px}
+ #forge [data-recipe]{height:clamp(44px,calc((100dvh - 126px)/4),64px)}
+ #forge header{height:28px}
+ #forge .turntable div{left:6px}
+}
+@media(orientation:portrait){
+ #forge{grid-template-columns:1fr;gap:10px}
+ #forge .anvilRight{border:0;padding:0}
+ #forge .turntable{height:128px}
+ #forge [data-recipe]{height:56px}
+ #forgeActions{position:sticky;bottom:0;background:#0d212d;padding:4px 0}
+}
+
+#forge .turntable canvas{border:0;background:transparent;image-rendering:auto}
+#game #fieldUI #log.quiet{opacity:0}
+#game #fieldUI #focusKey:after,#game #fieldUI #sealKey:after{bottom:-3px}
+#game #fieldUI #log div{line-height:1.4}
+#game #fieldUI #log{box-shadow:none}

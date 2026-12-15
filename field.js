@@ -59,8 +59,11 @@ function locations(w,h){
  skillPage:[w-243,h-23,40],healQuick:[bar+81,h-38,49],food:[bar+27,h-38,49],
  cultivate:[bar-81,h-38,49],breakthrough:[bar-27,h-38,49],
  stride:[182,h-127,48],flightQuick:[187,h-63,48],stealthQuick:[46,h-180,46],dashQuick:[110,h-184,46],
- rise:[w-41,h-154,54],sink:[w-177,h-45,54],center3:[w-40,106,42],aimHeight:[w-93,102,46],
+ rise:[w-41,h-154,54],sink:[w-177,h-45,54],center3:[w-200,91,40],aimHeight:[w-93,102,46],
  moreQuick:[w-110,33,42],gearMenu:[w-160,33,42],petQuick:[w-210,33,42],storyQuick:[w-260,33,42],
+ forgeKey:[document.body.classList.contains('touring')?166:95,101,148,42],
+ swapKey:[document.body.classList.contains('touring')?267:196,101,43],
+ focusKey:[w-40,95,43],sealKey:[w-40,h-208,43],orderKey:[176,h-188,47],
  fullView:[w-150,96,40],roam:[49,99,68,36],mapQuick:[w-48,42,74]
  }
 }
@@ -127,7 +130,7 @@ async function fullGame(){
 function setupField(){
  const game=$('game');
  game.insertAdjacentHTML('beforeend','<div id="safeArea"></div><div id="fieldUI"><div id="bearing"><div id="rose"></div><b id="landName"></b><span id="climate"></span></div><button id="fullView">全螢幕</button><div id="dot"></div></div>');
- const ui=$('fieldUI');
+ const ui=$('fieldUI');mountHunt(ui);
  for(const id of ['hud','log','objective',...Object.keys(locations(800,390))]){
    const el=$(id);ui.append(el);
    if(id==='hud'||id==='log'||id==='objective')continue;
@@ -139,6 +142,7 @@ function setupField(){
    if(fieldIcons[id])rune(el,id);
    if(!['mapQuick','skill0','skill1','skill2','evade','hop','sink','rise'].includes(id))el.dataset.label=title
  }
+ $('forgeKey').insertAdjacentHTML('beforeend','<span></span>');
  $('fullView').onclick=fullGame;
  for(const id of ['hop','stride','aimHeight','roam','center3'])bindIndependentButton(id);
  $('mapQuick').replaceChildren();$('mapQuick').setAttribute('aria-label','天下輿圖');
@@ -153,7 +157,7 @@ function fieldHUD(){
  ui.classList.toggle('ready',p.xp>=need());
  ui.classList.toggle('hungry',p.realm<4&&p.hunger<20);
  const w=p.weapon,zone=zoneAt(p.x,p.y);
- rune(attackStick,queuedArt?'burst':w);
+ rune(attackStick,queuedArt?'burst':heldRelic()?.id||w);
  rune($('flightQuick'),p.flight.active?'land':'flightQuick');
  const set=(id,label)=>{const el=$(id);if(el.dataset.label!==label)el.dataset.label=label};
  set('flightQuick',p.flight.active?'降落':'御劍');
@@ -170,7 +174,7 @@ function fieldHUD(){
    set(b.id,!a?'':cd>0?Math.ceil(cd)+'s':p.realm<a.rank?realms[a.rank]:!knowsArt(w,idx)?'未習得':a.name);
    b.classList.toggle('cool',cd>0)
  }
- hudText('landName',zone.name);
+ huntHUD();hudText('landName',zone.name);
  hudText('climate',(zone===BEYOND?'黑霧':zone.safe&&!sectHostileHere()?'安全':'野外')+' · '+dayPhase(p).name+' · '+weatherName(p.weather.kind)+(config.showFPS?' '+Math.round(displayFPS)+' FPS':''));
  function sectHostileHere(){return zone.id==='sect'&&(p.route==='demon'||p.sectWanted)}
 }
@@ -179,6 +183,7 @@ function fieldCompass(yaw){
  hudText('rose',['北','東北','東','東南','南','西南','西','西北'][Math.round(deg/45)%8]+' '+String(deg%360).padStart(3,'0')+'°');
 }
 function tapBearing(){
+ const assisted=huntBearing();if(assisted!=null)return assisted;
  const base=spatial?-spatial.angle()-Math.PI/2:facing;
  if(!p||p.weapon!=='sword'&&aimMode!==0)return base;
  let best=Infinity,aim=base;
@@ -197,7 +202,8 @@ function tapBearing(){
 }
 let pressTime=0,pressOrigin=null;
 function fieldAttack(){
- if(queuedArt||attackId===null||p.cd>0)return;
+ if(queuedArt||p.cd>0)return;
+ if(attackId===null){if(keys.attack)attack(hunt.focus?tapBearing():facing);return}
  if(pressTime&&performance.now()-pressTime<85)return;
  pressTime=0;attack(aimActive?aimAngle:tapBearing())
 }

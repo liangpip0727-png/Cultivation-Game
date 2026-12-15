@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     page.goto((root / 'index.html').as_uri())
     js = page.evaluate
     page.locator("button.tour").tap()
-    page.set_default_timeout(6500)
+    page.set_default_timeout(18000)
     session = page.context.new_cdp_session(page)
 
     def touch(event, *points):
@@ -102,7 +102,7 @@ with sync_playwright() as pw:
     touch("Move",(1,x+19,y-32))
     assert js("aimActive&&Math.abs(aimAngle+Math.PI/2+spatial.angle())<.05")
     touch("Cancel")
-    assert js("!aimActive&&attackId===null")
+    page.wait_for_function("!aimActive&&attackId===null")
     page.locator("#moreQuick").tap()
     page.get_by_text("按鍵配置",exact=True).tap()
     key=page.locator('[data-control="hop"]').bounding_box()

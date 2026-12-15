@@ -235,7 +235,7 @@ let aimMode=0;
 
 
 function shootArrow3D(angle,speed,life,damage,extra={}){
- const pitch=world3.aim(angle,speed*life);
+ const pitch=huntPitch(angle,speed*life);
  arrows.push({...world3.shot(p,angle,pitch,speed,'arrow'),skin:castStyle.style,life,damage,zone:combatZone(),...extra})
 }
 function advanceArrows3D(dt){
