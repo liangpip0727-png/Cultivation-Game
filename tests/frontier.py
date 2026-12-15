@@ -53,8 +53,12 @@ with sync_playwright() as pw:
     assert js("""()=>{
       p.x=2852;movePlayer(0,-40);
       if(p.y<73)throw Error('Walk through stone');
-      p.y=86;jumpNow();
+      p.y=86;const takeoff=world3.ground(p.x,p.y);jumpNow();
       for(let i=0;i<72;i++){advanceJump(1/60);movePlayer(0,-68/60)}
+      // At 1.2 s, we are back at takeoff elevation. The ground here is lower.
+      const drop=takeoff-world3.ground(p.x,p.y);
+      if(drop<=0||Math.abs(jumpHeight()-drop)>.001)throw Error('Downhill jump '+jumpHeight());
+      for(let j=0;j<5;j++)advanceJump(1/60);
       if(p.y>=44||jumpHeight()>.001||blocked(p.x,p.y))throw Error('Jump ended '+p.y);
       p.x=2880;p.y=86;p.flight.learned=false;hud();return true
     }""")

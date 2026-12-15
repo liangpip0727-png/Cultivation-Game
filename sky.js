@@ -69,31 +69,7 @@ function createRealm3D(){
    b.done()
  }
  range();
- function smooth(a,b,v){const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)}
- const rivers=[612,1820,3820,5010];
- function channel(i,z){return rivers[i]+sin(z*.012+i)*21+sin(z*.004)*22}
- function wet(x,z){let d=999;for(let i=0;i<4;i++)if(abs(x-rivers[i])<140)d=min(d,abs(x-channel(i,z)));return d}
- function height(x,z){
-   const plain=1-smooth(115,255,Math.hypot(x-births.genius.x,z-births.genius.y));
-   const village=1-smooth(132,260,Math.hypot(x-births.common.x,z-births.common.y));
-   const camp=1-smooth(130,220,Math.hypot(x-960,z-1080));
-   const ridge=smooth(1220,1540,x)*(1-smooth(1600,2000,x));
-   const coast=smooth(3840,4010,x)*(1-smooth(4620,4800,x))*(1-smooth(1330,1510,z));
-   let h=17+12*sin(x*.019+sin(z*.012))+10*cos(z*.021)+7*sin(x*.041+z*.018)+
-      49*ridge*(1+sin(z*.017))+(x>2180?47*sin((x-2180)*.006)**2*(1+cos(z*.012)):0);
-   h+=102*smooth(300,40,z)+50*smooth(195,0,x);
-   h=h*(1-plain-village-camp)+plain*32+village*14+camp*11;
-   h=h*(1-coast)+coast*(6+17*sin(x*.018)*sin(z*.019));
-   const d=wet(x,z);
-   const approach=smooth(45,340,edgeRange(x,z));
-   return (h*approach+9*(1-approach))*smooth(20,92,d)-5*(1-smooth(17,29,d))
- }
- function ground(x,z){
-   if(p?.dungeon)return 0;
-   const h=height(x,z);
-   if(wet(x,z)<48&&ROAD_Y.some(y=>abs(y-z)<17))return max(h,4);
-   return max(h,-1.5)
- }
+ const {smooth,rivers,channel,wet,height,ground}=world3;
  function riverTile(x,z,size){
    const water=batch(landscape,light),end=z+size;
    for(let i=0;i<4;i++){
@@ -509,7 +485,26 @@ function createRealm3D(){
  }
  function pattern(q,c,fill=true){
    if(!q)return;
-   const y=ground(q.x,q.y)+1;
+   const y=(q.floor??ground(q.x,q.y))+1;
+   if(['wave','arrow','bolt'].includes(q.mode)&&q.z!=null){
+     const n=q.count||1;
+     for(let j=0;j<n;j++){
+       const a=q.a+(n===1?0:(j/(n-1)-.5)*(q.spread||0)),side=n===3&&!q.spread?(j-1)*21:0;
+       const from={x:q.ox-sin(a)*side,y:q.oy+cos(a)*side,z:q.z};
+       const tilt=q.pitch||0,end={x:from.x+cos(a)*q.r*cos(tilt),y:from.y+sin(a)*q.r*cos(tilt),z:from.z+sin(tilt)*q.r};
+       const b=world3.along(from,end,min(1,world3.obstruction(from,end,1)));
+       line(new V(from.x,from.z,from.y),new V(b.x,b.z,b.y),.7,c,.6);
+       if(q.mode==='wave'){
+         const w=n===3&&!q.spread?q.w-22:q.w;
+         for(const k of [-1,1]){
+           const x=sin(a)*w*k,z=-cos(a)*w*k;
+           line(new V(from.x+x,from.z,from.y+z),new V(b.x+x,b.z,b.y+z),.45,c,.37)
+         }
+       }
+       effect('glow',b.x,b.z,b.y,1.35,1.35,1.35,c,.9)
+     }
+     return
+   }
    if(['line','charge','cross'].includes(q.type)){
      for(const side of q.type==='cross'?[0,PI/2,PI,PI*1.5]:[0]){
        const a=(q.a||0)+side,r=q.r;
@@ -518,8 +513,10 @@ function createRealm3D(){
      }
    }else if(q.type==='fan'){
      for(let i=-6;i<7;i++){
-       let a=q.a+i*.15;
-       line(new V(q.x,y,q.y),new V(q.x+cos(a)*q.r,y,q.y+sin(a)*q.r),1.2,c,.56)
+       let a=q.a+i*(q.halfArc?PI/12:.20);
+       const z=q.mode==='slash'?q.z??y+11:y;
+       const b={x:q.x+cos(a)*q.r,y:q.y+sin(a)*q.r,z};
+       line(new V(q.x,z,q.y),new V(b.x,z,b.y),1.2,c,.56)
      }
    }else for(const pt of q.type==='ring'?[q]:fxCenters(q)){
      ring(pt,q.r,c);if(fill&&!q.inner)ring(pt,q.r,c,.23,'disk');
@@ -535,19 +532,25 @@ function createRealm3D(){
    for(const f of battleFields)if(f.remaining>0||f.pool)pattern(f.q,f.src===p?f.q.color:'#ff5143');
    for(const f of combatVisuals)pattern(f,f.color||'#ffe387');
    for(const v of [...arrows,...missiles]){
-     const a=Math.atan2(v.vy,v.vx),y=ground(v.x,v.y)+12,c=v.skin?.color||v.color||'#ffe284';
+     if(!Number.isFinite(v.z))continue;
+     const y=v.z,c=v.skin?.color||v.color||'#ffe284';
      const start=new V(v.x,y,v.y);
-     line(start,new V(v.x-cos(a)*18,y,v.y-sin(a)*18),1.45,c);
-     const h=effect('glow',v.x,y,v.y,4,1.8,1.8,c);h.rotation.y=-a;
+     const tail=18/max(1,Math.hypot(v.vx,v.vy,v.vz));
+     line(start,new V(v.x-v.vx*tail,y-v.vz*tail,v.y-v.vy*tail),1.45,c);
+     const floorY=ground(v.x,v.y);
+     if(y-floorY>6)circle(v.x,floorY+.35,v.y,2.4,'#101024',.37,'disk');
+     const r=v.thick||1.5;
+     const h=effect('glow',v.x,y,v.y,r,r,4,c);
+     h.lookAt(v.x+v.vx,y+v.vz,v.y+v.vy);
      if(v.mode==='wave')for(let i=-4;i<=4;i++){
-       const offset=i*v.width*.24;
-       effect('glow',v.x-sin(a)*offset-cos(a)*i*i*.43,y,v.y+cos(a)*offset-sin(a)*i*i*.43,3,4,3,c,.8)
+       const off=world3.waveNode(v,i);
+       effect('glow',v.x+off.x,y,v.y+off.y,3,4,3,c,.8)
      }
    }
    for(const f of battleBursts){
      const q=f.q,k=1-f.life/f.total,c=q.color||'#ffaa55';
      for(const pt of fxCenters(q)){
-       const y=ground(pt.x,pt.y);
+       const y=q.mode==='slash'&&q.z!=null?q.z-9:['roar','fire','shock','frost','poison','void'].includes(q.mode)&&q.floor!=null?q.floor:ground(pt.x,pt.y);
        circle(pt.x,y+2,pt.y,max(1,(q.r||22)*k),c,1-k);
        if(q.mode==='lightning')bolt(pt.x,pt.y,c,t*23);
        for(let i=0;i<8;i++){
@@ -560,24 +563,36 @@ function createRealm3D(){
    if(lightning)bolt(lightning.x,lightning.y,lightning.skin?.color||'#a788ff',t*23);
    if(castStyle){
      const c=castStyle.style.color,a=castStyle.angle,v=castStyle.time/.29;
-     if(castStyle.skill)ring(p,19+v*8,c,1-v*.45);
+     if(castStyle.skill)circle(castStyle.x,castStyle.z-11,castStyle.y,19+v*8,c,1-v*.45);
      if(v<1&&castStyle.style.weapon==='sword'){
        for(let i=0;i<20;i++){
          const b=a-PI/2+PI*v-i*.09;
          if(b<a-PI/2)continue;
-         const m=effect('glow',p.x+30*cos(b),ground(p.x,p.y)+14-sin(b-a)*6,p.y+30*sin(b),5,2.6,3,i<3?'#ffffff':c,1-i/21);m.rotation.y=-b
+         const m=effect('glow',castStyle.x+30*cos(b),castStyle.z-sin(b-a)*6,castStyle.y+30*sin(b),5,2.6,3,i<3?'#ffffff':c,1-i/21);m.rotation.y=-b
        }
      }
    }
-   for(const q of shadowStep.trail)effect('glow',q.x,ground(q.x,q.y)+10,q.y,4,11,4,'#9cf7ff',.28);
-   if(queuedArt||aimActive){
+   for(const q of shadowStep.trail)effect('glow',q.x,q.z??ground(q.x,q.y)+10,q.y,4,11,4,'#9cf7ff',.28);
+   if(queuedArt||aimActive||p.weapon==='bow'||aimMode===2){
      const angle=aimActive?aimAngle:facing;
      const a=queuedArt&&WEAPON_SKILLS[p.weapon][queuedArt.index];
-     if(a&&a.type!=='arrow')pattern(makePattern(a.type,p,artAimTarget(a,angle),a.r,a.w||16,a.inner||0),'#7efff4',false);
-     if(a)tag(p.x,ground(p.x,p.y)+34,p.y,a.name+' · 放開施放','#9efff6',8);
-     for(let j=1;j<9;j++)effect('glow',p.x+j*9*cos(angle),ground(p.x,p.y)+2,p.y+j*9*sin(angle),1.3,1.25,1.3,'#9dfff1')
+     if(a&&a.type!=='arrow'&&a.type!=='line')pattern(makePattern(a.type,p,artAimTarget(a,angle),a.r,a.w||16,a.inner||0),'#7efff4',false);
+     if(a)tag(p.x,world3.feet(p)+34,p.y,a.name+' · 放開施放','#9efff6',8);
+     if(a?.type==='arrow'||a?.type==='line'||!a&&p.weapon==='bow'){
+       const reach=a?.r||(a?176:115),tilt=world3.aim(angle,reach);
+       const from=world3.point(p),end={x:p.x+cos(angle)*reach*cos(tilt),y:p.y+sin(angle)*reach*cos(tilt),z:from.z+sin(tilt)*reach};
+       const stop=world3.obstruction(from,end,1),limit=min(1,stop);
+       for(let j=1;j<=14;j++){
+         const pt=world3.along(from,end,j*limit/14);
+         effect('glow',pt.x,pt.z,pt.y,.62,.62,.62,'#91ffea',.75)
+       }
+       if(stop<=1){
+         const hit=world3.along(from,end,stop);
+         effect('glow',hit.x,hit.z,hit.y,1.35,1.35,1.35,'#ff926e')
+       }
+     }
    }
-   for(const q of battleParticles.slice(-55))effect('glow',q.x,ground(q.x,q.y)+10,q.y,1.2,2,1.2,q.color||'#ffc564',.77)
+   for(const q of battleParticles.slice(-55))effect('glow',q.x,q.z??ground(q.x,q.y)+10,q.y,1.2,2,1.2,q.color||'#ffc564',.77)
  }
  const labels=[];
  function tag(x,y,z,text,col='#fff1ce',priority=0,hp=null){
@@ -597,7 +612,7 @@ function createRealm3D(){
      if(hp!==null){g.fillStyle='#62251e';g.fillRect(x-22,y+5,44,3);g.fillStyle='#ff7962';g.fillRect(x-22,y+5,44*clamp(hp,0,1),3)}
    }
  }
- let yaw=0,pitch=.22,zoom=94,lift=54,up=0;
+ let yaw=0,pitch=.22,zoom=94,lift=0,up=0;
  // The distinct drifting layers reveal the terrain when viewed from behind.
  const shroud=new T.ShaderMaterial({
    transparent:true,side:T.DoubleSide,depthWrite:false,forceSinglePass:true,
@@ -676,7 +691,7 @@ function createRealm3D(){
      a.key=key;actors.set(id,a)
    }
    a.frame=frame;
-   const y=ground(e.x,e.y),fly=hero&&p.flight.active,h=hero?(fly?lift+(p.flight.walk?sin(last*.004)*.65:0):jumpHeight()):0;
+   const y=ground(e.x,e.y),fly=hero&&p.flight.active,h=world3.feet(e)-y;
    const t=last*.001;
    const walking=hero?heroMoving:e.moving||a.x!=null&&Math.hypot(e.x-a.x,e.y-a.z)>.1;
    if(hero)a.angle=PI/2-facing;
@@ -795,7 +810,7 @@ function createRealm3D(){
  });
  for(let type of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(type,e=>pointers.delete(e.pointerId));
  c.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom+e.deltaY*.09,42,230)},{passive:false});
- function stride(){lift=34;up=0}
+ function stride(){up=0}
  for(const [id,k] of [['rise',1],['sink',-1]]){
    const b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);up=k};
    b.onlostpointercapture=b.onpointercancel=b.onpointerup=()=>up=0
@@ -809,7 +824,7 @@ function createRealm3D(){
  function orient(x,y){return [x*cos(yaw)+y*sin(yaw),y*cos(yaw)-x*sin(yaw)]}
  function reset(){pointers.clear();span=0;up=0;zoom=94;pitch=.22;yaw=0;lift=54;castStyle=null}
  function move(dt){
-   if(p.flight.active)lift=clamp(lift+up*dt*75,p.flight.walk?18:31,215)
+   world3.altitude(up,dt)
  }
  function draw(){
    const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;
@@ -825,7 +840,9 @@ function createRealm3D(){
    landscape.visible=!d;arena.visible=!!d;
    document.querySelector('.world-frame').classList.toggle('flying',!!fly);
    if(!d)updateTiles();
-   const h=ground(p.x,p.y),alt=fly?lift:jumpHeight()*.76;
+   const h=ground(p.x,p.y);
+   lift=world3.feet(p)-h;
+   const alt=fly?lift:jumpHeight()*.76;
    const R=zoom*(config.wideView?1.34:1)*(d?1.3:1),el=fly?max(pitch,.53):pitch;
    const dx=R*cos(el)*sin(yaw),dz=R*cos(el)*cos(yaw);
    const tx=p.x+dx,tz=p.y+dz,Y=h+alt+18;
@@ -857,11 +874,12 @@ function createRealm3D(){
    if(companionActor&&activeCompanion())actor('ally',companionActor,activeCompanion().look,null,false,.91);
    for(const a of combatTargets()){
      if(!a||a.hp<=0||!d&&dist(p,a)>190)continue;
-     const size=d?(d.room===2?1.65:1.21):a.species==='rabbit'?.52:.98;
+     const size=world3.scale(a);
      actor(a,a,a.look||(a.evil?'demon':'wanderer'),a.human?null:a.species||'wolf',false,size);
      const name=d?(d.room===2?BOSSES[d.id].boss:'守衛'):a.name||a.kind||realms[a.realm];
-     if(dist(a,p)<110||a.cast||d)tag(a.x,ground(a.x,a.y)+(a.human?30:22)*size,a.y,a.cast?.name||name+' · '+(realms[a.realm]||''),a.cast?'#ff9763':'#ffe1ac',3,a.hp/(a.maxHp||a.maxhp||a.max||a.hp));
-     if(a.cast)pattern(a.cast,'#ff4d36');
+     if(a.hover)circle(a.x,world3.feet(a),a.y,10,'#66f4ed',.8);
+     if(dist(a,p)<110||a.cast||d)tag(a.x,world3.feet(a)+(a.human?30:22)*size,a.y,a.cast?.name||name+' · '+(realms[a.realm]||''),a.cast?'#ff9763':'#ffe1ac',3,a.hp/(a.maxHp||a.maxhp||a.max||a.hp));
+     if(a.cast)pattern(a.cast,a.practice?a.cast.color:'#ff4d36');
      if(a.wind>0)ring(a,a.range||18,'#ff412c')
    }
    for(const [k,a] of actors)if(a.frame!==frame){dispose(a.root);actors.delete(k)}
@@ -870,7 +888,7 @@ function createRealm3D(){
    renderer.render(scene,cam);
    drawTags();
    if(config.damageNumbers)for(const f of damageTexts){
-     const a=new V(f.x,ground(f.x,f.y)+25+(1-f.life)*10,f.y+12).project(cam);
+     const a=new V(f.x,(f.z??ground(f.x,f.y)+25)+(1-f.life)*10,f.y+12).project(cam);
      if(a.z<1)outlineText(f.text,(a.x+1)*W/2,(1-a.y)*H/2,f.color,14,true)
    }
    if(config.weatherEffects&&['snow','rain','storm','ash','wind'].includes(weather)){
@@ -889,7 +907,18 @@ function createRealm3D(){
        outlineText(dest.name+' · '+Math.ceil(dist(dest,p))+' 步',W/2,38,'#9affe7',12,true)
      }
    }
-   if(fly)outlineText((p.flight.walk?'踏空 ':'御劍 ')+Math.round(lift),45,58,'#ffdfa6',13,true);
+   if(fly||jumpHeight()>.4)outlineText((fly?(p.flight.walk?'踏空 ':'御劍 '):'跳躍 ')+Math.round(lift),45,58,'#ffdfa6',13,true);
+   if(aimMode===2&&!$('aimHeight').hidden)outlineText('射角 '+Math.round(aimPitch()*180/PI)+'°',W-43,86,'#8bffee',13,true);
+   const archer=touring&&!d&&enemies.find(e=>e.practice&&dist(e,p)<170);
+   if(archer){
+     const aligned=world3.vertical(p,world3.body(archer).mid,1.25);
+     const txt=archer.hover?(aligned?'高箭 48　降落或升高':'高箭 48　站立即可避開'):(aligned?'低箭 13　跳躍或踏空':'低箭 13　保持高度');
+     const col=archer.hover?'#86fff2':'#ffad91';
+     const y=H-73;
+     g.fillStyle='#091d29dc';g.beginPath();g.roundRect(W/2-92,y-15,184,28,7);g.fill();
+     g.fillStyle=col;g.font='bold 13px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,W/2,y-1);
+     if(archer.cast)g.fillRect(W/2-85,y+9,170*(1-archer.cast.timer/archer.cast.total),2)
+   }
    const st=statusOf(p),status=[];
    for(const [k,n] of [['stun','暈眩'],['poison','中毒'],['burn','燃燒'],['frost','冰霜'],['paralyze','麻痺']])if(st[k]>0)status.push(n+' '+Math.ceil(st[k])+'s');
    if(p.trial)status.push('渡劫 '+(p.trial.done+1)+' / '+p.trial.total);
@@ -917,6 +946,7 @@ function createRealm3D(){
    r.render(world,cam);
    return r.domElement
  }
- return {portrait,draw,orient,reset,move,stride,hop:jumpNow,angle:()=>yaw,renderer,scene,cam,actors,height,ground}
+ function aimPitch(){return clamp((.22-pitch)*1.75,-1.25,.60)}
+ return {portrait,draw,orient,reset,move,stride,aimPitch,hop:jumpNow,angle:()=>yaw,renderer,scene,cam,actors,height,ground}
 }
 
