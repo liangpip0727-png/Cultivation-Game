@@ -339,14 +339,30 @@ function orderBeast(){
  }
  fieldHUD()
 }
+function petHasRange(species){
+ return ['fox','crow','phoenix','deer','dragon','snake'].includes(species)
+}
+function stepPetLeap(e,dt){
+ e.leap=Math.max(0,(e.leap||0)-dt);
+ e.hover=e.leap?Math.sin(Math.PI*e.leap/.48)*16:0
+}
+function petCanReach(e,t){
+ if(!world3.los(e,t))return false;
+ if(petHasRange(e.species))return world3.distance(e,t)<=85;
+ if(dist(e,t)>30)return false;
+ if(world3.melee(e,t,30,7))return true;
+ // A pet physically leaps to bite a low flier. It cannot hit across a cliff.
+ const gap=world3.body(t).bottom-world3.point(e).z;
+ if(!e.leap&&gap>7&&gap<=23)e.leap=.48;
+ return false
+}
 function huntPetGoal(actor){
  const t=hunt.assist||petTarget;
  if(!hunt.orders)hunt.assist=null;
  if(!t||p.hunt.passive||p.stealth||p.trial||t===hunt.capture||!canHit(t)||t.hp<=0||
     !combatTargets().includes(t)||dist(p,t)>158)return null;
  const a=Math.atan2(p.y-t.y,p.x-t.x);
- const ranged=['fox','crow','phoenix','deer','dragon','snake'].includes(actor.species);
- const r=ranged?41:14;
+ const r=petHasRange(actor.species)?41:10;
  const goal={x:t.x+r*Math.cos(a+.42),y:t.y+r*Math.sin(a+.42)};
  if(combatBlocked(goal.x,goal.y))return {x:t.x,y:t.y};
  return goal

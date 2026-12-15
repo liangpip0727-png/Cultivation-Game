@@ -56,8 +56,15 @@ with sync_playwright() as pw:
       for(let j=0;j<25;j++)advanceHunt(.04);
       check(b.hp<b.max,'shoulder shot missed');
       orderBeast();check(hunt.assist===b,'order');
-      for(let j=0;j<60;j++){updateHunt(.04);updatePet(.04)}
-      check(p.hunt.buddyCD>0,'beast skill');
+      const clockBefore=last;last=0;
+      let jumped=false;
+      for(let j=0;j<60;j++){
+        updateHunt(.04);updatePet(.04);jumped||=petActor.hover>10
+      }
+      check(jumped&&p.hunt.buddyCD>0,'beast leap and skill');
+      check(!petActor.hover,'landing');
+      b.hover=55;check(!petCanReach(petActor,b)&&!petActor.leap,'out of reach');b.hover=0;
+      last=clockBefore;
       orderBeast();check(p.hunt.passive&&!hunt.assist,'recall');
       b.cast={timer:.5};bossBreak(b,100);
       check(b.broken>2&&!b.cast,'interrupt');b.broken=0;
