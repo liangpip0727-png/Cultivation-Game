@@ -301,14 +301,14 @@ function chargeContact(e,v,q,x,y){
  const start={x,y,z:world3.ground(x,y)+(e.hover||0)+height};
  return world3.contact(start,front,v,q.w,height)<Infinity&&world3.los(e,v)
 }
-function rangePractice(){
+function rangePractice(hill=false){
  if(!touring||p.trial||p.dungeon)return;
  tourWarp('sect');tourWeapon('bow');
- p.x=2880;p.y=579;facing=-Math.PI/2;p.cd=0;aimMode=1;aimLabel();
+ p.x=hill?3048:2880;p.y=hill?634:579;facing=-Math.PI/2;p.cd=0;aimMode=hill?0:1;aimLabel();
  const dummy={human:true,zone:'sect',origin:'sect',realm:4,state:'pursuit',name:'試射傀儡',kind:'試射傀儡',look:'elder',
-   npcWeapon:'bow',practice:true,x:2880,y:489,hp:100000,max:100000,atk:1,cd:1,hover:35,cast:null,wind:0,hit:0};
+   npcWeapon:'bow',practice:true,hill,tracking:false,x:p.x,y:hill?530:489,hp:100000,max:100000,atk:1,cd:1,hover:hill?0:35,cast:null,wind:0,hit:0};
  enemies.push(dummy);revealFog();hud();
- say('站著躲高箭，跳起躲低箭。點「平射」切換瞄準方式。')
+ say(hill?'第一箭沿坡頂平射，第二箭鎖定你的位置。紅線出現後向左右走。':'站著躲高箭，跳起躲低箭。點「平射」切換瞄準方式。')
 }
 function practiceTick(e,dt){
  if(!touring||dist(p,e)>200){e.cast=null;return}
@@ -320,10 +320,14 @@ function practiceTick(e,dt){
    }
  }else{
    e.cd-=dt;
-   if(e.switchAt!=null&&e.cd<e.switchAt){e.hover=e.hover?0:35;e.switchAt=null}
+   if(e.switchAt!=null&&e.cd<e.switchAt){if(e.hill)e.tracking=!e.tracking;else e.hover=e.hover?0:35;e.switchAt=null}
    if(e.cd<=0){
-     const q=prepareCast(e,p,{...NORMAL_ARTS.bow,wind:1.25,name:e.hover?'高箭 · 離地 48':'低箭 · 離地 13'});
-     q.color=e.hover?'#63ffe5':'#ff7661';q.pitch=0;q.r=152;e.cast=q
+     const flat=e.hill?!e.tracking:!!e.hover;
+     const name=e.hill?(flat?'坡頂平射':'定點瞄準'):(flat?'高箭 · 離地 48':'低箭 · 離地 13');
+     const q=prepareCast(e,p,{...NORMAL_ARTS.bow,wind:1.25,name});
+     if(!e.hill||flat)q.pitch=0;
+     else q.name+=' · '+Math.round(q.pitch*180/Math.PI)+'°';
+     q.color=flat?'#63ffe5':'#ff7661';q.r=152;e.cast=q
    }
  }
 }
@@ -334,4 +338,22 @@ function cycleAim(){
  if(paused||!activeLife)return;
  aimMode=(aimMode+1)%3;aimLabel();
  say(['自動 · 朝準星附近的目標調整射角','平射 · 沿出手高度直射','視角 · 上下拖曳鏡頭，調整仰角或俯角'][aimMode])
+}
+
+// Predict a stationary player's exposure using the same swept shape as combat.
+// This reads the locked launch angle, never re-aims after the telegraph.
+function arrowWarning(q){
+ const a={x:q.ox,y:q.oy,z:q.z},r=q.r*Math.cos(q.pitch);
+ const dx=Math.cos(q.a),dy=Math.sin(q.a);
+ const b={x:a.x+r*dx,y:a.y+r*dy,z:a.z+q.r*Math.sin(q.pitch)};
+ const along=(p.x-a.x)*dx+(p.y-a.y)*dy;
+ const lateral=Math.abs((p.x-a.x)*dy-(p.y-a.y)*dx);
+ const t=world3.contact(a,b,p,1.25,1.25);
+ const stop=world3.obstruction(a,b,1.25);
+ if(t<stop)return '射線交會　向左右閃避';
+ if(along<0||lateral>world3.body(p).r+1.25)return '已移出射線';
+ if(along>r)return '在射程之外';
+ if(stop*r<along)return '地形遮擋';
+ const h=a.z+along*Math.tan(q.pitch),body=world3.body(p);
+ return h>body.top?'掠過頭頂　高出 '+Math.round(h-body.top):'從腳下穿過　低於 '+Math.round(body.bottom-h)
 }

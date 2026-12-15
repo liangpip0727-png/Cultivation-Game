@@ -492,7 +492,7 @@ function createRealm3D(){
        const a=q.a+(n===1?0:(j/(n-1)-.5)*(q.spread||0)),side=n===3&&!q.spread?(j-1)*21:0;
        const from={x:q.ox-sin(a)*side,y:q.oy+cos(a)*side,z:q.z};
        const tilt=q.pitch||0,end={x:from.x+cos(a)*q.r*cos(tilt),y:from.y+sin(a)*q.r*cos(tilt),z:from.z+sin(tilt)*q.r};
-       const b=world3.along(from,end,min(1,world3.obstruction(from,end,1)));
+       const b=world3.along(from,end,min(1,world3.obstruction(from,end,q.mode==='arrow'?1.25:1.6)));
        line(new V(from.x,from.z,from.y),new V(b.x,b.z,b.y),.7,c,.6);
        if(q.mode==='wave'){
          const w=n===3&&!q.spread?q.w-22:q.w;
@@ -581,7 +581,7 @@ function createRealm3D(){
      if(a?.type==='arrow'||a?.type==='line'||!a&&p.weapon==='bow'){
        const reach=a?.r||(a?176:115),tilt=world3.aim(angle,reach);
        const from=world3.point(p),end={x:p.x+cos(angle)*reach*cos(tilt),y:p.y+sin(angle)*reach*cos(tilt),z:from.z+sin(tilt)*reach};
-       const stop=world3.obstruction(from,end,1),limit=min(1,stop);
+       const stop=world3.obstruction(from,end,a?.type==='line'?1.6:1.25),limit=min(1,stop);
        for(let j=1;j<=14;j++){
          const pt=world3.along(from,end,j*limit/14);
          effect('glow',pt.x,pt.z,pt.y,.62,.62,.62,'#91ffea',.75)
@@ -878,8 +878,14 @@ function createRealm3D(){
      actor(a,a,a.look||(a.evil?'demon':'wanderer'),a.human?null:a.species||'wolf',false,size);
      const name=d?(d.room===2?BOSSES[d.id].boss:'守衛'):a.name||a.kind||realms[a.realm];
      if(a.hover)circle(a.x,world3.feet(a),a.y,10,'#66f4ed',.8);
-     if(dist(a,p)<110||a.cast||d)tag(a.x,world3.feet(a)+(a.human?30:22)*size,a.y,a.cast?.name||name+' · '+(realms[a.realm]||''),a.cast?'#ff9763':'#ffe1ac',3,a.hp/(a.maxHp||a.maxhp||a.max||a.hp));
-     if(a.cast)pattern(a.cast,a.practice?a.cast.color:'#ff4d36');
+     if(dist(a,p)<110||a.cast||d)tag(a.x,world3.feet(a)+(a.human?30:22)*size,a.y,a.cast?.name||name+' · '+(realms[a.realm]||''),a.cast?(a.practice?a.cast.color:'#ff9763'):'#ffe1ac',3,a.hp/(a.maxHp||a.maxhp||a.max||a.hp));
+     if(a.cast){
+       pattern(a.cast,a.practice?a.cast.color:'#ff4d36');
+       if(!a.practice&&a.cast.mode==='arrow'&&a.cast.count===1&&abs(a.cast.pitch)>.05){
+         const deg=Math.round(abs(a.cast.pitch)*180/PI);
+         tag(a.x,world3.feet(a)+30*size,a.y,a.cast.name+' · '+(a.cast.pitch<0?'俯射 ':'仰射 ')+deg+'°','#ffbf96',5,a.hp/(a.maxHp||a.maxhp||a.max||a.hp))
+       }
+     }
      if(a.wind>0)ring(a,a.range||18,'#ff412c')
    }
    for(const [k,a] of actors)if(a.frame!==frame){dispose(a.root);actors.delete(k)}
@@ -912,8 +918,12 @@ function createRealm3D(){
    const archer=touring&&!d&&enemies.find(e=>e.practice&&dist(e,p)<170);
    if(archer){
      const aligned=world3.vertical(p,world3.body(archer).mid,1.25);
-     const txt=archer.hover?(aligned?'高箭 48　降落或升高':'高箭 48　站立即可避開'):(aligned?'低箭 13　跳躍或踏空':'低箭 13　保持高度');
-     const col=archer.hover?'#86fff2':'#ffad91';
+     const diff=Math.round(world3.feet(archer)-world3.feet(p));
+     const wait=archer.hill?(archer.tracking?'定點瞄準':'坡頂平射')+'　高差 '+diff:
+       archer.hover?(aligned?'高箭 48　降落或升高':'高箭 48　站立即可避開'):(aligned?'低箭 13　跳躍或踏空':'低箭 13　保持高度');
+     const warning=archer.cast?arrowWarning(archer.cast):wait;
+     const txt=!archer.hill&&!archer.hover&&warning.startsWith('射線')?'射線交會　跳躍或踏空':warning;
+     const col=archer.cast?(txt.startsWith('射線')?'#ffad91':'#86fff2'):'#f9e6bf';
      const y=H-73;
      g.fillStyle='#091d29dc';g.beginPath();g.roundRect(W/2-92,y-15,184,28,7);g.fill();
      g.fillStyle=col;g.font='bold 13px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,W/2,y-1);

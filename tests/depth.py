@@ -104,6 +104,45 @@ with sync_playwright() as pw:
       tourWarp('town');check3(!enemies.some(e=>e.practice),'practice leak');
       paused=true
     }""")
+    js("resumeGame()")
+    page.locator("#roam").tap()
+    page.get_by_text("山坡對射", exact=True).tap()
+    js("""()=>{
+      const e=enemies.find(e=>e.practice);
+      check3(e.hill&&e.hover===0&&aimMode===0,'wrong range');
+      check3(world3.feet(e)-world3.feet(p)>34,'slope');
+      const hp=p.hp;
+      function wind(tracking){
+        e.cast=null;e.cd=0;e.switchAt=null;e.tracking=tracking;
+        practiceTick(e,.01);
+        return e.cast
+      }
+      function fire(){
+        practiceTick(e,1.26);
+        const m=missiles.at(-1);
+        for(let i=0;i<15;i++)stepBattleFX(.04);
+        return m.hits.has(p)
+      }
+      const flat=wind(false);
+      check3(flat.pitch===0&&arrowWarning(flat).startsWith('掠過頭頂'),'level warning');
+      check3(!fire()&&p.hp===hp,'level arrow hit downhill');
+      const down=wind(true);
+      check3(down.pitch<-.30&&arrowWarning(down).startsWith('射線交會'),'downhill warning');
+      check3(fire()&&p.hp<hp,'downhill arrow missed');
+      const after=p.hp,locked=wind(true);
+      movePlayer(-17,0);
+      check3(arrowWarning(locked)==='已移出射線','side step warning');
+      check3(!fire()&&p.hp===after,'late re-aim');
+      p.x=3048;p.cd=0;attack(-Math.PI/2);
+      check3(arrows[0].vz>0,'uphill pitch');
+      advanceArrows3D(.64);check3(e.hit>0,'uphill shot missed');
+      p.x=e.x=3016;e.y=546;p.y=650;
+      const ridge=wind(true);
+      check3(!world3.los(e,p)&&arrowWarning(ridge)==='地形遮擋','ridge warning');
+      check3(!fire()&&p.hp===after,'ridge penetration');
+      paused=true
+    }""")
+    print("Real slope, flat shot, downhill aim, sidestep, uphill return and ridge cover OK")
     assert not errors, errors
     print("Wave volume, pitch lock, terrain, walls, flight, swept collision and scene reset OK")
     browser.close()
