@@ -12,7 +12,7 @@ function sharesField(e,z){
  return withinNav(e.x,e.y,WILD_NAV)
 }
 function canEngage(e,z,d){
- return !z.safe&&d<=230&&sharesField(e,z)
+ return !z.safe&&d<=255&&sharesField(e,z)
 }
 // Walking uses the same disc as moveEntity. Sampling every six units used
 // to miss the edge of a rock and repeatedly choose an impassable shortcut.
@@ -123,27 +123,83 @@ function updateHumanBattle(e,t,dt){
    ['wave','arrow','bolt'].includes(v.mode)?firingLane(e,t,v):combatLOS(e,t);
  if(a.next<=0){
    const choices=HUMAN_ARTS[w].slice(0,e.realm).filter(v=>!a.cool[v.name]&&d<=Math.min(220,['target','multi'].includes(v.type)?125:v.r)&&reaches(v));
-   if(choices.length){startNPCCast(e,t,choices[Math.floor(Math.random()*choices.length)]);return}
+   if(choices.length){
+     choices.sort((u,v)=>Math.abs(u.r-d)-Math.abs(v.r-d));
+     startNPCCast(e,t,choices.find(v=>v.name!==a.previous)||choices[0]);a.previous=e.cast.name;return
+   }
  }
  const ready=d<=normal.r*.88&&reaches(normal);
  if(e.cd<=0&&ready){
    startNPCCast(e,t,{...normal,isNormal:true,halfArc:w==='sword',cd:normal.cd/(diff>=2?1.5:1),wind:normal.wind*(diff>=2?.72:1)});return
  }
+ if(!e.companion&&w!=='sword'&&ready&&e.cd>.26&&skirmish(e,t,dt,speed*.72,a,d<53?.94:0))return;
  npcMove(e,t,dt,w==='sword'?22:w==='bow'?96:85,speed,ready)
 }
+
+// HP and damage are defined per POWER unit. Wild rabbits flee without attacking.
+const wildStats={
+ rabbit:[32,0,43,1.2,14],boar:[94,10.8,37,1.32,20],wolf:[112,8.4,53,1,21],
+ fox:[91,9.1,47,1.42,23],bull:[169,12,38,1.53,26],bear:[202,13.4,35,1.6,30],
+ crow:[96,8.5,54,1.34,20],deer:[132,9.4,49,1.39,24],snake:[148,9.9,44,1.24,28]
+};
+function tuneWildlife(){
+ for(const [id,[hp,atk,speed,cd,range]] of Object.entries(wildStats)){
+   const b=BEASTS[id];Object.assign(b,{hp:Math.round(hp*POWER[b.realm]),atk:atk*POWER[b.realm],speed,cd,range})
+ }
+ BEASTS.bear.def=.92
+}
+function skirmish(e,t,dt,speed,a,away){
+ const distTo=Math.max(.1,dist(e,t)),ox=e.x,oy=e.y;
+ const dx=(ox-t.x)/distTo,dy=(oy-t.y)/distTo;
+ const side=a.side??(a.side=(Math.floor(ox+oy)%2===0?1:-1));
+ const s=speed*dt*(statusOf(e).frost>0?.58:1);
+ const x=(dx*away-dy*side*(1-Math.abs(away)*.7))*s;
+ const y=(dy*away+dx*side*(1-Math.abs(away)*.7))*s;
+ const home=e.caveGuard?e.zone:WILD_NAV;
+ if(p.dungeon)arenaMove(e,x,y,16);
+ else if(walkSegment(e,{x:ox+x,y:oy+y},home))moveEntity(e,x,y,home);
+ if(dist({x:ox,y:oy},e)<.01){a.side=-side;return false}
+ if(!p.dungeon)e.zone=zoneAt(e.x,e.y).id;
+ animateMove(e,ox,oy);return true
+}
+const wildShots={
+ fox:{name:'狐燈',mode:'bolt',r:114,ideal:77,color:'#ff8148'},
+ crow:{name:'疾羽',mode:'arrow',r:134,ideal:88,color:'#99cbff'},
+ deer:{name:'碧雷',mode:'bolt',r:129,ideal:84,color:'#88ffbf'}
+};
 function updateAnimalBattle(e,t,dt){
- const a=npcTimersTick(e,dt);
+ const a=npcTimersTick(e,dt),kind=e.species;
  if(castTick(e,t,dt))return;
- const d=dist(e,t),diff=e.realm-t.realm,speed=(e.speed||30)*(diff>=2?1.85:1);
+ const d=dist(e,t),diff=e.realm-t.realm,speed=(e.speed||30)*(diff>=2?1.33:1);
+ const ranged=wildShots[kind],strong=e.hp<e.max*.42;
+ const canCast=v=>d<=(['target','multi'].includes(v.type)?125:v.r)&&
+   (v.mode==='slash'?world3.melee(e,t,v.r,6):['bolt','arrow'].includes(v.mode)?firingLane(e,t,v):combatLOS(e,t));
  if(a.next<=0&&d<=160){
-   const skills=(ANIMAL_ARTS[e.species]||ANIMAL_ARTS.wolf).slice(0,Math.min(3,Math.ceil(e.realm/2)))
-     .filter(v=>!a.cool[v.name]&&d<=(['target','multi'].includes(v.type)?120:v.r+5)&&
-       (v.mode==='slash'?world3.melee(e,t,v.r,6):v.mode==='bolt'?firingLane(e,t,v):combatLOS(e,t)));
-   if(skills.length){startNPCCast(e,t,skills[Math.floor(Math.random()*skills.length)]);return}
+   const list=ANIMAL_ARTS[kind]||ANIMAL_ARTS.wolf;
+   for(let j=0;j<list.length;j++){
+     const i=((a.turn||0)+j)%list.length,v=list[i];
+     if(a.cool[v.name]||!canCast(v)||v.mode==='charge'&&d<32&&list.length>1)continue;
+     a.turn=i+1;a.side=-(a.side||1);startNPCCast(e,t,v);return
+   }
  }
- const range=(e.range||20)+(diff>=2?10:0),ready=world3.melee(e,t,range,6);
+ if(ranged&&firingLane(e,t,ranged)){
+   if(e.cd<=0){
+     const q=art(ranged.name,ranged.mode,'line',ranged.r,6,kind==='deer'?.76:.59,e.interval||1.4,.9,{color:ranged.color,isNormal:true});
+     startNPCCast(e,t,q);return
+   }
+   if(d<ranged.ideal*.69||kind==='crow'||kind==='fox'&&strong){
+     if(skirmish(e,t,dt,speed*.8,a,d<ranged.ideal*.69?.91:0))return
+   }
+   npcMove(e,t,dt,ranged.ideal,speed);return
+ }
+ const reach=e.range||20,ready=world3.melee(e,t,reach,6);
  if(e.cd<=0&&ready){
-   startNPCCast(e,t,art(e.species==='snake'?'毒牙':'爪擊／角擊','slash','fan',range+4,10,diff>=2?.25:.45,e.interval||1,1,{status:e.species==='snake'?'poison':null,color:'#e9bb90',isNormal:true}));return
+   const label=({wolf:'側身撕咬',bear:'熊掌重拍',bull:'挑角',boar:'獠牙橫掃',snake:'毒牙'})[kind]||'爪擊';
+   startNPCCast(e,t,art(label,'slash','fan',reach+4,10,kind==='bear'?.68:kind==='wolf'?.36:.49,
+     e.interval||1,1,{status:kind==='snake'?'poison':null,color:'#ffd28d',isNormal:true}));return
  }
- npcMove(e,t,dt,Math.max(8,range*.68),speed,ready)
+ if(e.cd>.12&&d<reach*1.4&&(kind==='wolf'||kind==='snake')&&combatLOS(e,t)){
+   if(skirmish(e,t,dt,speed*.88,a,kind==='snake'?.72:.24))return
+ }
+ npcMove(e,t,dt,Math.max(8,reach*.66),speed*(strong&&kind==='bear'?1.36:1),ready)
 }

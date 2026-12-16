@@ -48,13 +48,13 @@ with sync_playwright() as pw:
     }""")
     page.locator('[data-forge="track"]').tap()
     assert js("p.dungeon.id==='thunder'&&p.dungeon.room===2&&heldRelic()?.id==='thunder'")
-    page.locator("#focusKey").tap()
-    js("()=>{for(let i=0;i<8;i++)spatial.move(.04);draw();check(hunt.mark===p.dungeon.boss,'shoulder target');p.cd=0}")
+    page.wait_for_function("hunt.focus&&hunt.mark===p.dungeon.boss")
+    js("()=>{for(let i=0;i<8;i++)spatial.move(.04);draw();check(hunt.mark===p.dungeon.boss,'first-person target');p.cd=0}")
     page.locator('#attackJoy').tap()
     js("""()=>{
       const b=p.dungeon.boss;
       for(let j=0;j<25;j++)advanceHunt(.04);
-      check(b.hp<b.max,'shoulder shot missed');
+      check(b.hp<b.max,'first-person shot missed');
       orderBeast();check(hunt.assist===b,'order');
       const clockBefore=last;last=0;
       let jumped=false;
@@ -75,7 +75,7 @@ with sync_playwright() as pw:
       tickStep(.2);draw();check(spatial.actors.get('self').grip.visible,'stance recovery');
       paused=true
     }""")
-    print("Shoulder aim, actual touch hit, pet rush, recall and stagger OK",flush=True)
+    print("First-person aim, actual touch hit, pet rush, recall and stagger OK",flush=True)
     js("""()=>{
       paused=false;
       // The raven flaps across the edge of melee reach. Test both poses,
@@ -94,7 +94,7 @@ with sync_playwright() as pw:
         b.broken=0;b.balance=0;
         if(r.cap)p.hunt.clips[id]=r.cap;
         const before=b.hp;
-        attack(-Math.PI/2);draw();
+        draw();if(hunt.focus)spatial.centerAim();attack(-Math.PI/2);
         const model=spatial.actors.get('self');
         check(model.key.includes(id),id+' model');seen.add(model.key);
         for(let i=0;i<35;i++){advanceHunt(.04);updateHunt(.04)}
@@ -146,19 +146,23 @@ with sync_playwright() as pw:
       p.x=e.x=3016;e.y=546;p.y=650;
       check(!world3.los(p,e)&&canHit(e),'ridge fixture');
       aimMode=0;hunt.focus=true;hunt.mark=null;
-      hunt.reticle={angle:-Math.PI/2,pitch:Math.atan2(world3.body(e).mid-world3.point(p).z,104)};
       for(const id of ['bolts','snow','forbidden']){
-        swapRelic(id);p.cd=0;e.hit=0;attack(-Math.PI/2);
+        swapRelic(id);p.cd=0;e.hit=0;draw();
+        const pitch=Math.atan2(world3.body(e).mid-muzzle().z,104);
+        spatial.drag(0,(spatial.slope()-pitch)*fieldView.k/.0038);draw();
+        check(sightLine().wall<=1,'ridge shot fixture');attack(-Math.PI/2);
         check(hunt.shots.length===1,'no shot '+id);
         for(let j=0;j<30;j++)advanceHunt(.04);
         check(!e.hit,'pierced ridge '+id)
       }
       hunt.focus=false;
-      tourWarp('town');arenaTrial('town');swapRelic('bolts');orderBeast();
+      tourWarp('town');arenaTrial('town');swapRelic('bolts');draw();orderBeast();
       const d=p.dungeon,b=d.boss;
       let broken=false,loaded=false;
       for(let i=0;i<800&&!d.won&&p.hp>0;i++){
-        if(p.cd<=0)attack(targetAngle(b));
+        spatial.centerAim();if(p.cd<=0)attack(targetAngle(b));
+        if(b.cast?.timer<.17&&p.stepCD<=0)evade();
+        if(p.hp<maxhp()*.36&&p.healCd<=0)useHeal();
         tickDungeon(.04);last+=40;
         broken||=b.broken>0;loaded||=hunt.load>0
       }

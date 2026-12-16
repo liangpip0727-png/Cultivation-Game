@@ -236,7 +236,7 @@ let aimMode=0;
 
 function shootArrow3D(angle,speed,life,damage,extra={}){
  const pitch=huntPitch(angle,speed*life);
- arrows.push({...world3.shot(p,angle,pitch,speed,'arrow'),skin:castStyle.style,life,damage,zone:combatZone(),...extra})
+ arrows.push({...launchPoint(world3.shot(p,angle,pitch,speed,'arrow')),skin:castStyle.style,life,damage,zone:combatZone(),...extra})
 }
 function advanceArrows3D(dt){
  for(let i=arrows.length-1;i>=0;i--){
@@ -253,9 +253,9 @@ function advanceArrows3D(dt){
    world3.finish(m,path,first);
    if(victim){
      if(m.artKey)creditArt(m.artKey,m.artSerial);
-     strike(victim,m.damage);collectKills();hud()
+     weaponImpact("bow",m);strike(victim,m.damage,{id:"bow"});collectKills();hud()
    }
-   if(m.life<=0||!p.dungeon&&zoneAt(m.x,m.y).id!==m.zone)arrows.splice(i,1)
+   if(m.life<=0)arrows.splice(i,1)
  }
 }
 function advanceMissiles3D(dt,scene){
@@ -303,7 +303,7 @@ function chargeContact(e,v,q,x,y){
 }
 function rangePractice(hill=false){
  if(!touring||p.trial||p.dungeon)return;
- tourWarp('sect');tourWeapon('bow');
+ tourWarp('sect');tourWeapon('bow');hunt.focus=false;
  p.x=hill?3048:2880;p.y=hill?634:579;facing=-Math.PI/2;p.cd=0;aimMode=hill?0:1;aimLabel();
  const dummy={human:true,zone:'sect',origin:'sect',realm:4,state:'pursuit',name:'試射傀儡',kind:'試射傀儡',look:'elder',
    npcWeapon:'bow',practice:true,hill,tracking:false,x:p.x,y:hill?530:489,hp:100000,max:100000,atk:1,cd:1,hover:hill?0:35,cast:null,wind:0,hit:0};
@@ -335,6 +335,7 @@ function aimLabel(){
  const el=$('aimHeight');el.textContent=['自動','平射','視角'][aimMode];el.dataset.mode=aimMode;
 }
 function cycleAim(){
+ if(hunt.focus){hunt.zoom=!hunt.zoom;fieldHUD();return}
  if(paused||!activeLife)return;
  aimMode=(aimMode+1)%3;aimLabel();
  say(['自動 · 朝準星附近的目標調整射角','平射 · 沿出手高度直射','視角 · 上下拖曳鏡頭，調整仰角或俯角'][aimMode])

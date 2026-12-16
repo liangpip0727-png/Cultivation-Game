@@ -83,3 +83,42 @@
 #game #fieldUI #focusKey:after,#game #fieldUI #sealKey:after{bottom:-3px}
 #game #fieldUI #log div{line-height:1.4}
 #game #fieldUI #log{box-shadow:none}
+
+/* The cross stays on the optical axis. Only the colour and hit ticks change. */
+#fieldUI #sight{color:#ffffff;filter:drop-shadow(0 1px 1px #081926) drop-shadow(0 0 2px #071522)}
+#fieldUI #sight.locked{color:#ff5b4f}
+#fieldUI #sight.locked span{background:white;box-shadow:0 0 0 1px #8a140a}
+#fieldUI #sight.locked:after{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid #ff726885}
+#fieldUI #sight.blocked{color:#ffb632}
+#fieldUI #sight.confirm{transform:translate(-50%,-50%);color:#ffdf68}
+#sight em{display:none;position:absolute;inset:-3px;background:linear-gradient(#fff4a3,#fff4a3) center/2px 100% no-repeat,linear-gradient(#fff4a3,#fff4a3) center/100% 2px no-repeat;mask:radial-gradient(circle, transparent 8px,black 9px);transform:rotate(45deg)}
+#sight.confirm em{display:block}
+#fieldUI #targetRead{position:absolute;left:50%;top:calc(50% + 25px);transform:translateX(-50%);padding:3px 9px;font:600 12px/1.35 system-ui;color:#faf9f0;text-shadow:0 1px 2px #000;border-radius:4px;background:#061c28ad;white-space:nowrap}
+#fieldUI #targetRead[data-kind=wall]{color:#ffcc79}
+#fieldUI #targetRead[data-kind=target]{border-bottom:2px solid #ff8070}
+#fieldUI #targetRead[data-kind=free]{opacity:.75}
+#game #fieldUI #techniqueKey{
+  color:var(--aura);--aura:#ffde85;border:2px solid currentColor;border-radius:14px;transform:translate(-50%,-50%) rotate(45deg) scale(.86);
+  box-shadow:0 0 0 2px #091526c9,0 0 13px color-mix(in srgb,var(--aura) 60%,transparent);
+  background:conic-gradient(#122433f5 0 var(--cool),transparent var(--cool)),radial-gradient(circle,#143751d9,#17142ded),var(--aura)}
+#game #fieldUI #techniqueKey:before{transform:rotate(-45deg);inset:16%;filter:drop-shadow(0 1px 1px #000)}
+#game #fieldUI #techniqueKey:after{top:50%;left:50%;bottom:auto;transform:translate(-50%,-50%) rotate(-45deg) translateY(35px);font-size:14px;color:#fff6ce;background:#122333ed}
+#game #fieldUI #techniqueKey:disabled{filter:none;opacity:.83!important}
+#game #fieldUI #techniqueKey:disabled:before{opacity:.42}
+#game #fieldUI #techniqueKey:disabled:after{transform:translate(-50%,-50%) rotate(-45deg)}
+#game #fieldUI.scoped #aimHeight:before{mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M21 21L29 29M5 14A9 9 0 1 0 23 14A9 9 0 1 0 5 14M8 14H20M14 8V20' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E") center/contain no-repeat}
+#game #fieldUI.scoped #aimHeight{color:#ffe5ae}
+#forge .moveText strong{color:var(--tint)}
+#game #fieldUI #focusKey:after{font-size:11px}
+#game #fieldUI.scoped #huntNotice{top:128px;left:20px}
+@media(orientation:landscape) and (max-height:395px){
+ #forge p.source{line-height:1.2;font-size:11px}
+ #forge .anvilRight{gap:3px}
+ #forge p.moveText{margin:2px 0;line-height:1.25}
+}
+
+#panel .gate-duel{display:grid;grid-template-columns:.86fr 1.14fr;gap:8px;margin:7px 0}
+#panel .gate-duel button:is(.tour,.practice-new){margin:0;min-height:40px;border:1px solid #c69e67;color:#ffe7ac;background:#0f2734ed;border-radius:6px;white-space:nowrap;font-size:15px;padding:5px}
+#panel .gate-duel button.practice-new{border-color:#87e4dd;color:#bdfffc;background:linear-gradient(145deg,#174957,#14303a)}
+@media(max-height:400px){#panel .gate-duel button:is(.tour,.practice-new){min-height:30px;font-size:13px;padding:3px}}
+#fieldUI #sightHint{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);padding:6px 11px;background:#0b1d2acb;color:#fff0ca;border-radius:6px;font-size:12px;line-height:1.5;white-space:nowrap;text-align:center}

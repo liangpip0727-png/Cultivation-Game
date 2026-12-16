@@ -1,6 +1,6 @@
 // The two axes of the simulation map to X,Z. Heights and camera poses are in world units.
 function createRealm3D(){
- const T=THREE, canvas=$('sky'),renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+ const T=THREE, canvas=$('sky'),renderer=realmRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
  const scene=new T.Scene(), cam=new T.PerspectiveCamera(54,1,1,5500),V=T.Vector3;
  const PI=Math.PI,TAU=2*PI,{sin,cos,abs,sqrt,min,max,floor}=Math,N=terrainNoise;
  const stone=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,flatShading:true});
@@ -232,8 +232,8 @@ function createRealm3D(){
      g.fillStyle='#ff6f52';g.fillRect(x,30,188*clamp(a.hp/a.max,0,1),6);
      if(d.room===2){
        g.fillStyle='#281f31';g.fillRect(x,38,188,4);
-       g.fillStyle=a.broken>0?'#fadb78':'#7de2d2';g.fillRect(x,38,188*(a.broken>0?a.broken/2.65:(a.balance||0)/100),4);
-       const msg=a.broken>0?'破勢 · 增傷 55%':a.cast?.name||'架勢 '+Math.round(a.balance||0)+'%';
+       g.fillStyle=a.broken>0?'#fadb78':'#7de2d2';g.fillRect(x,38,188*(a.broken>0?a.broken/2.15:(a.balance||0)/100),4);
+       const msg=a.broken>0?'破勢 · 增傷 40%':a.cast?.name||'架勢 '+Math.round(a.balance||0)+'%';
        outlineText(msg,VIEW_W/2,58,a.cast?'#ff9d78':'#ffe4a0',12,true)
      }else if(a.cast)outlineText(a.cast.name||'閃避',VIEW_W/2,53,'#ff9d78',14,true)
    }
@@ -394,10 +394,35 @@ function createRealm3D(){
  }
 
 
- function animal(parent,kind){
+ function animal(parent,kind,boss){
    const root=group(parent),body=joint(root,0,7,0),head=joint(body,0,2,6),legs=[];
-   const fur=({tiger:'#fbfaf3',boar:'#8a6552',tortoise:'#29737c',dragon:'#36b393',phoenix:'#f54333',rabbit:'#fff1dd',bull:'#704448',wolf:'#486082',fox:'#e17535',deer:'#c48e56',bear:'#673a28',crow:'#202b46',snake:'#498b64'})[kind]||'#62416a';
+   const fur=({snow:'#a5dcf6',secret:'#643190',mountain:'#84422a',thunder:'#283373',forest:'#b51f25',town:'#44505c',abyss:'#332347',sea:'#19798b'})[boss]||({tiger:'#fbfaf3',boar:'#8a6552',tortoise:'#29737c',dragon:'#36b393',phoenix:'#f54333',rabbit:'#fff1dd',bull:'#704448',wolf:'#486082',fox:'#e17535',deer:'#c48e56',bear:'#673a28',crow:'#202b46',snake:'#498b64'})[kind]||'#62416a';
    const b=batch(body),h=batch(head);
+   if(boss){
+     const c=BOSSES[boss].color;
+     const crest=kind==='bear'||kind==='wolf',bird=kind==='crow';
+     h.rock(0,2.6,4.38,2.35,3.2,1.06,gold);
+     h.rock(0,2.76,4.92,1.35,2.1,.67,c);
+     for(const side of [-1,1]){
+       h.rock(side*2.74,1.65,4.75,4.7,1.23,1.1,ink,0,0,side*.28);
+       h.rock(side*2.72,1.08,4.87,2.46,.61,.74,c,0,0,side*.28);
+       if(crest||kind==='bull'||kind==='deer'){
+         h.part('cone',side*5.3,4,-.8,3,12,2.7,gold,-.55,0,-side*.45);
+         h.part('cone',side*7.2,7,-2,2.6,8,2.4,c,-.4,0,-side*.37)
+       }
+       if(kind==='fox')for(let j=0;j<4;j++){
+         b.rock(side*(4+j*1.55),6,-9,4.7,7,18,'#fc6725',.8,side*(.36+j*.29));
+         b.rock(side*(5+j*2),11,-15+j,3.7,5,9,'#ffcb54',.8,side*(.36+j*.29))
+       }
+       if(bird)for(let j=0;j<3;j++)h.rock(side*(2.1+j*.73),4.2-j,-1.5,1.4,9-j*1.2,2,j===1?gold:c,-.75,0,-side*(.21+j*.24));
+       if(kind==='deer'||kind==='snake')h.rock(side*4.1,-1.7,4,1.08,5.2,1.2,'#fff2c2',.17);
+       if(crest||kind==='bull')for(let j=0;j<5;j++){
+         const x=side*(4.2+sin(j)*1.2);
+         b.rock(x,5.18-j*.4,4-j*2.95,5.7,5,5.7,j%2?ink:gold);
+         b.rock(x+side,7-j*.6,4-j*2.95,2.9,9-j,3.2,c,-.37,0,-side*.46)
+       }
+     }
+   }
    if(kind==='crow'||kind==='phoenix'){
      const wings=[];
      b.rock(0,0,0,9,8,15,fur);
@@ -410,6 +435,7 @@ function createRealm3D(){
          plumes.rock((9-j)*i,.4,-j*1.94+2,19-j*1.6,2.2,4.35,j%2?fur:kind==='phoenix'?'#ffae32':'#484374',0,i*.32,-i*.22);
          if(kind==='phoenix')b.rock(i*(j*.91),0,-11,1.8,2,22-j*3,j%2?gold:fur,.3,i*j*.055)
        }
+       if(boss)for(let j=0;j<5;j++)plumes.rock((16-j*1.63)*i,.9,-j*1.98+1,8-j*.3,1.87,2.8,j%2?gold:BOSSES[boss].color,0,i*.4,-i*.24);
        plumes.done()
      }
      b.done();h.done();
@@ -574,7 +600,7 @@ function createRealm3D(){
    }
    for(const q of shadowStep.trail)effect('glow',q.x,q.z??ground(q.x,q.y)+10,q.y,4,11,4,'#9cf7ff',.28);
    const inHand=heldRelic();
-   if(queuedArt||inHand&&!inHand.close&&aimActive||!inHand&&(aimActive||p.weapon==='bow'||aimMode===2)){
+   if(!hunt.focus&&(queuedArt||inHand&&!inHand.close&&aimActive||!inHand&&(aimActive||p.weapon==='bow'||aimMode===2))){
      const angle=aimActive?aimAngle:facing;
      const a=queuedArt&&WEAPON_SKILLS[p.weapon][queuedArt.index];
      if(a&&a.type!=='arrow'&&a.type!=='line')pattern(makePattern(a.type,p,artAimTarget(a,angle),a.r,a.w||16,a.inner||0),'#7efff4',false);
@@ -617,7 +643,9 @@ function createRealm3D(){
      if(hp!==null){g.fillStyle='#62251e';g.fillRect(x-22,y+5,44,3);g.fillStyle='#ff7962';g.fillRect(x-22,y+5,44*clamp(hp,0,1),3)}
    }
  }
- let yaw=0,pitch=.154,zoom=80,lift=0,up=0,shoulder=0;
+ let yaw=0,pitch=.154,zoom=80,lift=0,up=0,firstPitch=0,wasFirst=false;
+ const hands=makeHands({T,group,batch,weapon,lights,dispose,renderer});
+ const paint=makeDuelPainter({T,effect,circle,line,ground});
  // The distinct drifting layers reveal the terrain when viewed from behind.
  const shroud=new T.ShaderMaterial({
    transparent:true,side:T.DoubleSide,depthWrite:false,forceSinglePass:true,
@@ -685,14 +713,35 @@ function createRealm3D(){
  }
 
 
+ // Wooden pagoda targets. Face the archer and swing back on contact.
+ function practiceStand(){
+   const root=group(scene),post=batch(root);
+   post.part('rod',0,1,0,10,2,10,'#283d48');
+   post.part('rod',0,2,0,9,1,9,gold);
+   post.box(0,9,-1,1.6,17,2.4,'#86412b');
+   for(const s of [-1,1])post.box(2.6*s,5,-1,1,8,1,'#c28650',0,0,.53*s);
+   post.done();
+   const target=joint(root,0,13,0),b=batch(target);
+   b.box(0,.6,0,9,20,1.8,'#5e2532');
+   b.box(0,.8,1,8.3,18,.64,'#fcdfaf');
+   for(const s of [-1,1]){
+     b.box(s*4.5,0,1,.64,21,.85,gold);
+     b.box(s*2.9,11.5,0,7,.96,3.4,'#1d3a43',0,0,-s*.35);
+     b.box(s*2.9,11.12,0,7,.42,3.6,gold,0,0,-s*.35);
+     b.box(0,7.5*s,1.48,2.3,2.3,.3,'#ca4244',0,0,.785)
+   }
+   for(let i=0;i<5;i++)b.part('rod',0,0,1.64+i*.25,11-2.1*i,.43,11-2.1*i,['#693535','#ffdc89','#e04f39','#fff7df','#c31829'][i],PI/2);
+   b.done();return {root,pose(t,w,u,f,hit){target.rotation.x=-hit*3}}
+ }
  function actor(id,e,role,kind,hero=false,scale=1){
    const w=e.human||e.companion?npcWeapon(e):e.weapon;
    const set=hero?p.equipped:{},s=hero?equippedStyle():w&&isArm(w)?armStyle(w,{},Math.min(3,1+floor((e.realm||0)/3))):null;
-   const key=[role,kind,dressKey(set),s?.weapon,s?.relic,s?.color,s?.lv,s?.power].join(':');
+   const boss=p.dungeon?.boss===e?p.dungeon.id:null;
+   const key=[role,boss,e.rangeDummy,kind,dressKey(set),s?.weapon,s?.relic,s?.color,s?.lv,s?.power].join(':');
    let a=actors.get(id);
    if(!a||a.key!==key){
      if(a)dispose(a.root);
-     a=kind?animal(scene,kind):person(scene,role,set,s);
+     a=e.rangeDummy?practiceStand():kind?animal(scene,kind,boss):person(scene,role,set,s);
      a.key=key;actors.set(id,a)
    }
    a.frame=frame;
@@ -700,6 +749,7 @@ function createRealm3D(){
    const t=last*.001;
    const walking=hero?heroMoving:e.moving||a.x!=null&&Math.hypot(e.x-a.x,e.y-a.z)>.1;
    if(hero)a.angle=PI/2-facing;
+   else if(e.rangeDummy)a.angle=Math.atan2(p.x-e.x,p.y-e.y);
    else if(walking&&a.x!=null)a.angle=Math.atan2(e.x-a.x,e.y-a.z);
    else if(!a.angle||dist(e,p)<80)a.angle=Math.atan2(p.x-e.x,p.y-e.y);
    a.root.rotation.y=a.angle||0;a.x=e.x;a.z=e.y;
@@ -711,7 +761,7 @@ function createRealm3D(){
    }
    circle(e.x,y+.57,e.y,7*scale,'#071420',.34,'disk');
    if(hero){
-     a.root.visible=true;if(p.stealth)circle(e.x,y+2,e.y,16,'#9f8bff',.54);
+     a.root.visible=!hunt.focus;if(hunt.focus)return;if(p.stealth)circle(e.x,y+2,e.y,16,'#9f8bff',.54);
      if(fly&&p.flight.walk){
        for(let j=0;j<4;j++){
          const u=(t*1.64+j*.25)%1,step=j%2?1:-1;
@@ -803,6 +853,20 @@ function createRealm3D(){
  }
 
 
+ function drag(x,y){
+   const dx=fieldView.turn?y:x,dy=fieldView.turn?-x:y;
+   if(hunt.focus){
+     const rate=(hunt.zoom?.0018:.0038)/Math.max(.75,fieldView.k);
+     yaw-=dx*rate;firstPitch=clamp(firstPitch-dy*rate,-1.43,1.34)
+   }else{yaw-=dx*.008;pitch=clamp(pitch+dy*.006,-.1,1.31)}
+ }
+ function centerAim(){
+   const e=p.dungeon&&(p.dungeon.room===2?p.dungeon.boss:p.dungeon.room===0?p.dungeon.guard:null);
+   if(e&&e.hp>0){
+     yaw=-targetAngle(e)-PI/2;
+     firstPitch=Math.atan2(world3.body(e).mid-muzzle().z,Math.max(.1,dist(e,p)))
+   }else firstPitch=-.084
+ }
  const pointers=new Map();let span=0;
  c.addEventListener('pointerdown',e=>{
    if(paused)return;c.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);span=0
@@ -811,10 +875,10 @@ function createRealm3D(){
    const v=pointers.get(e.pointerId);if(!v||paused)return;
    const mx=e.clientX-v[0],my=e.clientY-v[1],dx=fieldView.turn?my:mx,dy=fieldView.turn?-mx:my;
    v[0]=e.clientX;v[1]=e.clientY;
-   if(pointers.size===1){yaw-=dx*.008;pitch=clamp(pitch+dy*.006,-.1,1.31)}
+   if(pointers.size===1)drag(mx,my);
    else{
      const [a,b]=[...pointers.values()],l=Math.hypot(a[0]-b[0],a[1]-b[1]);
-     if(span)zoom=clamp(zoom*span/max(l,1),42,230);span=l
+     if(hunt.focus&&span&&abs(l-span)>3)hunt.zoom=l>span;else if(span)zoom=clamp(zoom*span/max(l,1),42,230);span=l
    }
  });
  for(let type of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(type,e=>pointers.delete(e.pointerId));
@@ -824,16 +888,16 @@ function createRealm3D(){
    const b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);up=k};
    b.onlostpointercapture=b.onpointercancel=b.onpointerup=()=>up=0
  }
- $('center3').onclick=()=>{yaw=-facing-PI/2;pitch=.31;zoom=97};
+ $('center3').onclick=()=>{if(hunt.focus){centerAim();return}yaw=-facing-PI/2;pitch=.31;zoom=97};
  window.addEventListener('keydown',e=>{
    if(paused)return;
    if(e.code==='KeyR')up=1;if(e.code==='KeyF')up=-1
  });
  window.addEventListener('keyup',e=>{if(['KeyR','KeyF'].includes(e.code))up=0});
  function orient(x,y){return [x*cos(yaw)+y*sin(yaw),y*cos(yaw)-x*sin(yaw)]}
- function reset(){shoulder=0;pointers.clear();span=0;up=0;zoom=80;pitch=.154;yaw=0;lift=54;castStyle=null}
+ function reset(){wasFirst=false;firstPitch=0;pointers.clear();span=0;up=0;zoom=80;pitch=.154;yaw=0;lift=54;castStyle=null}
  function move(dt){
-   world3.altitude(up,dt);shoulder+=((hunt.focus?1:0)-shoulder)*(1-Math.exp(-dt*18))
+   world3.altitude(up,dt)
  }
  function draw(){
    const W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;
@@ -852,21 +916,36 @@ function createRealm3D(){
    const h=ground(p.x,p.y);
    lift=world3.feet(p)-h;
    const alt=fly?lift:jumpHeight()*.76;
-   const R=zoom*(config.wideView?1.34:1)*(d?1.18:1)*(1-.24*shoulder),el=fly?max(pitch,.29-.26*shoulder):pitch;
-   const off=shoulder*13+(1-shoulder)*(d?21:7);
+   const R=zoom*(config.wideView?1.34:1)*(d?1.18:1),el=fly?max(pitch,.29):pitch;
+   const off=d?21:7;
    const dx=R*cos(el)*sin(yaw),dz=R*cos(el)*cos(yaw);
    const tx=p.x+dx+cos(yaw)*off,tz=p.y+dz-sin(yaw)*off,Y=h+alt+18;
    let cy=Y+sin(el)*R;
-   if(!d)for(let i=1;i<=10;i++){
+   if(!d&&!hunt.focus)for(let i=1;i<=10;i++){
      const u=i/10;
      cy=max(cy,Y+(height(p.x+dx*u,p.y+dz*u)+5-(Y-15)*(1-u)-Y*u)/u)
    }
-   focus.value=Math.hypot(dx,cy-Y,dz);cam.position.set(tx,cy,tz);cam.aspect=W/H;cam.fov=(H<330?62:56)-13*shoulder;cam.updateProjectionMatrix();
-   cam.lookAt(p.x+cos(yaw)*off,Y+4+2*shoulder+hunt.recoil*5,p.y-sin(yaw)*off);cam.updateMatrixWorld();
-   updateSights();huntReadout();
+   cam.aspect=W/H;
+   if(hunt.focus){
+     if(!wasFirst)centerAim();
+     const eye=muzzle(),a=-yaw-PI/2;
+     cam.position.set(eye.x,eye.z,eye.y);
+     cam.fov=hunt.zoom?40:68;
+     cam.lookAt(eye.x+cos(a)*cos(firstPitch),eye.z+sin(firstPitch),eye.y+sin(a)*cos(firstPitch));
+     focus.value=0;
+     hunt.reticle=sightLine();hunt.mark=hunt.reticle.victim;
+     facing=a
+   }else{
+     focus.value=Math.hypot(dx,cy-Y,dz);cam.position.set(tx,cy,tz);
+     cam.fov=H<330?62:56;
+     cam.lookAt(p.x+cos(yaw)*off,Y+4+hunt.recoil*5,p.y-sin(yaw)*off);
+     hunt.mark=hunt.reticle=null
+   }
+   if(wasFirst!==hunt.focus)fieldHUD();
+   wasFirst=hunt.focus;cam.updateProjectionMatrix();cam.updateMatrixWorld();huntReadout();
    for(const [i,m] of halls.entries()){
      const b=buildings[i];let hide=false;
-     for(let j=1;j<=14;j++){
+     for(let j=1;!hunt.focus&&j<=14;j++){
        const u=j/14,x=p.x+dx*u,z=p.y+dz*u;
        if(x>b.x-7&&x<b.x+b.w+7&&z>b.y-8&&z<b.y+b.h+8&&Y+u*(cy-Y)<m.position.y+(b.w>98?88:47)){hide=true;break}
      }
@@ -889,7 +968,7 @@ function createRealm3D(){
      actor(a,a,a.look||(a.evil?'demon':'wanderer'),a.human?null:a.species||'wolf',false,size);
      const name=d?(d.room===2?BOSSES[d.id].boss:'守衛'):a.name||a.kind||realms[a.realm];
      if(a.hover)circle(a.x,world3.feet(a),a.y,10,'#66f4ed',.8);
-     if(dist(a,p)<110||a.cast||d)tag(a.x,world3.feet(a)+(a.human?30:22)*size,a.y,a.cast?.name||name+' · '+(realms[a.realm]||''),a.cast?(a.practice?a.cast.color:'#ff9763'):'#ffe1ac',a.cast?5:3,a.hp/(a.maxHp||a.maxhp||a.max||a.hp));
+     if(a!==hunt.mark&&(dist(a,p)<110||a.cast||d))tag(a.x,world3.feet(a)+(a.human?30:22)*size,a.y,a.cast?.name||name+' · '+(realms[a.realm]||''),a.cast?(a.practice?a.cast.color:'#ff9763'):'#ffe1ac',a.cast?5:3,a.hp/(a.maxHp||a.maxhp||a.max||a.hp));
      if(a.cast){
        pattern(a.cast,a.practice?a.cast.color:'#ff4d36');
        if(!a.practice&&a.cast.mode==='arrow'&&a.cast.count===1&&abs(a.cast.pitch)>.05){
@@ -903,10 +982,11 @@ function createRealm3D(){
    magic(t);
    for(let i=count;i<fx.length;i++)fx[i].visible=false;
    renderer.render(scene,cam);
+   if(hunt.focus)hands(cam.aspect,t);
    drawTags();
    if(config.damageNumbers)for(const f of damageTexts){
-     const a=new V(f.x,(f.z??ground(f.x,f.y)+25)+(1-f.life)*10,f.y+12).project(cam);
-     if(a.z<1)outlineText(f.text,(a.x+1)*W/2,(1-a.y)*H/2,f.color,14,true)
+     const a=new V(f.x,(f.z??ground(f.x,f.y)+25)+(1-f.life)*10,hunt.focus?f.y:f.y+12).project(cam);
+     if(a.z<1)outlineText(f.text,(a.x+1)*W/2+(hunt.focus?30:0),(1-a.y)*H/2-(hunt.focus?12:0),f.color,14,true)
    }
    if(config.weatherEffects&&['snow','rain','storm','ash','wind'].includes(weather)){
      for(let i=0;i<75;i++){
@@ -925,8 +1005,8 @@ function createRealm3D(){
      }
    }
    if(fly||jumpHeight()>.4)outlineText((fly?(p.flight.walk?'踏空 ':'御劍 '):'跳躍 ')+Math.round(lift),W/2,fieldView.y+(d?65:92)*fieldView.k,'#ffdfa6',13,true);
-   if(aimMode===2&&!$('aimHeight').hidden)outlineText('射角 '+Math.round(aimPitch()*180/PI)+'°',W-fieldView.x-93*fieldView.k,fieldView.y+139*fieldView.k,'#8bffee',13,true);
-   const archer=touring&&!d&&enemies.find(e=>e.practice&&dist(e,p)<170);
+   if(!hunt.focus&&aimMode===2&&!$('aimHeight').hidden)outlineText('射角 '+Math.round(aimPitch()*180/PI)+'°',W-fieldView.x-93*fieldView.k,fieldView.y+139*fieldView.k,'#8bffee',13,true);
+   const archer=touring&&!d&&enemies.find(e=>e.practice&&!e.rangeDummy&&dist(e,p)<170);
    if(archer){
      const aligned=world3.vertical(p,world3.body(archer).mid,1.25);
      const diff=Math.round(world3.feet(archer)-world3.feet(p));
@@ -944,14 +1024,14 @@ function createRealm3D(){
    for(const [k,n] of [['stun','暈眩'],['poison','中毒'],['burn','燃燒'],['frost','冰霜'],['paralyze','麻痺']])if(st[k]>0)status.push(n+' '+Math.ceil(st[k])+'s');
    if(p.trial)status.push('渡劫 '+(p.trial.done+1)+' / '+p.trial.total);
    if(status.length)outlineText(status.join(' · '),W/2,H-78*fieldView.k,'#ffe992',13,true);
-   drawSceneCue();mistWarning(yaw)
+   drawSceneCue();mistWarning(yaw);combatAlert(yaw)
  }
 
  // Render the same rig as the player in the wardrobe and mirror encounter.
  let studio;
  function portrait(role,outfit,style,t,angle,progress){
    if(!studio){
-     const r=new T.WebGLRenderer({antialias:true,alpha:true}),world=new T.Scene(),cam=new T.PerspectiveCamera(36,1,1,120);
+     const r=realmRenderer({antialias:true,alpha:true}),world=new T.Scene(),cam=new T.PerspectiveCamera(36,1,1,120);
      r.setSize(288,288);lights(world);cam.position.set(0,17,56);cam.lookAt(0,14,0);
      studio={r,world,cam,models:new Map()}
    }
@@ -966,38 +1046,6 @@ function createRealm3D(){
    model.root.rotation.y=angle;model.pose(t,false,progress,false);
    r.render(world,cam);
    return r.domElement
- }
- // Ray from the shoulder camera. The launch point remains the character, so
- // a clear screen-space reticle cannot bypass a low wall in front of the hand.
- function updateSights(){
-   hunt.mark=null;hunt.reticle=null;
-   const sight=$('sight');
-   if(!hunt.focus||aimMode!==0||aimActive){
-     if(sight.style.left){sight.style.left='';sight.style.top=''}
-     if(!hunt.focus||aimActive)return
-   }
-   const start=world3.point(p),dir=cam.getWorldDirection(new V()),eye=cam.position;
-   const range=queuedArt?180:heldRelic()?.range||(p.weapon==='sword'?34:115);
-   const along=Math.hypot(eye.x-p.x,eye.z-p.y)+range;
-   const at={x:eye.x+dir.x*along,y:eye.z+dir.z*along,z:eye.y+dir.y*along};
-   const from={x:eye.x,y:eye.z,z:eye.y},stop=world3.obstruction(from,at,.2);
-   const hit=world3.along(from,at,Math.min(1,stop));
-   const target=dist(hit,p)>5&&(hit.x-p.x)*dir.x+(hit.y-p.y)*dir.z>0?hit:at;
-   hunt.reticle={angle:targetAngle(target),pitch:Math.atan2(target.z-start.z,Math.max(1,dist(p,target)))};
-   if(aimMode!==0)return;
-   let score=.205,lock=null;
-   for(const e of combatTargets()){
-     if(!canHit(e)||e.hp<=0||world3.distance(p,e)>range+3||!p.dungeon&&e.human&&!threat(e)&&!e.practice)continue;
-     const pt=world3.point(e),v=new V(pt.x,pt.z,pt.y).project(cam);
-     if(v.z>1||v.z<0)continue;
-     const radius=world3.body(e).r;
-     const d=Math.hypot(v.x*cam.aspect,v.y)*.5-radius/(2*Math.max(15,eye.distanceTo(new V(pt.x,pt.z,pt.y))));
-     if(d>=score||!world3.clear(start,pt))continue;
-     score=d;hunt.mark=e;lock=v
-   }
-   // Show the actual aim-assist point, including on unusually tall targets.
-   sight.style.left=((1+(lock?.x||0))*VIEW_W/2-fieldView.x)/fieldView.k+'px';
-   sight.style.top=((1-(lock?.y||0))*VIEW_H/2-fieldView.y)/fieldView.k+'px';
  }
  function huntMagic(t){
    const vector=a=>new V(a.x,a.z,a.y);
@@ -1020,24 +1068,10 @@ function createRealm3D(){
        const {x,y,z}=m.origin;effect('glow',x,z+56*m.life,y,3,10,3,m.color);circle(x,ground(x,y)+1,y,25,m.color,.69);
        continue
      }
-     const end=vector(m),dir=new V(m.vx,m.vz,m.vy).normalize(),tail=end.clone().addScaledVector(dir,-14);
-     line(end,tail,1.1,m.color,.8);line(end,end.clone().addScaledVector(dir,-8),.57,'#ffffef');
-     const size=m.id==='thunder'?2.3:m.kind==='disc'?3.6:1.38;
-     effect('glow',m.x,m.z,m.y,size,size,size*3,m.color).lookAt(tail);
-     if(m.id==='wind'||m.kind==='wave'){
-       const width=m.id==='wind'?4:7;
-       for(const side of [-1,1]){
-         const corner=tail.clone().lerp(end,.76);
-         corner.x+=dir.z*side*width;corner.z-=dir.x*side*width;
-         line(end,corner,1.48,m.color,.85)
-       }
-     }
-     if(m.kind==='disc'){
-       circle(m.x,m.z,m.y,5,m.color,1,'ring2');
-       for(let j=0;j<5;j++)effect('glow',m.x+5*cos(t*11+j*1.257),m.z,m.y+5*sin(t*11+j*1.257),1,2,1,'#fffecc')
-     }
+     paint.missile(m,t)
    }
    for(const s of hunt.sparks){
+     if(s.type==="art"){paint.burst(s,t);continue}
      const k=1-s.life/s.total,a=s.from,b=s.to,tint=s.color;
      if(s.type==='spark'||s.type==='thrust'){
        const v=vector(a),u=vector(b);
@@ -1061,6 +1095,14 @@ function createRealm3D(){
      }
    }
    const boss=p.dungeon?.room===2?p.dungeon.boss:null;
+   if(boss?.phaseTwo&&boss.hp>0){
+     for(let j=0;j<12;j++){
+       const u=(t*1.12+j*.41)%1,ang=t*.95+j*PI/6;
+       const py=world3.body(boss).bottom;
+       const flame=effect('glow',boss.x+cos(ang)*15,py+u*25,boss.y+sin(ang)*15,1.1,4,1.1,j%2?'#ff4f56':'#ffbf49',1-u);
+       flame.rotation.z=cos(ang)*.44
+     }
+   }
    if(boss?.broken>0)for(let j=0;j<4;j++)effect('glow',boss.x+9*cos(t*5+j*1.57),world3.body(boss).top+2,boss.y+9*sin(t*5+j*1.57),1.25,2,1.25,'#ffdf67');
  }
  function relicPreview(r,level,angle){
@@ -1082,6 +1124,6 @@ function createRealm3D(){
    model.root.rotation.y=angle;renderer.render(world,cam);return renderer.domElement
  }
  function aimPitch(){return clamp((.22-pitch)*1.75,-1.25,.60)}
- return {vista,relicPreview,portrait,draw,orient,reset,move,stride,aimPitch,hop:jumpNow,angle:()=>yaw,renderer,scene,cam,actors,height,ground}
+ return {vista,relicPreview,portrait,draw,orient,drag,centerAim,slope:()=>firstPitch,reset,move,stride,aimPitch,hop:jumpNow,angle:()=>yaw,renderer,scene,cam,actors,height,ground}
 }
 

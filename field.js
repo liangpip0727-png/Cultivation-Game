@@ -45,7 +45,7 @@ function rune(el,id){
  el.style.setProperty('--rune',runeCache.get(id));el.dataset.rune=id
 }
 const fieldKeys={
- joystick:'移動',attackJoy:'攻擊',hop:'跳躍',evade:'踏影',interact:'互動',
+ techniqueKey:'武器絕技',joystick:'移動',attackJoy:'攻擊',hop:'跳躍',evade:'踏影',interact:'互動',
  skill0:'武技一',skill1:'武技二',skill2:'武技三',skillPage:'翻頁',healQuick:'回春丹',
  food:'進食',cultivate:'修煉',breakthrough:'突破',stride:'踏空',flightQuick:'御劍',
  stealthQuick:'隱息',dashQuick:'疾步'
@@ -55,7 +55,7 @@ function locations(w,h){
  return {
  joystick:[99,h-90,120],attackJoy:[w-99,h-85,88],hop:[w-41,h-154,54],
  evade:[w-177,h-45,54],interact:[w-36,h-36,50],
- skill0:[w-239,h-78,57],skill1:[w-181,h-132,57],skill2:[w-116,h-171,57],
+ techniqueKey:[w-248,h-151,61],skill0:[w-239,h-78,57],skill1:[w-181,h-132,57],skill2:[w-116,h-171,57],
  skillPage:[w-243,h-23,40],healQuick:[bar+81,h-38,49],food:[bar+27,h-38,49],
  cultivate:[bar-81,h-38,49],breakthrough:[bar-27,h-38,49],
  stride:[182,h-127,48],flightQuick:[187,h-63,48],stealthQuick:[46,h-180,46],dashQuick:[110,h-184,46],
@@ -241,7 +241,10 @@ function bindArtButton(id){
    }
    aimActive=pointing;
    if(pointing){
-     aimAngle=(fieldView.turn?Math.atan2(-x,y):Math.atan2(y,x))-(spatial?.angle()||0);
+     if(hunt.focus){
+       spatial.drag(e.clientX-(a.mx??a.x),e.clientY-(a.my??a.y));a.mx=e.clientX;a.my=e.clientY;
+       aimAngle=huntBearing()
+     }else aimAngle=(fieldView.turn?Math.atan2(-x,y):Math.atan2(y,x))-(spatial?.angle()||0);
      facing=aimAngle
    }
    renderDirty=true

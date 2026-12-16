@@ -1,22 +1,22 @@
 // Weapon techniques and crafted armaments are independent. The original path
 // continues to own arts, proficiency and the character's bound cultivation weapon.
 const RELICS={
- pine:['青竹長槍','長兵','刺擊','直線連刺，第三擊向前突進。','#84efd4',.37,48,.92,0,0,2,0],
- bolts:['機簧連弩','連弩','速射','連射十二枚弩矢，射空後自動填裝。','#ffd894',.13,152,.41,12,1.3,2,0],
- wind:['雲紋羽扇','靈扇','風刃','三枚風刃呈扇形展開，近身可以全部命中。','#90daff',.55,130,.61,0,0,2,0],
- sect:['斷雲重劍','重劍','劍罡','揮砍同時釋放一道可貫穿敵群的劍罡。','#73fff5',.59,41,1.36,0,0,2,1,'劍靈殘鋒'],
- town:['撼岳銅錘','戰錘','崩山','原地震地，重創附近敵人的架勢。三擊後大震。','#ffb364',.94,46,2.62,0,0,2,1,'石牛角'],
- valley:['長生靈杖','靈杖','回春','靈種擊中敵人時，回復 1.5% 最大氣血。','#a3ff8b',.54,158,1.32,0,0,3,1,'千年鹿角'],
- forest:['流火獵銃','靈銃','霰火','噴出五道狐火，貼身集火威力最高。','#ff845c',.62,103,.59,5,1.48,3,1,'赤焰尾'],
- mountain:['裂山巨斧','重斧','旋斬','橫掃身側，第三擊旋身斬擊一整圈並破勢。','#ffd278',.69,43,2.05,0,0,4,1,'裂山熊爪'],
- ruins:['雙星月刃','雙刃','連舞','左右交替快攻，第三擊同時向前斬出兩道月光。','#ffb69a',.23,32,.66,0,0,4,1,'戰魂銅片'],
- abyss:['蝕骨蛇矛','長兵','蝕毒','每擊留下毒印，短時間內持續侵蝕氣血。','#c3ff74',.43,55,1.22,0,0,4,1,'黑蟒毒牙'],
- thunder:['九霄雷銃','靈銃','連鎖','雷丸命中後彈向視線內另外兩名敵人。','#a6bcff',.36,186,1.34,8,1.28,4,1,'神鴉雷羽'],
- sea:['覆海三叉戟','戰戟','潮湧','近身刺擊，第三擊掀起三道水浪。','#4ce5ff',.46,50,1.31,0,0,4,1,'滄海蛟鱗'],
- secret:['吞星環','星輪','星爆','投出旋轉法環，接觸敵人或地面後爆開。','#c795ff',.74,170,2.24,4,1.14,5,1,'虛空晶核'],
- snow:['凜冬長弓','重弓','冰川','冰矢穿透沿途敵人，凍緩腳步。','#96f8ff',.7,225,2.39,0,0,5,1,'冰魄晶簇'],
- forbidden:['寂滅玄炮','靈炮','貫日','瞬發貫穿光束，能打斷首領的蓄勢。','#ff739c',.89,245,3.38,3,1.84,6,1,'禁天魔瞳'],
- heaven:['天河星儀','法器','星落','星光命中後，在落點上方喚出三輪星雨。','#fff09e',.95,201,2.11,0,0,6,1,'九天帝璽']
+ pine:['青竹長槍','長兵','刺擊','直線連刺，第三擊向前突進。','#84efd4',.36,48,1.01,0,0,2,0],
+ bolts:['機簧連弩','連弩','速射','連射十二枚弩矢，射空後自動填裝。','#ffd894',.13,152,.645,12,1.3,2,0],
+ wind:['雲紋羽扇','靈扇','風刃','三枚風刃呈扇形展開，近身可以全部命中。','#90daff',.55,146,1.39,0,0,2,0],
+ sect:['斷雲重劍','重劍','劍罡','揮砍同時釋放一道可貫穿敵群的劍罡。','#73fff5',.62,41,1.24,0,0,2,1,'劍靈殘鋒'],
+ town:['撼岳銅錘','戰錘','崩山','原地震地，重創附近敵人的架勢。三擊後大震。','#ffb364',.91,46,2.64,0,0,2,1,'石牛角'],
+ valley:['長生靈杖','靈杖','回春','靈種擊中敵人時，回復 1.2% 最大氣血。','#a3ff8b',.5,158,1.3,0,0,3,1,'千年鹿角'],
+ forest:['流火獵銃','靈銃','霰火','噴出五道狐火，貼身集火威力最高。','#ff845c',.63,108,.74,5,1.48,3,1,'赤焰尾'],
+ mountain:['裂山巨斧','重斧','旋斬','橫掃身側，第三擊旋身斬擊一整圈並破勢。','#ffd278',.68,43,2.01,0,0,4,1,'裂山熊爪'],
+ ruins:['雙星月刃','雙刃','連舞','左右交替快攻，第三擊同時向前斬出兩道月光。','#ffb69a',.225,32,.55,0,0,4,1,'戰魂銅片'],
+ abyss:['蝕骨蛇矛','長兵','蝕毒','每擊留下毒印，短時間內持續侵蝕氣血。','#c3ff74',.43,55,1.26,0,0,4,1,'黑蟒毒牙'],
+ thunder:['九霄雷銃','靈銃','連鎖','雷丸命中後彈向視線內另外兩名敵人。','#a6bcff',.35,186,1.53,8,1.28,4,1,'神鴉雷羽'],
+ sea:['覆海三叉戟','戰戟','潮湧','近身刺擊，第三擊掀起三道水浪。','#4ce5ff',.46,50,1.03,0,0,4,1,'滄海蛟鱗'],
+ secret:['吞星環','星輪','星爆','投出旋轉法環，接觸敵人或地面後爆開。','#c795ff',.72,170,2.95,4,1.14,5,1,'虛空晶核'],
+ snow:['凜冬長弓','重弓','冰川','冰矢穿透沿途敵人，凍緩腳步。','#96f8ff',.73,225,2.11,0,0,5,1,'冰魄晶簇'],
+ forbidden:['寂滅玄炮','靈炮','貫日','瞬發貫穿光束，能打斷首領的蓄勢。','#ff739c',.94,245,4.52,3,1.84,6,1,'禁天魔瞳'],
+ heaven:['天河星儀','法器','星落','星光命中後，在落點上方喚出三輪星雨。','#fff09e',.96,201,1.64,0,0,6,1,'九天帝璽']
 };
 const relicKeys=Object.keys(RELICS);
 for(const [id,row] of Object.entries(RELICS)){
@@ -33,7 +33,9 @@ function ensureHunt(v){
    if(cap)clips[id]=a.clips?.[id]==null?cap:Math.min(cap,qty(a.clips[id]))
  }
  const held=made[a.held]?a.held:'base',other=made[a.other]&&a.other!==held?a.other:'base';
- v.hunt={held,other,made,cores,clips,ore:a.ore==null?2:qty(a.ore),bone:qty(a.bone),passive:!!a.passive,
+ const arts={};
+ for(const [id,def] of Object.entries(signatures))arts[id]=Math.min(def[1],Math.max(0,Number(a.arts?.[id])||0));
+ v.hunt={held,other,made,cores,clips,arts,ore:a.ore==null?2:qty(a.ore),bone:qty(a.bone),passive:!!a.passive,
    buddyCD:Math.min(10,Math.max(0,+a.buddyCD||0)),marked:RELICS[a.marked]?.core?a.marked:null}
 }
 function heldRelic(){return RELICS[p?.hunt?.held]||null}
@@ -45,7 +47,10 @@ function equippedStyle(){const r=heldRelic();return r?relicStyle(r,p.hunt.made[r
 function relicName(id){return RELICS[id]?.name||itemTitle(p.weapon)}
 let hunt;
 function resetHunt(){
- hunt={focus:false,mark:null,assist:null,capture:null,combo:0,until:0,load:0,loadId:null,
+ hunt={view:null,zoom:false,actions:[],exposed:new Map(),guard:0,actionTime:0,actionFlash:0,hitLife:0,noticeThreat:0,
+   get focus(){return !!(spatial&&p&&rangedArm()&&this.view!==false)},
+   set focus(value){this.view=value;this.zoom=false},
+   mark:null,assist:null,capture:null,combo:0,until:0,load:0,loadId:null,
    recoil:0,missCD:0,flash:0,red:0,sparks:[],shots:[],poisons:new Map(),reticle:null,orders:0,notice:0,seal:null}
 }
 resetHunt();
@@ -54,7 +59,7 @@ function swapRelic(id){
  const h=p.hunt;
  if(id!=='base'&&!h.made[id])return false;
  if(h.held===id)return true;
- h.other=h.held;h.held=id;
+ h.other=h.held;h.held=id;hunt.view=null;hunt.zoom=false;hunt.mark=hunt.reticle=null;
  clearQueuedArt();resetAttackJoy();castStyle=null;flash=0;
  hunt.until=hunt.combo=hunt.load=0;hunt.loadId=null;p.cd=Math.max(.18,p.cd||0);
  if(heldRelic()?.cap&&!h.clips[id])beginReload();
@@ -111,16 +116,13 @@ function bestWild(radius,allowHuman=true){
 }
 function toggleFocus(){
  if(paused)return;
- if(!spatial){say('肩後瞄準需要 3D 畫面，請用右搖桿指定方向。');return}
+ if(!spatial||!rangedArm())return;
  hunt.focus=!hunt.focus;hunt.mark=null;renderDirty=true;fieldHUD()
 }
 function targetAngle(t){return Math.atan2(t.y-p.y,t.x-p.x)}
 function huntBearing(){
- const r=heldRelic(),mark=hunt.mark;
- if(hunt.focus){
-   if(mark?.hp>0&&aimMode===0&&world3.los(p,mark))return targetAngle(mark);
-   return hunt.reticle?.angle??(spatial?-spatial.angle()-Math.PI/2:facing)
- }
+ const r=heldRelic();
+ if(hunt.focus)return -spatial.angle()-Math.PI/2;
  if(r&&!queuedArt){
    const t=bestWild(r.range);
    if(t&&(aimMode===0||r.close))return targetAngle(t);
@@ -129,30 +131,25 @@ function huntBearing(){
  return null
 }
 function huntPitch(angle,range){
- if(hunt.focus&&!aimActive&&spatial){
-   if(aimMode===1)return 0;
-   const t=hunt.mark;
-   if(aimMode===0&&t?.hp>0&&Math.cos(targetAngle(t)-angle)>.995)
-     return Math.atan2(world3.body(t).mid-world3.point(p).z,Math.max(.1,dist(t,p)));
-   return hunt.reticle?.pitch||0
- }
+ if(hunt.focus)return spatial.slope();
  return world3.aim(angle,range)
 }
 function updateHunt(dt){
- const h=p.hunt;
+ const h=p.hunt;stepSignatures(dt);
  for(const k of ['until','flash','red','notice','recoil','orders','missCD'])hunt[k]=Math.max(0,hunt[k]-dt);
- h.buddyCD=Math.max(0,h.buddyCD-dt);
+ h.buddyCD=Math.max(0,h.buddyCD-dt);if(hunt.lesson>0)hunt.lesson-=dt;
  if(hunt.load>0){
    hunt.load=Math.max(0,hunt.load-dt);
    if(!hunt.load&&hunt.loadId===h.held)h.clips[h.held]=RELICS[h.held].cap
  }else if(heldRelic()?.cap&&!h.clips[h.held])beginReload();
- if(hunt.focus&&spatial&&!aimActive)facing=huntBearing();
+ if(hunt.focus&&!aimActive)facing=huntBearing();
  if(hunt.assist&&(!hunt.assist.hp||hunt.assist.hp<0||!combatTargets().includes(hunt.assist)))hunt.assist=null;
  if(hunt.capture&&(!combatTargets().includes(hunt.capture)||hunt.capture.hp<=0||dist(p,hunt.capture)>158))hunt.capture=null;
  for(const f of hunt.sparks)f.life-=dt;
  hunt.sparks=hunt.sparks.filter(f=>f.life>0);
  const b=p.dungeon?.room===2?p.dungeon.boss:null;
  if(b){
+   b.breakLock=Math.max(0,(b.breakLock||0)-dt);
    b.broken=Math.max(0,(b.broken||0)-dt);
    if(!b.broken)b.balance=Math.max(0,(b.balance||0)-dt*2)
  }
@@ -165,29 +162,32 @@ function huntEffect(type,from,to,color,size=1,duration=.36){
  hunt.sparks.push({type,from:{...from},to:{...to},color,size,life:duration,total:duration})
 }
 function bossBreak(v,n){
- if(!p.dungeon||p.dungeon.room!==2||v!==p.dungeon.boss||v.hp<=0||v.broken>0)return;
+ if(!p.dungeon||p.dungeon.room!==2||v!==p.dungeon.boss||v.hp<=0||v.broken>0||v.breakLock>0)return;
  v.balance=Math.min(100,(v.balance||0)+n);
  if(v.balance>=100){
-   v.balance=0;v.broken=2.65;v.cast=null;v.cd=.75;dashStates.delete(v);
+   v.balance=0;v.broken=2.15;v.breakLock=4.4;v.cast=null;v.cd=.75;dashStates.delete(v);
    huntEffect('nova',world3.point(v),world3.point(v),'#ffe5a2',43);
    say('破勢！首領硬直，趁現在集中攻擊。');playSfx('reward')
  }
 }
-function markHit(v,amount){
+function markHit(v,amount,source={}){
  if(v===hunt.capture&&v.hp<1)v.hp=1;
- hunt.flash=.16;
+ hunt.flash=.15;hunt.hitLife=.28;
  if(!p.dungeon)return;
- const w=heldRelic();
- bossBreak(v,Math.min(23,amount*120/v.max)+(w?.id==='town'?24:w?.id==='forbidden'?27:w?.id==='mountain'?17:5))
+ const id=source.id||p.weapon;
+ const impact=source.art?source.stagger||1:({town:19,forbidden:16,mountain:12,bolts:1,forest:.9,ruins:2.2,wind:1.7,thunder:3.8})[id]||5;
+ bossBreak(v,Math.min(14,amount*85/v.max)+impact)
 }
 function relapse(v,r){
  if(!v||v.practice||v.hp<=0)return;
- if(r.id==='valley')p.hp=Math.min(maxhp(),p.hp+maxhp()*.015);
+ if(r.id==='valley')p.hp=Math.min(maxhp(),p.hp+maxhp()*.012);
  if(r.id==='snow')statusOf(v).frost=2.4;
  if(r.id==='abyss')hunt.poisons.set(v,{ticks:4,cd:.52,damage:relicPower(r)*.19});
 }
 function relicPower(r,level=p.hunt.made[r.id]){
- return weaponDamage()*(20/weapons[p.weapon].damage)*(1+.15*(level-1))
+ // Normalize bound paths. Equipment, training and relic grade still contribute.
+ const family=weapons[p.weapon].damage,training=weaponDamage()/(POWER[p.realm]*family);
+ return POWER[p.realm]*20*(1+.66*(training-1))*(1+.13*(level-1))
 }
 function comboStep(){
  hunt.combo=hunt.until>0?hunt.combo%3+1:1;
@@ -204,12 +204,19 @@ function fireRelic(r,angle){
    const sweep=id==='town'||id==='mountain'&&end;
    const thrust=['pine','sea','abyss'].includes(id);
    if(id==='pine'&&end&&!p.flight.active){
-     const dx=Math.cos(angle)*13,dy=Math.sin(angle)*13;
+     const step=dashLength(angle,13),dx=Math.cos(angle)*step,dy=Math.sin(angle)*step;
      if(p.dungeon)arenaMove(p,dx,dy);else movePlayer(dx,dy)
    }
    const reach=r.range+(sweep&&end?11:0);
    const here=world3.point(p);
-   huntEffect(sweep?'nova':thrust?'thrust':'cut',here,{x:p.x+Math.cos(angle)*reach,y:p.y+Math.sin(angle)*reach,z:here.z},r.color,reach,.31);
+   const tip=arcPoint(here,angle,reach);
+   if(thrust)armFX(id,id==='pine'?'lance':id==='sea'?'surf':'fang',here,tip,reach,.25);
+   else if(id==='town')armFX(id,'quake',here,tip,reach,end?.57:.36);
+   else if(sweep)armFX(id,'spin',here,tip,reach,.44);
+   else if(id==='ruins'){
+     const side=seq%2?-1:1;
+     huntEffect('cut',here,arcPoint(here,angle+.37*side,reach),side>0?'#ff759e':'#a196ff',reach,.21)
+   }else huntEffect('cut',here,tip,r.color,reach,.31);
    for(const v of combatTargets()){
      if(v.hp<=0||!canHit(v)||dist(p,v)>reach)continue;
      const side=Math.cos(targetAngle(v)-angle);
@@ -222,10 +229,10 @@ function fireRelic(r,angle){
        }
        continue
      }
-     strike(v,base*(end?1.48:1));relapse(v,r)
+     strike(v,base*(end?1.34:1),{id});weaponImpact(id,world3.point(v));relapse(v,r)
    }
    if(id==='sect'||end&&['sea','ruins'].includes(id))
-     salvo(r,angle,id==='sect'?1:id==='sea'?3:2,154,base*.59,.18,'wave')
+     salvo(r,angle,id==='sect'?1:id==='sea'?3:2,154,base*.46,.18,'wave')
  }else{
    const count=id==='wind'?3:id==='forest'?5:1;
    salvo(r,angle,count,r.range,base,id==='wind'?.17:.094,id==='forbidden'?'beam':id==='secret'?'disc':'bolt')
@@ -236,16 +243,16 @@ function salvo(r,angle,count,reach,damage,spread,kind){
  const pitch=huntPitch(angle,reach);
  for(let j=0;j<count;j++){
    const a=angle+(j-(count-1)/2)*spread,speed=kind==='beam'?4000:kind==='disc'?146:kind==='wave'?174:r.id==='snow'?385:265;
-   const v=world3.shot(p,a,pitch,speed,kind);
+   const v=launchPoint(world3.shot(p,a,pitch,speed,kind));
    v.thick=kind==='disc'?3:kind==='wave'?2.8:1.35;
-   Object.assign(v,{kind,id:r.id,color:r.color,life:reach/speed,damage,hit:new Set(),scene:sceneKey(),origin:world3.point(p)});
+   Object.assign(v,{kind,id:r.id,color:r.color,life:reach/speed,damage:r.id==="wind"&&j!==1?damage*.33:damage,hit:new Set(),scene:sceneKey(),origin:muzzle()});
    hunt.shots.push(v)
  }
 }
 function explodeRelic(m,pt){
  huntEffect('nova',pt,pt,m.color,30,.42);
  for(const e of combatTargets()){
-   if(e.hp>0&&canHit(e)&&dist(e,pt)<=30&&world3.vertical(e,pt.z,20)&&world3.clear(pt,world3.point(e)))strike(e,m.damage)
+   if(e.hp>0&&canHit(e)&&dist(e,pt)<=30&&world3.vertical(e,pt.z,20)&&world3.clear(pt,world3.point(e)))strike(e,m.damage,{id:m.id})
  }
 }
 function chainRelic(m,v){
@@ -254,7 +261,7 @@ function chainRelic(m,v){
    const e=combatTargets().filter(t=>t.hp>0&&canHit(t)&&!m.hit.has(t)&&world3.distance(t,prev)<49&&world3.los(prev,t)).sort((a,b)=>dist(a,prev)-dist(b,prev))[0];
    if(!e)break;
    huntEffect('spark',world3.point(prev),world3.point(e),m.color,1);
-   strike(e,m.damage*.72);m.hit.add(e);prev=e
+   armFX(m.id,'arc',world3.point(prev),world3.point(e),5,.27);strike(e,m.damage*.58,{id:m.id});m.hit.add(e);prev=e
  }
 }
 function advanceHunt(dt){
@@ -262,7 +269,7 @@ function advanceHunt(dt){
    if(v.hp<=0||!combatTargets().includes(v)||!canHit(v)){hunt.poisons.delete(v);continue}
    d.cd-=dt;
    if(d.cd<=0){
-     strike(v,d.damage);d.cd=.52;
+     strike(v,d.damage,{id:"abyss",art:true});d.cd=.52;
      if(--d.ticks===0)hunt.poisons.delete(v);
      collectKills()
    }
@@ -283,16 +290,19 @@ function advanceHunt(dt){
    let stop=wall;
    for(const {v,hit} of hits.sort((a,b)=>a.hit-b.hit)){
      m.hit.add(v);
-     if(m.kind!=='disc'){strike(v,m.damage);relapse(v,RELICS[m.id])}
+     weaponImpact(m.id,world3.along(a,b,hit),m.special?6:9);
+     if(m.special&&m.id==='bolts')hunt.exposed.set(v,3);
+     if(m.kind!=='disc'){strike(v,m.damage,{id:m.id,art:m.special});if(!m.special)relapse(v,RELICS[m.id])}
      if(m.id==='thunder')chainRelic(m,v);
      if(m.id==='heaven'){
        const o=world3.point(v);
-       for(let j=0;j<3;j++)hunt.shots.push({kind:'fall',color:m.color,life:.27+j*.28,damage:m.damage*.43,origin:o,scene:m.scene})
+       for(let j=0;j<3;j++)hunt.shots.push({kind:'fall',id:m.id,color:m.color,life:.27+j*.28,damage:m.damage*.43,origin:o,scene:m.scene})
      }
      if(m.kind!=='wave'&&m.kind!=='beam'&&m.id!=='snow'){stop=hit;break}
    }
    world3.finish(m,path,stop);
-   if(m.kind==='beam')huntEffect('spark',a,m,m.color,2,.19);
+   if(m.kind==='beam')armFX('forbidden','plasma',a,m,4,.22);
+   if(stop===wall&&wall<=1)weaponImpact(m.id,m,6);
    if(m.kind==='disc'&&m.life<=0)explodeRelic(m,world3.along(a,b,Math.max(0,Math.min(stop,1)-.05)));
    if(hits.length||m.kind==='disc'&&m.life<=0)collectKills()
  }
@@ -305,7 +315,10 @@ function traceBeast(){
  if(p.pets.length>=3){say('靈寵苑已滿，最多三隻。');return}
  let v=hunt.capture;
  if(v&&v.hp>v.max*.3){hunt.capture=null;say('已解除留手。');return}
- if(!v)v=bestWild(95,false);
+ if(!v){
+   v=hunt.focus?sightLine(95).victim:bestWild(95,false);
+   if(v&&(v.human||v.relicUnit||v.caveGuard||!PET_TYPES[v.species]))v=null
+ }
  if(!v){say('面向 95 步內的野生妖獸，再按契印。');return}
  if(v.realm>p.realm){say('境界不足，無法收服。');return}
  if(!p.hunt.bone){say('需獸骨 ×1，擊敗一隻野獸即可取得。');return}
@@ -332,7 +345,7 @@ function orderBeast(){
  if(hunt.assist||petTarget&&!h.passive&&h.buddyCD>0){
    h.passive=true;hunt.assist=petTarget=null;hunt.orders=0;say('靈獸已召回，暫停攻擊。')
  }else{
-   const v=hunt.mark||bestWild(157);
+   const v=hunt.focus?sightLine(158).victim:bestWild(157);
    if(!v||v===hunt.capture||p.stealth||p.trial){h.passive=!h.passive;say(h.passive?'靈獸待命':'靈獸協戰');return}
    h.passive=false;hunt.assist=petTarget=v;hunt.orders=7;playSfx('stepWind');
    say('靈獸出擊 · 再按召回。')
@@ -400,8 +413,10 @@ function arenaTrial(id){
  p.dungeon.room=2;p.dungeon.guardCleared=true;p.dungeon.eventDone=true;p.dungeon.practice=true;
  // Trial characters have fully trained techniques and a complete set of gear.
  const foe=p.dungeon.boss;
- foe.hp=foe.max=Math.round(1580*POWER[rank]);
+ foe.hp=foe.max=Math.round((2150+rank*185)*POWER[rank]);
  p.skillCd={};p.hunt.buddyCD=0;
+ for(const key of Object.keys(signatures))p.hunt.arts[key]=0;
+ for(const key of relicKeys)if(RELICS[key].cap)p.hunt.clips[key]=RELICS[key].cap;
  if(!activePet()){const a={id:'pet-'+(++p.petSerial),species:'wolf',rank,exp:0};ensurePetStats(a,true);p.pets.push(a);p.activePet=a.id}
  const pet=activePet();pet.rank=rank;pet.hp=petMaxHP(pet);
  resetPetActor();hud();showSceneCue('狩獵試境',BOSSES[id].boss+' · 目標素材 '+r.core,r.color,1.8)

@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         rects = js("""()=>{
           const out={};
           for(const id of Object.keys(locations(800,390))){
-            if(['sink','rise'].includes(id))continue;
+            if(['sink','rise','focusKey'].includes(id))continue;
             const el=$(id),r=el.getBoundingClientRect();
             const x=r.left+r.width/2,y=r.top+r.height/2;
             const hit=document.elementFromPoint(x,y);
