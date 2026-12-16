@@ -68,7 +68,7 @@ with sync_playwright() as pw:
       orderBeast();check(p.hunt.passive&&!hunt.assist,'recall');
       b.cast={timer:.5};bossBreak(b,100);
       check(b.broken>2&&!b.cast,'interrupt');b.broken=0;
-      hunt.focus=false;
+      check(hunt.focus,'first person');
       keys.right=true;evade();keys.right=false;
       tickStep(.14);draw();
       check(!spatial.actors.get('self').grip.visible||still.matches,'evasion pose');
@@ -145,7 +145,7 @@ with sync_playwright() as pw:
       const e=enemies.find(v=>v.practice);
       p.x=e.x=3016;e.y=546;p.y=650;
       check(!world3.los(p,e)&&canHit(e),'ridge fixture');
-      aimMode=0;hunt.focus=true;hunt.mark=null;
+      aimMode=0;hunt.mark=null;
       for(const id of ['bolts','snow','forbidden']){
         swapRelic(id);p.cd=0;e.hit=0;draw();
         const pitch=Math.atan2(world3.body(e).mid-muzzle().z,104);
@@ -155,7 +155,7 @@ with sync_playwright() as pw:
         for(let j=0;j<30;j++)advanceHunt(.04);
         check(!e.hit,'pierced ridge '+id)
       }
-      hunt.focus=false;
+      check(hunt.focus,'first person');
       tourWarp('town');arenaTrial('town');swapRelic('bolts');draw();orderBeast();
       const d=p.dungeon,b=d.boss;
       let broken=false,loaded=false;

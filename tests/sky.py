@@ -54,10 +54,10 @@ with sync_playwright() as pw:
     for w in ["sword", "bow", "book"]:
         assert js("""w=>{p.spirit=maxSpirit();p.cd=0;switchArm(w);attack(0);verify();
           if(!castStyle||castStyle.style.weapon!==w)return false;
-          const ok=castWeaponSkill(0,0);verify();return ok}""", w), w
+          p.hunt.forms[w]=[w+0];hunt.actionTime=0;const ok=castSlot(0);verify();return ok}""", w), w
     js("""()=>{p.realm=8;for (const w of Object.keys(armsNames)){switchArm(w); for (const [i,a] of WEAPON_SKILLS[w].entries()){
       p.spirit=maxSpirit();p.skillCd={};resetBattleFX();arrows=[];
-      if(!castWeaponSkill(i,.4))throw Error(a.name);verify();stepBattleFX(.04);verify()
+      p.hunt.forms[w]=[w+i];hunt.actionTime=0;if(!castSlot(0))throw Error(a.name);verify();stepBattleFX(.04);verify()
     }} p.realm=4}""")
     js("p.trial={phase:'warning',x:p.x,y:p.y,radius:27,done:0,total:3};verify();p.trial=null")
     assert js("Object.keys(BOSSES).length===13 && Object.values(WEAPON_SKILLS).flat().length===24")

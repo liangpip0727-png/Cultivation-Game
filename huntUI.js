@@ -2,22 +2,20 @@
 Object.assign(fieldIcons,relicGlyphs,{
  forgeKey:'M4 12H28L25 17H19L18 22 24 26H8L14 22 13 18H8ZM9 8 13 3 19 8M17 7 24 14',
  swapKey:'M4 10H27L21 4M27 22H4L10 28',
- focusKey:'M4 16H10M22 16H28M16 4V10M16 22V28M7 16A9 9 0 1 1 25 16 9 9 0 1 1 7 16M15 16H17',
  sealKey:'M3 16 16 3 29 16 16 29ZM9 16 16 9 23 16 16 23ZM6 6H2V10M26 26H30V22',
  orderKey:'M5 3 13 8 20 8 27 3 26 20 16 29 6 20ZM10 13 13 16M22 13 19 16M14 21H18L16 23Z'
 });
 function mountHunt(ui){
- for(const [id,title] of Object.entries({techniqueKey:'武器絕技',forgeKey:'武庫',swapKey:'換武器',focusKey:'切換視角',sealKey:'契印收服',orderKey:'靈獸指令'})){
+ for(const [id,title] of Object.entries({forgeKey:'武庫',swapKey:'換武器',sealKey:'契印收服',orderKey:'靈獸指令'})){
    const el=document.createElement('button');el.id=id;el.textContent=title;ui.append(el)
  }
- $('techniqueKey').onclick=useSignature;
- $('forgeKey').onclick=()=>forgeMenu();$('swapKey').onclick=quickSwap;$('focusKey').onclick=toggleFocus;
+ $('forgeKey').onclick=()=>forgeMenu();$('swapKey').onclick=quickSwap;
  $('sealKey').onclick=traceBeast;$('orderKey').onclick=orderBeast;
- for(const id of ['techniqueKey','forgeKey','swapKey','focusKey','sealKey','orderKey'])bindIndependentButton(id);
- ui.insertAdjacentHTML('beforeend','<div id="huntNotice"></div><div id="sightHint" hidden>滑動瞄準 · 紅色可命中 · 橙色有遮擋<br>長按攻擊 · 菱形鍵施放絕技</div><div id="targetRead"></div><div id="sight"><em></em><i></i><i></i><i></i><i></i><span></span></div>');
+ for(const id of ['forgeKey','swapKey','sealKey','orderKey'])bindIndependentButton(id);
+ ui.insertAdjacentHTML('beforeend','<div id="huntNotice"></div><div id="sightHint" hidden>滑動瞄準 · 紅色可命中 · 橙色有遮擋<br>點技能施展 · 配招可更換三格</div><div id="targetRead"></div><div id="sight"><em></em><i></i><i></i><i></i><i></i><span></span></div>');
  window.addEventListener('keydown',ev=>{
    if(paused||ev.repeat||!activeLife||actionFor(ev.code))return;
-   const fn={KeyL:useSignature,KeyZ:quickSwap,KeyV:toggleFocus,KeyB:()=>forgeMenu(),KeyC:traceBeast,KeyN:orderBeast,KeyX:beginReload}[ev.code];
+   const fn={KeyL:formsMenu,KeyZ:quickSwap,KeyV:cycleAim,KeyB:()=>forgeMenu(),KeyC:traceBeast,KeyN:orderBeast,KeyX:beginReload}[ev.code];
    if(fn){ev.preventDefault();fn()}
  })
 }
@@ -29,11 +27,7 @@ function huntHUD(){
  rune(key,r?.id||p.weapon);key.style.setProperty('--blade',r?.color||'#ffd898');
  key.dataset.label=relicName(h.held);key.setAttribute('aria-label','武庫 · '+key.dataset.label);
  $('swapKey').dataset.label=h.other===h.held?'鍛造':'切換';
- $('focusKey').hidden=!rangedArm()||skyFailed;
- $('focusKey').dataset.label=hunt.focus?'第三人稱':'第一人稱';
- $('aimHeight').dataset.label=hunt.focus?(hunt.zoom?'還原':'放大'):['自動','平射','視角'][aimMode];
- const q=$('techniqueKey'),id=armId(),sig=signatures[id];
- rune(q,id);q.style.setProperty('--aura',sig[4]);q.setAttribute('aria-label','絕技 · '+sig[0]);
+ aimLabel();
  $('sealKey').dataset.label=hunt.capture?(hunt.capture.hp<=hunt.capture.max*.3?'收服':'留手'):'契印';
  $('sealKey').classList.toggle('lit',!!hunt.capture);
  $('orderKey').dataset.label=!pet?'收服':hunt.assist?'召回':h.passive?'出擊':h.buddyCD>0?Math.ceil(h.buddyCD)+'s':'協戰';
@@ -42,7 +36,7 @@ function huntHUD(){
  $('sealKey').hidden=!!p.dungeon||p.realm<1;
  if(r&&!queuedArt)rune(attackStick,r.id);
  $('attackJoy').setAttribute('aria-label',queuedArt?'瞄準，放開施放':relicName(h.held)+' · 按住攻擊');
- $('aimHeight').hidden=r?r.close&&!['sect','sea','ruins'].includes(r.id):p.weapon==='book'||p.weapon==='sword'&&p.realm<1;
+ $('aimHeight').hidden=skyFailed;
  huntReadout()
 }
 function huntReadout(){
@@ -50,12 +44,8 @@ function huntReadout(){
  if(!h)return;
  const key=$('forgeKey'),val=hunt.load>0?'填裝 '+hunt.load.toFixed(1)+'s':r?.cap?'武庫   '+h.clips[r.id]+' / '+r.cap:'武庫  ·  '+(r?.action||'本命');
  if(key.dataset.info!==val){key.dataset.info=val;key.firstElementChild.dataset.info=val}
- const s=$('sight'),ray=hunt.reticle,m=ray?.victim,q=$('techniqueKey');
- const id=armId(),sig=signatures[id],cd=h.arts[id]||0;
- q.disabled=!!p.dungeon?.won||cd>0||attackLocked(p)||hunt.actionTime>0;
- const label=cd>0?cd.toFixed(1)+'s':sig[0];
- if(q.dataset.label!==label)q.dataset.label=label;
- q.style.setProperty('--cool',(cd/sig[1]*360).toFixed(0)+'deg');
+ const s=$('sight'),ray=hunt.reticle,m=ray?.victim;
+ paintSlots();
  $('log').classList.toggle('quiet',!!sceneCue||hunt.focus||!!p.dungeon&&!!hunt.assist);
  s.classList.toggle('locked',!!m);
  s.classList.toggle('blocked',!!ray&&!m&&ray.wall<=1);

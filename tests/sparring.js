@@ -21,8 +21,8 @@ function runDuelChecks(report){
  p.cd=0;const after=bird.hp;attack();for(let i=0;i<20;i++)advanceHunt(.04);
  check(bird.hp===after,'wrong hit');
  spatial.centerAim();cycleAim();draw();check(hunt.zoom&&spatial.cam.fov===40,'zoom');
- toggleFocus();draw();check(!hunt.focus&&spatial.actors.get('self').root.visible,'third camera');
- report('camera, direction, hit, miss, zoom, view switch OK');
+ cycleAim();draw();check(hunt.focus&&!hunt.zoom&&!spatial.actors.get('self').root.visible,'restore first camera');
+ report('camera, direction, hit, miss, zoom, first-person lock OK');
  exitDungeon();tourWarp('town');
  const results=[];
  for(const id of Object.keys(signatures)){
@@ -32,9 +32,13 @@ function runDuelChecks(report){
    foe.x=p.x;foe.y=p.y-(rangedArm()&&id!=='valley'?73:22);
    p.hunt.passive=true;foe.max=foe.hp=1e7;p.cd=0;last=1000;
    if(heldRelic()?.cap)p.hunt.clips[id]=heldRelic().cap;
-   draw();check(hunt.focus===rangedArm(),'mode '+id);
+   draw();check(hunt.focus&&!spatial.actors.get('self').root.visible,'mode '+id);
+   const slots=equippedForms();
+   check(slots.length===3&&slots.every(a=>a&&fieldIcons[a.icon])&&slots[0].key==='sig_'+id&&slots[1].key==='move_'+id&&slots[2].key==='seal','defaults '+id);
+   check(formOptions().some(a=>a.name==='萬箭齊發')===['snow','bow'].includes(id),'wrong bow art '+id);
+   check(document.querySelectorAll('#fieldUI [data-form]').length===3&&!$('techniqueKey')&&!$('focusKey'),'action count');
    if(hunt.focus)check(hunt.mark===foe,'sight '+id);
-   check(useSignature()&&!useSignature(),'skill cooldown '+id);
+   check(castSlot(0)&&!castSlot(0),'skill cooldown '+id);
    if(id==='sword')check(deflect(),'counter');
    for(let i=0;i<110;i++){
      updateHunt(.04);updateEffects(.04);if(i===2)draw()
@@ -48,7 +52,12 @@ function runDuelChecks(report){
      check(p.hp>before,'heal');p.hp=maxhp()
    }
    check(p.hunt.arts[id]>0,'timer '+id);
-   const start=foe.hp;
+   const second=foe.hp;
+   foe.x=p.x;foe.y=p.y-22;spatial.centerAim();
+   check(castSlot(1)&&!castSlot(1),'follow up '+id);
+   for(let k=0;k<40;k++){updateHunt(.04);updateEffects(.04);if(k===3)draw()}
+   check(foe.hp<second&&Number.isFinite(foe.hp),'second art damage '+id);
+   p.cd=0;const start=foe.hp;
    for(let i=0;i<600;i++){
      if(p.cd<=0)attack(-Math.PI/2);
      p.cd=Math.max(0,p.cd-.02);updateHunt(.02);updateEffects(.02)
@@ -63,7 +72,7 @@ function runDuelChecks(report){
    results.push([id,Math.round(damage),Math.round(output)]);
    exitDungeon()
  }
- report('19 arts + 12s DPS '+JSON.stringify(results));
+ report('38 techniques + 12s DPS '+JSON.stringify(results));
  tourWarp('forest');
  const base={x:960,y:991,hp:3000,max:3000,zone:'forest',origin:'forest',state:'hostile',interval:1,hit:0,cd:0,realm:1,atk:11};
  p.realm=1;
@@ -78,7 +87,7 @@ function runDuelChecks(report){
  rangePractice(true);const dummy=enemies.find(v=>v.practice);
  p.x=dummy.x=3016;dummy.y=546;p.y=650;
  for(const id of ['bolts','snow','forbidden']){
-   swapRelic(id);hunt.focus=true;spatial.reset();draw();
+   swapRelic(id);spatial.reset();draw();
    const manual=Math.atan2(world3.body(dummy).mid-muzzle().z,104);
    spatial.drag(0,(spatial.slope()-manual)*fieldView.k/.0038);draw();
    check(!hunt.mark&&sightLine().wall<=1,'ridge '+id);
@@ -87,6 +96,49 @@ function runDuelChecks(report){
    check(!dummy.hit,'through wall '+id)
  }
  report('ridge cover OK');
+ weaponRange();draw();
+ const d2=hunt.mark;check(d2?.rangeDummy,'no dummy');
+ const old=d2.hits;check(castSlot(2),'no seal');
+ for(let i=0;i<19;i++){updateCombatTimers(.04);updateEffects(.04);if(i===3||i===10)draw()}
+ check(d2.hits>old,'seal failed');
+ swapRelic('bolts');check(!castSlot(2)&&formTime(equippedForms()[2])>0,'shared cooldown');
+ // A bow-born character holding a firearm must not get bow skills from any input path.
+ swapRelic('thunder');p.realm=8;p.spirit=maxSpirit();
+ check(p.weapon==='bow'&&!castWeaponSkill(1),'archery leak');
+ p.hunt.forms.thunder=['bow1','sig_bow','bow1','seal'];
+ check(equippedForms().every(x=>!x.family)&&!castWeaponSkill(1),'invalid loadout');
+ formsMenu();
+ const click=q=>{const b=$('inscribe').querySelector(q);check(b&&!b.disabled,'missing '+q);b.click()};
+ check(!$('inscribe').querySelector('[data-key=bow1]'),'invalid menu');
+ click('[data-slot="1"]');click('[data-key=mist]');click('[data-key=seal]');click('[data-op=done]');
+ check(!paused&&equippedForms().map(a=>a.key).join()==='sig_thunder,seal,mist','menu swap');
+ const migrated=JSON.parse(JSON.stringify(p));delete migrated.hunt.forms;ensureCombat(migrated);
+ check(migrated.hunt.held==='thunder'&&!Object.keys(migrated.hunt.forms).length,'0.6 migration');
+ const retained=JSON.parse(JSON.stringify(p));ensureCombat(retained);
+ check(retained.hunt.forms.thunder.join()==='sig_thunder,seal,mist','saved forms');
+ swapRelic('snow');formsMenu();click('[data-slot="0"]');click('[data-key=bow1]');click('[data-op=done]');
+ check(equippedForms()[0].name==='萬箭齊發'&&!useSignature(),'removed skill');
+ check(castSlot(0)&&arrows.length===9,'snow bow');
+ swapRelic('thunder');check(!castWeaponSkill(1)&&equippedForms()[1].key==='seal','swap back');
+ for(const move of ['mist','sun','spring']){
+   p.hp=maxhp()*.5;hunt.actionTime=0;p.hunt.forms.thunder=[move,'move_thunder','seal'];
+   check(castSlot(0),move);updateHunt(.04);draw();
+   if(move==='spring')check(p.hp>maxhp()*.5,'heal')
+ }
+ for(const family of ['sword','bow','book']){
+   tourWeapon(family);p.realm=8;
+   for(let i=0;i<8;i++){
+     p.hunt.forms[family]=[family+i,'move_'+family,'seal'];p.skillCd={};p.spirit=maxSpirit();hunt.actionTime=0;
+     check(castSlot(0)&&p.skillCd[family+i]>0,'legacy '+family+i);
+     stepBattleFX(.04);resetBattleFX()
+   }
+ }
+ tourWeapon('bow');delete p.hunt.forms.bow;hunt.actionTime=0;p.hunt.arts.bow=0;
+ check(useSignature()&&hunt.actions.some(a=>a.id==='bow'),'start volley');
+ swapRelic('thunder');
+ check(!hunt.actions.some(a=>a.id==='bow')&&!castSlot(0,'sig_bow'),'stale release');
+ report('3 slots, 4 common spells, migration, learned 24, swap cancellation, anti-leak OK');
+ delete p.hunt.forms.thunder;
  tourWarp('town');arenaTrial('town');swapRelic('bolts');draw();p.hunt.passive=false;orderBeast();
  const d=p.dungeon;let broken=false,loaded=false;
  for(let j=0;j<1200&&!d.won&&p.hp>0;j++){

@@ -59,8 +59,8 @@ function weaponImpact(id,point,size=9){
 function arcPoint(a,angle,distance,height=0){
  return {x:a.x+Math.cos(angle)*distance,y:a.y+Math.sin(angle)*distance,z:a.z+height}
 }
-function canStrikeHere(){
- return p.dungeon||!zoneAt(p.x,p.y).safe||combatTargets().some(e=>canHit(e)&&dist(e,p)<=armRange()+5)
+function canStrikeHere(range=armRange()){
+ return p.dungeon||!zoneAt(p.x,p.y).safe||combatTargets().some(e=>canHit(e)&&dist(e,p)<=range+5)
 }
 // Stop a thrust short of the first reachable body, even on the third hit.
 function dashLength(angle,length){
@@ -74,7 +74,7 @@ function dashLength(angle,length){
 function useSignature(){
  if(!activeLife||paused||!p||p.hp<=0||attackLocked(p)||p.dungeon?.won)return false;
  const id=armId(),[name,cd]=signatures[id],h=p.hunt;
- if(h.arts[id]>0||hunt.actionTime>0)return false;
+ if(h.arts[id]>0||hunt.actionTime>0||!equippedForms().some(a=>a.key==='sig_'+id))return false;
  if(!canStrikeHere()){say('安全區內無法施展 '+name);return false}
  const range=armRange(),r=heldRelic(),angle=hunt.focus?sightLine().angle:aimActive?aimAngle:tapBearing();
  const pitch=huntPitch(angle,range),ray=aimRay(range,angle,pitch);
@@ -105,7 +105,7 @@ function useSignature(){
    case 'forbidden':h.clips[id]=r.cap;hunt.load=0;queue(1,0);break;
    default:queue(1,0)
  }
- stepSignatures(0);hud();return true
+ stepSignatures(0);hud();persistLife();return true
 }
 function stepSignatures(dt){
  const h=p.hunt;
@@ -131,6 +131,7 @@ function signaturePulse(job){
  const current=world3.point(p);
  const targets=combatTargets().filter(v=>v.hp>0&&canHit(v));
  function impact(v,m,extra=0){
+   if(v.hp<=0)return;
    strike(v,power*m,{id,stagger:extra,art:true});
    if(v.hp>0)weaponImpact(id,world3.point(v),7)
  }
@@ -161,6 +162,7 @@ function signaturePulse(job){
    hits.sort((l,r)=>l.at-r.at);
    return {tip,hits}
  }
+ if(job.move)return formPulse(job,{impact,area,rayHits,current});
  switch(id){
    case 'sword':cut(current,'frost',55);area(current,55,4.2,12,23,-1,v=>statusOf(v).frost=2);break;
    case 'pine':{

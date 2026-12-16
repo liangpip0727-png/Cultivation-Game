@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         rects = js("""()=>{
           const out={};
           for(const id of Object.keys(locations(800,390))){
-            if(['sink','rise','focusKey'].includes(id))continue;
+            if(['sink','rise'].includes(id))continue;
             const el=$(id),r=el.getBoundingClientRect();
             const x=r.left+r.width/2,y=r.top+r.height/2;
             const hit=document.elementFromPoint(x,y);
@@ -60,9 +60,9 @@ with sync_playwright() as pw:
     page.set_viewport_size({"width":844,"height":390})
     page.wait_for_function("!fieldView.turn")
     page.locator("#moreQuick").tap()
-    page.get_by_text("武技圖錄",exact=True).tap()
-    assert '武技圖錄' in page.locator('#panel h2').inner_text()
-    page.locator('.exit-top').tap()
+    page.get_by_text("技能配招",exact=True).tap()
+    assert '配招' in page.locator('#inscribe header').inner_text()
+    page.locator('#inscribe [data-op=cancel]').tap()
     js("""()=>{
         tourWarp('mountain');p.x=1700;p.y=1100;
         p.cd=0;p.weapon='sword';facing=1.5;
@@ -72,7 +72,7 @@ with sync_playwright() as pw:
                  species:'wolf',hp:1e6,max:1e6,realm:4,atk:1,zone:'mountain',
                  origin:'mountain',state:'hostile',interval:1,cd:50,hit:0};
           if(!blocked(v.x,v.y,7)&&world3.melee(p,v,34,6)){
-            enemies=[v];facing=angle+Math.PI;break
+            enemies=[v];spatial.drag((angle+Math.PI/2)*fieldView.k/.0038,0);break
           }
         }
         if(enemies.length!==1)throw Error('no target');
@@ -81,9 +81,8 @@ with sync_playwright() as pw:
     page.locator("#attackJoy").tap(position={"x":53,"y":72})
     assert js("enemies[0].hp<1e6")
     page.locator("#skill0").tap()
-    assert js("queuedArt?.index===0")
-    page.locator("#attackJoy").tap()
-    assert js("!queuedArt && p.skillCd.sword0>0")
+    assert js("!queuedArt && p.hunt.arts.sword>0")
+    page.wait_for_function("hunt.actionTime<=0")
     x,y=js("()=>{const r=$('skill1').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}")
     for cancel in [True, False]:
         touch("Start",(1,x,y))
@@ -93,14 +92,14 @@ with sync_playwright() as pw:
             touch("Move",(1,x,y))
         touch("End")
         assert js("!queuedArt && !aimActive && !artDrag")
-        assert js("!!p.skillCd.sword1") != cancel
+        assert js("!!p.skillCd.move_sword") != cancel
     # A second tap, drag and hold must also work away from the exact centre.
     x,y=js("()=>{const r=$('attackJoy').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}")
     js("p.cd=0")
     touch("Start",(1,x+19,y+19))
     assert js("!aimActive")
     touch("Move",(1,x+19,y-32))
-    assert js("aimActive&&Math.abs(aimAngle+Math.PI/2+spatial.angle())<.05")
+    assert js("!aimActive&&Math.abs(facing+Math.PI/2+spatial.angle())<.05")
     touch("Cancel")
     page.wait_for_function("!aimActive&&attackId===null")
     page.locator("#moreQuick").tap()

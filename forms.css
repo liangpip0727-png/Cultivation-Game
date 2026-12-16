@@ -1,0 +1,72 @@
+/* The three live keys have the same order as the rows in the loadout. */
+#game #fieldUI :is(#skill0,#skill1,#skill2).disc{
+ color:var(--ink);border:1.5px solid var(--ink);
+ background:conic-gradient(#03101bd9 var(--wait,0deg),transparent 0),radial-gradient(circle at 50% 100%,color-mix(in srgb,var(--ink) 34%,#0a2536),#0a2033e8 72%);
+ box-shadow:0 0 0 2px #0b182ca8,inset 0 0 0 3px #d5ffff1f,0 3px 8px #00172663;
+}
+#game #fieldUI :is(#skill0,#skill1,#skill2).disc:after{bottom:-5px;font:600 12px/1.15 system-ui;letter-spacing:0;background:#091b2de6;color:#fff6da;padding:2px 4px}
+#game #fieldUI .disc[data-form].cool{opacity:.88!important;filter:none}
+#game #fieldUI .disc[data-form].cool:before{opacity:.3}
+#game #fieldUI .disc[data-form].cool:after{top:50%;bottom:auto;background:none;transform:translate(-50%,-50%);font-size:17px;color:white}
+#game #fieldUI .disc[data-form].skill-selected{box-shadow:0 0 18px var(--ink),inset 0 0 9px var(--ink)}
+#game #fieldUI #skillPage{color:#ffe0a0;border:1px solid #e5bc7675;border-radius:12px;background:#0d202dcb}
+#game #fieldUI #skillPage:after{font:600 12px/1 system-ui;bottom:3px}
+#modal #panel:has(#inscribe){
+ width:min(850px,97vw);height:min(94dvh,524px);max-width:none;max-height:none;
+ padding:0;overflow:hidden;border:1px solid #94b7a98a;border-radius:14px;
+ background:radial-gradient(ellipse at 0 0,#1c494a,transparent 62%),#091c28;color:#f9eed6
+}
+#panel:has(#inscribe)>:not(#inscribe){display:none}
+#inscribe{height:100%;display:grid;grid-template-rows:auto 1fr auto;font:14px/1.32 system-ui;text-align:left;--edge:#acdec02e;--gold:#f5d699}
+#inscribe :is(header,footer,.bind-top){display:flex;align-items:center;gap:14px}
+#inscribe header{padding:6px 18px;border-bottom:1px solid var(--edge);background:linear-gradient(110deg,#2260525e,#07192338)}
+#inscribe header strong{font:700 23px var(--serif,serif);letter-spacing:.17em;color:var(--gold)}
+#inscribe header span{font:600 16px var(--serif,serif);border-left:1px solid #c9c9ad63;padding-left:15px;letter-spacing:2px}
+#inscribe button{position:relative;width:auto;min-height:40px;margin:0;padding:4px 12px;border:1px solid var(--edge);border-radius:7px;box-shadow:none;text-align:left;color:#fff2da;background:#17303c;font:600 14px system-ui;letter-spacing:0;touch-action:manipulation}
+#inscribe header button{margin-left:auto;font:26px/1 system-ui;width:40px;text-align:center;border:none;background:transparent;color:#bbcfd2}
+#inscribe header button:active,#inscribe button:enabled:hover{background-color:#20505a}
+#inscribe .bind-grid{min-height:0;display:grid;grid-template-columns:minmax(194px,34%) 1fr;gap:20px;padding:8px 18px 12px}
+#inscribe .bind-left,#inscribe .bind-right{display:flex;flex-direction:column;min-height:0;min-width:0}
+#inscribe .bind-right{border-left:1px solid var(--edge);padding-left:18px}
+#inscribe h3{margin:0;padding:0;border:0;font:600 14px/2 system-ui;letter-spacing:2px;color:#dbdfd2}
+#inscribe .bind-top span{margin-left:auto;font-size:13px;color:#9cbaba}
+#bindSlots{flex:1;display:grid;gap:7px;grid-template-rows:repeat(3,1fr);min-height:0}
+#formBook{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#548383 #0d2432;overscroll-behavior:contain;touch-action:pan-y}
+#inscribe :is(#bindSlots,#formBook) button{display:flex;align-items:center;width:100%;gap:10px;min-height:0;padding:8px 10px;touch-action:pan-y;white-space:normal}
+#inscribe #formBook button{min-height:68px;border-radius:0;border:none;border-bottom:1px solid var(--edge);background:#0e2734;text-shadow:none}
+#inscribe #formBook button:enabled:hover{background:#153645}
+#inscribe #bindSlots button[aria-pressed=true],#inscribe #formBook button[aria-pressed=true]{background:linear-gradient(110deg,#1b514d,#18373c);box-shadow:inset 0 0 0 1px #95e0cc,inset 4px 0 #95e0cc;border-color:transparent}
+#inscribe svg{width:clamp(26px,5.3vh,41px);aspect-ratio:1;flex:none;fill:none;stroke:var(--ink);stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ink) 30%,transparent))}
+#inscribe em{color:#b1c8c7;font:500 12px system-ui;white-space:nowrap;flex:none}
+#inscribe #bindSlots em{color:var(--gold);font:600 15px var(--serif,serif)}
+#inscribe #formBook em{margin-left:auto}
+#inscribe #formBook em.bound{color:#86e5cf}
+#inscribe b{font:600 16px/1.45 system-ui;color:#fff5d8}
+#inscribe small{display:block;font:400 13px/1.4 system-ui;color:#bfd3d6}
+#inscribe b small{display:inline;margin-left:10px;color:#e2c692}
+#inscribe #bindTip{margin-top:9px;text-align:center;color:#9fddcf}
+#inscribe footer{padding:8px 18px;border-top:1px solid var(--edge);background:#0518246e}
+#inscribe footer span{font-size:13px;color:#a9c3c2}
+#inscribe footer button:last-child{margin-left:auto;background:linear-gradient(#fae6ac,#e6be79);color:#152632;font-size:15px;padding-inline:24px;text-align:center}
+@media(max-height:410px){
+ #inscribe .bind-grid{padding-block:1px 6px;gap:10px}
+ #inscribe .bind-right{padding-left:10px}
+ #inscribe header,#inscribe footer{padding-block:3px}
+ #inscribe #bindTip{display:none}
+ #inscribe #bindSlots button{padding:1px 7px;gap:7px}
+ #inscribe #formBook button{min-height:58px;padding:6px 9px}
+ #inscribe h3{line-height:1.8}
+ #inscribe b{font-size:14px}
+ #bindSlots{gap:4px}
+}
+@media(max-width:550px){
+ #modal #panel:has(#inscribe){height:min(95dvh,700px)}
+ #inscribe .bind-grid{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:10px;padding:4px 10px}
+ #inscribe .bind-right{border:0;padding:0}
+ #bindSlots{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr;gap:4px}
+ #inscribe #bindSlots button{flex-direction:column;gap:3px;text-align:center;padding:6px 1px}
+ #inscribe #bindSlots em,#inscribe #bindSlots small,#inscribe footer span{display:none}
+ #inscribe b{font-size:14px}
+ #inscribe #formBook button{gap:6px;padding:8px}
+ #inscribe #bindTip{margin-top:5px}
+}

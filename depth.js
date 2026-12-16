@@ -303,12 +303,12 @@ function chargeContact(e,v,q,x,y){
 }
 function rangePractice(hill=false){
  if(!touring||p.trial||p.dungeon)return;
- tourWarp('sect');tourWeapon('bow');hunt.focus=false;
+ tourWarp('sect');tourWeapon('bow');
  p.x=hill?3048:2880;p.y=hill?634:579;facing=-Math.PI/2;p.cd=0;aimMode=hill?0:1;aimLabel();
  const dummy={human:true,zone:'sect',origin:'sect',realm:4,state:'pursuit',name:'試射傀儡',kind:'試射傀儡',look:'elder',
    npcWeapon:'bow',practice:true,hill,tracking:false,x:p.x,y:hill?530:489,hp:100000,max:100000,atk:1,cd:1,hover:hill?0:35,cast:null,wind:0,hit:0};
  enemies.push(dummy);revealFog();hud();
- say(hill?'第一箭沿坡頂平射，第二箭鎖定你的位置。紅線出現後向左右走。':'站著躲高箭，跳起躲低箭。點「平射」切換瞄準方式。')
+ say(hill?'第一箭沿坡頂平射，第二箭鎖定你的位置。紅線出現後向左右走。':'站著躲高箭，跳起躲低箭。滑動鏡頭將準星移到靶上。')
 }
 function practiceTick(e,dt){
  if(!touring||dist(p,e)>200){e.cast=null;return}
@@ -332,13 +332,12 @@ function practiceTick(e,dt){
  }
 }
 function aimLabel(){
- const el=$('aimHeight');el.textContent=['自動','平射','視角'][aimMode];el.dataset.mode=aimMode;
+ const el=$('aimHeight');const title=hunt?.zoom?'還原':'放大';
+ el.textContent=title;el.dataset.label=title;el.setAttribute('aria-label',title)
 }
 function cycleAim(){
- if(hunt.focus){hunt.zoom=!hunt.zoom;fieldHUD();return}
- if(paused||!activeLife)return;
- aimMode=(aimMode+1)%3;aimLabel();
- say(['自動 · 朝準星附近的目標調整射角','平射 · 沿出手高度直射','視角 · 上下拖曳鏡頭，調整仰角或俯角'][aimMode])
+ if(paused||!activeLife||!hunt.focus)return;
+ hunt.zoom=!hunt.zoom;aimLabel();fieldHUD()
 }
 
 // Predict a stationary player's exposure using the same swept shape as combat.

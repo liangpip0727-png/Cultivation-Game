@@ -11,7 +11,7 @@ body main{padding:0;margin:0;max-width:none}
 #safeArea{position:absolute;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #fieldUI{position:absolute;z-index:5;transform-origin:0 0;pointer-events:none;--gold:#ffe6af;--jade:#aaffea;--ring:#ffe0a3b0;--shade:#0a202bbb;font-family:var(--serif);color:#fff3da}
 #game #fieldUI [hidden],#game #fieldUI:not(.airborne) :is(#rise,#sink),#game #fieldUI.airborne :is(#evade,#hop),
-#game:not(.early) #fieldUI #objective,#game.early #fieldUI :is(#skill0,#skill1,#skill2,#skillPage,#dashQuick,#stealthQuick),
+#game:not(.early) #fieldUI #objective,#game.early #fieldUI :is(#dashQuick,#stealthQuick),
 #game.in-arena #fieldUI :is(#bearing,#mapQuick,#food,#cultivate,#breakthrough,#flightQuick,#stride),
 body:not(.touring) #game #fieldUI #roam{display:none!important}
 #game #fieldUI .disc,#game #fieldUI .joystick{

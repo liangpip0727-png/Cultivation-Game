@@ -35,7 +35,12 @@ function ensureHunt(v){
  const held=made[a.held]?a.held:'base',other=made[a.other]&&a.other!==held?a.other:'base';
  const arts={};
  for(const [id,def] of Object.entries(signatures))arts[id]=Math.min(def[1],Math.max(0,Number(a.arts?.[id])||0));
- v.hunt={held,other,made,cores,clips,arts,ore:a.ore==null?2:qty(a.ore),bone:qty(a.bone),passive:!!a.passive,
+ const forms={};
+ for(const id of Object.keys(signatures)){
+   const keys=a.forms?.[id];
+   if(Array.isArray(keys))forms[id]=keys.slice(0,3).map(k=>typeof k==='string'&&k.length<=24?k:null)
+ }
+ v.hunt={held,other,made,cores,clips,arts,forms,ore:a.ore==null?2:qty(a.ore),bone:qty(a.bone),passive:!!a.passive,
    buddyCD:Math.min(10,Math.max(0,+a.buddyCD||0)),marked:RELICS[a.marked]?.core?a.marked:null}
 }
 function heldRelic(){return RELICS[p?.hunt?.held]||null}
@@ -47,21 +52,28 @@ function equippedStyle(){const r=heldRelic();return r?relicStyle(r,p.hunt.made[r
 function relicName(id){return RELICS[id]?.name||itemTitle(p.weapon)}
 let hunt;
 function resetHunt(){
- hunt={view:null,zoom:false,actions:[],exposed:new Map(),guard:0,actionTime:0,actionFlash:0,hitLife:0,noticeThreat:0,
-   get focus(){return !!(spatial&&p&&rangedArm()&&this.view!==false)},
-   set focus(value){this.view=value;this.zoom=false},
+ hunt={zoom:false,actions:[],exposed:new Map(),guard:0,actionTime:0,actionFlash:0,hitLife:0,noticeThreat:0,
+   get focus(){return !!(spatial&&p)},
    mark:null,assist:null,capture:null,combo:0,until:0,load:0,loadId:null,
    recoil:0,missCD:0,flash:0,red:0,sparks:[],shots:[],poisons:new Map(),reticle:null,orders:0,notice:0,seal:null}
 }
 resetHunt();
+// Interrupt an unfinished weapon combo on a swap. Already released
+// projectiles, ground fields and independent spells retain their source.
+function finishGrip(){
+ resetAttackJoy();clearQueuedArt();castStyle=null;flash=0;
+ hunt.guard=hunt.combo=hunt.until=hunt.recoil=0;
+ hunt.actions=hunt.actions.filter(j=>j.move?!!freeForms[j.move]||['stars','nova','fault'].includes(j.move):
+   ['forest','wind','heaven','secret','book','valley','town'].includes(j.id))
+}
 function swapRelic(id){
  if(!p?.hunt||!activeLife||p.hp<=0)return false;
  const h=p.hunt;
  if(id!=='base'&&!h.made[id])return false;
  if(h.held===id)return true;
- h.other=h.held;h.held=id;hunt.view=null;hunt.zoom=false;hunt.mark=hunt.reticle=null;
- clearQueuedArt();resetAttackJoy();castStyle=null;flash=0;
- hunt.until=hunt.combo=hunt.load=0;hunt.loadId=null;p.cd=Math.max(.18,p.cd||0);
+ h.other=h.held;h.held=id;hunt.zoom=false;hunt.mark=hunt.reticle=null;
+ finishGrip();
+ hunt.load=0;hunt.loadId=null;p.cd=Math.max(.18,p.cd||0);
  if(heldRelic()?.cap&&!h.clips[id])beginReload();
  updateCombatBar();renderDirty=true;persistLife();return true
 }
@@ -113,11 +125,6 @@ function bestWild(radius,allowHuman=true){
    best=e;score=value
  }
  return best
-}
-function toggleFocus(){
- if(paused)return;
- if(!spatial||!rangedArm())return;
- hunt.focus=!hunt.focus;hunt.mark=null;renderDirty=true;fieldHUD()
 }
 function targetAngle(t){return Math.atan2(t.y-p.y,t.x-p.x)}
 function huntBearing(){

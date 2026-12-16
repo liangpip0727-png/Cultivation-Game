@@ -17,7 +17,10 @@ function makeHands({T,group,batch,weapon,lights,dispose,renderer}){
    else if(id==='wind')steel.rotation.set(-.33,.3,-.46);
    else if(id==='valley')steel.rotation.set(-.6,.34,-.24);
    else steel.rotation.set(-.4,.24,-.08);
-   const k=gun?.51:bow?.44:id==='book'?.58:id==='valley'?.34:.4;
+   const pole=['pine','sea','abyss'].includes(id);
+   if(pole)steel.rotation.set(-1.13,.29,-.12);
+   else if(!rangedArm())steel.rotation.set(-.57,.21,-.33);
+   const k=pole?.42:id==='sect'?.32:id==='sword'?.34:gun?.51:bow?.44:id==='book'?.58:id==='valley'?.34:.4;
    steel.scale.setScalar(k);
    const hand=batch(model);
    // Segmented cuff, palm, wrapped fingers, thumb, embroidered sleeve.
@@ -64,7 +67,25 @@ function makeHands({T,group,batch,weapon,lights,dispose,renderer}){
    const x=gun?2.6:id==='book'?3:3.55;
    model.position.set(x+Math.sin(t*7)*sway-.48*load, (gun?-3.45:-3.18)+.06*Math.sin(t*2.5)+sway*Math.sin(t*12)-1.2*load+.25*swing,-8.8+.54*kick);
    model.rotation.set(kick*.135+.24*load+Math.sin(swing*Math.PI)*.27,.32*load,-.56*load-.24*swing);
-   if(!gun)trim.rotation.z=t*.91;
+   if(!rangedArm()){
+     const thrust=['pine','sea','abyss'].includes(id);
+     const heavy=id==='town'||id==='mountain'||id==='sect';
+     const phase=castStyle?Math.min(1,castStyle.time/(heavy?.5:thrust?.26:.32)):0;
+     const sweep=Math.sin(phase*Math.PI),chop=Math.sin(phase*Math.PI*2);
+     const side=hunt.combo===2?-1:1;
+     if(thrust){
+       model.position.x-=sweep*1.75;model.position.y+=sweep*1.65;
+       model.position.z+=chop*.7-sweep*4.9;model.rotation.x-=sweep*.34
+     }else{
+       model.position.x-=sweep*(heavy?4.8:5.7);
+       model.position.y+=chop*(heavy?1.85:.66)+sweep*.65;
+       model.position.z-=sweep*(heavy?1.9:1.1);
+       model.rotation.x-=sweep*(heavy?1.1:.46);
+       model.rotation.y+=chop*.7*side;
+       model.rotation.z+=sweep*(heavy?.81:1.27)*side
+     }
+     trim.visible=false
+   }else if(!gun)trim.rotation.z=t*.91;
    eye.aspect=aspect;eye.updateProjectionMatrix();
    renderer.autoClear=false;renderer.clearDepth();renderer.render(layer,eye);renderer.autoClear=true
  }
@@ -128,12 +149,47 @@ function makeDuelPainter({T,effect,circle,line,ground}){
      jewelTip(1.6,2.5,dark)
    }
  }
+ const spellColors={
+   heavenHand:['#fff6c8','#ffcc60','#f38639'],mist:['#f4fcff','#74e7ff','#887ff8'],
+   spring:['#eaffd6','#85ffc4','#57b694'],sun:['#fff2a7','#ff8542','#cc376c']
+ };
  function burst(s,t){
-   const a=vec(s.from),b=vec(s.to),[,,,hot,mid,dark]=signatures[s.id],k=1-s.life/s.total;
+   const a=vec(s.from),b=vec(s.to),k=1-s.life/s.total;
+   const [hot,mid,dark]=spellColors[s.shape]||signatures[s.id].slice(3);
    const r=s.size,phi=Math.atan2(b.z-a.z,b.x-a.x),fade=1-k,groundY=ground(a.x,a.z)+1;
    const br=(radius,color,y=a.y,alpha=fade)=>circle(a.x,y,a.z,radius,color,alpha,'ring2');
-   const kind=s.shape;
-   if(kind==='hit'){
+   const kind=({mist:'frost',spring:'bloom',sun:'ember'})[s.shape]||s.shape;
+   if(kind==='heavenHand'){
+     // The descending finger and palm are scaled in world space. The ring
+     // reaches the spell radius at the impact frame, 380 ms after casting.
+     const fall=Math.min(1,k*.75/.38),drop=67*(1-fall*fall);
+     const contact=groundY+Math.max(1,a.y-groundY-7);
+     const y=contact+drop,alpha=Math.min(1,fade*3);
+     br(r,mid,groundY+.6,alpha);br(r*.84,dark,groundY+1.3,alpha);
+     br(10+fall*9,hot,y+2,alpha);
+     for(let j=0;j<12;j++){
+       const q=j*turn/12+k*.35;
+       const pos=at(a,r*.91,q);pos.y=groundY+1;
+       const top=pos.clone();top.y+=3+fall*7;
+       edge(pos,top,.93,j%2?mid:hot,alpha);
+       if(fall===1){
+         const spark=at(a,r*(1.4-fade),q,Math.sin(k*PI*2-PI)*12);
+         jewel(spark,.76,3.8,mid,alpha)
+       }
+     }
+     for(let j=0;j<3;j++){
+       const digit=new V(a.x+j*.8,y+4+j*7.4,a.z);
+       jewel(digit,4.2+j*.4,9.5,j===0?hot:mid,alpha);
+       br(4.6+j*.28,dark,digit.y+3,alpha)
+     }
+     jewel(new V(a.x+6,y+30,a.z),14,16,mid,.81*alpha);
+     for(let j=0;j<3;j++){
+       const x=a.x+7+j*4.8;const pos=new V(x,y+21+j*1.2,a.z+1.8);
+       jewel(pos,4.8,10,j%2?dark:mid,alpha);
+       jewel(pos.clone().add(new V(-.6,-3,2)),3.2,4.8,hot,.85*alpha)
+     }
+     jewel(new V(a.x+1,y+28,a.z+5),5,12,hot,alpha).rotation.z=-.83
+   }else if(kind==='hit'){
      for(let i=0;i<8;i++){
        const ang=turn*i/8+sin(i),d=r*(.18+k);
        const v=at(a,d,ang,d*sin(2*i)-k*k*4);

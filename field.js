@@ -45,8 +45,8 @@ function rune(el,id){
  el.style.setProperty('--rune',runeCache.get(id));el.dataset.rune=id
 }
 const fieldKeys={
- techniqueKey:'武器絕技',joystick:'移動',attackJoy:'攻擊',hop:'跳躍',evade:'踏影',interact:'互動',
- skill0:'武技一',skill1:'武技二',skill2:'武技三',skillPage:'翻頁',healQuick:'回春丹',
+ joystick:'移動',attackJoy:'攻擊',hop:'跳躍',evade:'踏影',interact:'互動',
+ skill0:'武技一',skill1:'武技二',skill2:'武技三',skillPage:'配招',healQuick:'回春丹',
  food:'進食',cultivate:'修煉',breakthrough:'突破',stride:'踏空',flightQuick:'御劍',
  stealthQuick:'隱息',dashQuick:'疾步'
 };
@@ -55,15 +55,15 @@ function locations(w,h){
  return {
  joystick:[99,h-90,120],attackJoy:[w-99,h-85,88],hop:[w-41,h-154,54],
  evade:[w-177,h-45,54],interact:[w-36,h-36,50],
- techniqueKey:[w-248,h-151,61],skill0:[w-239,h-78,57],skill1:[w-181,h-132,57],skill2:[w-116,h-171,57],
- skillPage:[w-243,h-23,40],healQuick:[bar+81,h-38,49],food:[bar+27,h-38,49],
+ skill0:[w-239,h-78,57],skill1:[w-181,h-132,57],skill2:[w-116,h-171,57],
+ skillPage:[w-248,h-151,50],healQuick:[bar+81,h-38,49],food:[bar+27,h-38,49],
  cultivate:[bar-81,h-38,49],breakthrough:[bar-27,h-38,49],
  stride:[182,h-127,48],flightQuick:[187,h-63,48],stealthQuick:[46,h-180,46],dashQuick:[110,h-184,46],
  rise:[w-41,h-154,54],sink:[w-177,h-45,54],center3:[w-200,91,40],aimHeight:[w-93,102,46],
  moreQuick:[w-110,33,42],gearMenu:[w-160,33,42],petQuick:[w-210,33,42],storyQuick:[w-260,33,42],
  forgeKey:[document.body.classList.contains('touring')?166:95,101,148,42],
  swapKey:[document.body.classList.contains('touring')?267:196,101,43],
- focusKey:[w-40,95,43],sealKey:[w-40,h-208,43],orderKey:[176,h-188,47],
+ sealKey:[w-40,h-208,43],orderKey:[176,h-188,47],
  fullView:[w-150,96,40],roam:[49,99,68,36],mapQuick:[w-48,42,74]
  }
 }
@@ -162,18 +162,10 @@ function fieldHUD(){
  const set=(id,label)=>{const el=$(id);if(el.dataset.label!==label)el.dataset.label=label};
  set('flightQuick',p.flight.active?'降落':'御劍');
  set('cultivate',$('cultivate').textContent);
- set('aimHeight',['自動','平射','視角'][aimMode]);
  set('healQuick',p.healCd>0?Math.ceil(p.healCd)+'s':'丹 ×'+p.healStock);
  set('stealthQuick',p.stealth?'解除':p.stealthCd>0?Math.ceil(p.stealthCd)+'s':'隱息');
  set('dashQuick',p.hasteTime>0?'疾行':p.hasteCd>0?Math.ceil(p.hasteCd)+'s':'疾步');
- set('skillPage',(p.skillPage+1)+'/3');
- for(let i=0;i<3;i++){
-   const b=$('skill'+i),idx=p.skillPage*3+i,a=WEAPON_SKILLS[w][idx],cd=p.skillCd[w+idx];
-   rune(b,({sword:['slash','fan','sword'],bow:['bow','arrows','rain'],book:['bolt','burst','rain']})[w][i]);
-   b.hidden=!a;
-   set(b.id,!a?'':cd>0?Math.ceil(cd)+'s':p.realm<a.rank?realms[a.rank]:!knowsArt(w,idx)?'未習得':a.name);
-   b.classList.toggle('cool',cd>0)
- }
+ set('skillPage','配招');
  huntHUD();hudText('landName',zone.name);
  hudText('climate',(zone===BEYOND?'黑霧':zone.safe&&!sectHostileHere()?'安全':'野外')+' · '+dayPhase(p).name+' · '+weatherName(p.weather.kind)+(config.showFPS?' '+Math.round(displayFPS)+' FPS':''));
  function sectHostileHere(){return zone.id==='sect'&&(p.route==='demon'||p.sectWanted)}
@@ -213,7 +205,7 @@ function fieldMini(){
  g.translate(36-VIEW_W,-36);drawMiniMap();g.restore()
 }
 
-// Tap to arm an art, or aim directly from its button. Capture belongs to
+// Tap to cast, or drag to aim directly from the button. Capture belongs to
 // one pointer only. A pause, rotation or cancelled touch must not cast.
 let artDrag=null;
 function cancelArtDrag(){
@@ -227,17 +219,17 @@ function bindArtButton(id){
  b.addEventListener('pointerdown',e=>{
    if(b.disabled||paused||!activeLife||artDrag||attackId!==null||e.button!==0)return;
    e.preventDefault();
-   artDrag={b,id:e.pointerId,x:e.clientX,y:e.clientY,weapon:p.weapon,index:p.skillPage*3+slot,moved:false};
+   artDrag={b,id:e.pointerId,x:e.clientX,y:e.clientY,weapon:armId(),index:slot,key:equippedForms()[slot].key,moved:false};
    b.classList.add('pointer-held');b.setPointerCapture(e.pointerId)
  });
  function aim(e){
    const a=artDrag;if(!a||a.id!==e.pointerId)return;
-   if(paused||b.disabled||p.weapon!==a.weapon||a.index!==p.skillPage*3+slot){cancelArtDrag();return}
+   if(paused||b.disabled||armId()!==a.weapon||a.key!==equippedForms()[slot].key){cancelArtDrag();return}
    const x=e.clientX-a.x,y=e.clientY-a.y;
    const pointing=Math.hypot(x,y)>12*fieldView.k;
    if(!a.moved&&!pointing)return;
    if(!a.moved){
-     a.moved=true;queuedArt={weapon:a.weapon,index:a.index};updateCombatBar()
+     a.moved=true;queuedArt={weapon:a.weapon,index:slot,key:a.key};updateCombatBar()
    }
    aimActive=pointing;
    if(pointing){
@@ -253,10 +245,9 @@ function bindArtButton(id){
  b.addEventListener('pointerup',e=>{
    aim(e);
    const a=artDrag;if(!a||a.id!==e.pointerId)return;
-   const fire=a.moved&&aimActive,angle=aimAngle;
+   const fire=!a.moved||aimActive;
    cancelArtDrag();
-   if(fire)castWeaponSkill(a.index,angle);
-   else if(!a.moved)selectWeaponArt(a.index)
+   if(fire)castSlot(slot,a.key)
  });
  for(const type of ['pointercancel','lostpointercapture'])b.addEventListener(type,e=>{
    if(artDrag?.id===e.pointerId)cancelArtDrag()

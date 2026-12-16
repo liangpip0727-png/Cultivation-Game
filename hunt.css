@@ -6,10 +6,9 @@
 #game #fieldUI #swapKey{border-radius:8px;color:#ffe1a5}
 #game #fieldUI #swapKey:before{inset:9% 17% 22%}
 #game #fieldUI #swapKey:after{bottom:-2px}
-#game #fieldUI #focusKey{color:#ffe3af;border-color:#fce8bb}
 #game #fieldUI #orderKey{color:#b3ffde}
 #game #fieldUI #sealKey{color:#caefff}
-#game #fieldUI.scoped #focusKey,#game #fieldUI .disc.lit{background:#167e72;border-color:#aeffea;box-shadow:0 0 12px #66e8cc78}
+#game #fieldUI .disc.lit{background:#167e72;border-color:#aeffea;box-shadow:0 0 12px #66e8cc78}
 #game #fieldUI #log,body.touring #game #fieldUI #log{left:50%;top:110px;transform:translateX(-50%);max-width:280px;text-align:center;color:white;padding:3px 8px;border:none;border-radius:4px;font:600 11px/1.35 system-ui;background:none;pointer-events:none}
 #game #fieldUI #log div{animation:huntmsg 3.4s both;white-space:normal;max-height:31px}
 #game #fieldUI #log div:first-child{background:#091828c7;border-radius:5px;padding:3px 8px}
@@ -80,7 +79,7 @@
 
 #forge .turntable canvas{border:0;background:transparent;image-rendering:auto}
 #game #fieldUI #log.quiet{opacity:0}
-#game #fieldUI #focusKey:after,#game #fieldUI #sealKey:after{bottom:-3px}
+#game #fieldUI #sealKey:after{bottom:-3px}
 #game #fieldUI #log div{line-height:1.4}
 #game #fieldUI #log{box-shadow:none}
 
@@ -97,19 +96,9 @@
 #fieldUI #targetRead[data-kind=wall]{color:#ffcc79}
 #fieldUI #targetRead[data-kind=target]{border-bottom:2px solid #ff8070}
 #fieldUI #targetRead[data-kind=free]{opacity:.75}
-#game #fieldUI #techniqueKey{
-  color:var(--aura);--aura:#ffde85;border:2px solid currentColor;border-radius:14px;transform:translate(-50%,-50%) rotate(45deg) scale(.86);
-  box-shadow:0 0 0 2px #091526c9,0 0 13px color-mix(in srgb,var(--aura) 60%,transparent);
-  background:conic-gradient(#122433f5 0 var(--cool),transparent var(--cool)),radial-gradient(circle,#143751d9,#17142ded),var(--aura)}
-#game #fieldUI #techniqueKey:before{transform:rotate(-45deg);inset:16%;filter:drop-shadow(0 1px 1px #000)}
-#game #fieldUI #techniqueKey:after{top:50%;left:50%;bottom:auto;transform:translate(-50%,-50%) rotate(-45deg) translateY(35px);font-size:14px;color:#fff6ce;background:#122333ed}
-#game #fieldUI #techniqueKey:disabled{filter:none;opacity:.83!important}
-#game #fieldUI #techniqueKey:disabled:before{opacity:.42}
-#game #fieldUI #techniqueKey:disabled:after{transform:translate(-50%,-50%) rotate(-45deg)}
 #game #fieldUI.scoped #aimHeight:before{mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M21 21L29 29M5 14A9 9 0 1 0 23 14A9 9 0 1 0 5 14M8 14H20M14 8V20' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E") center/contain no-repeat}
 #game #fieldUI.scoped #aimHeight{color:#ffe5ae}
 #forge .moveText strong{color:var(--tint)}
-#game #fieldUI #focusKey:after{font-size:11px}
 #game #fieldUI.scoped #huntNotice{top:128px;left:20px}
 @media(orientation:landscape) and (max-height:395px){
  #forge p.source{line-height:1.2;font-size:11px}

@@ -16,9 +16,9 @@ with sync_playwright() as pw:
     page.locator("#roam").tap()
     page.get_by_text("高低試射", exact=True).tap()
     page.locator("#aimHeight").tap()
-    assert js("aimMode===2 && !!spatial && !skyFailed")
+    assert js("hunt.zoom && !!spatial && !skyFailed")
     page.locator("#aimHeight").tap()
-    assert js("aimMode===0")
+    assert js("!hunt.zoom")
     # Run each scenario with a fixed simulation clock.
     js("""()=>{
       paused=true;
@@ -46,12 +46,14 @@ with sync_playwright() as pw:
         [0,1,false,true],[0,1,true,false],[0,0,true,true]]){
         const e=reset3();e.hover=height;aimMode=mode;
         if(fly)airStride();
+        draw();const tilt=mode===1?0:Math.atan2(world3.body(e).mid-muzzle().z,dist(p,e));
+        spatial.drag(0,(spatial.slope()-tilt)*Math.max(.75,fieldView.k)/.0038);
         attack(-Math.PI/2);
         check3(arrows.length===1,'player unable to shoot');
         const m=arrows[0],z=m.z;
         advanceArrows3D(.6);
         check3((e.hit>0)===hit,'player shot '+[height,mode,fly,m.vz,e.hit]);
-        if(mode===1)check3(m.z===z,'flat shot changed elevation')
+        if(mode===1)check3(Math.abs(m.z-z)<.0001,'flat shot changed elevation')
       }
       const e=reset3();e.y=p.y-12;e.hover=0;
       for(const flying of [false,true]){
@@ -133,7 +135,10 @@ with sync_playwright() as pw:
       movePlayer(-17,0);
       check3(arrowWarning(locked)==='已移出射線','side step warning');
       check3(!fire()&&p.hp===after,'late re-aim');
-      p.x=3048;p.cd=0;attack(-Math.PI/2);
+      p.x=3048;p.cd=0;draw();
+      const tilt=Math.atan2(world3.body(e).mid-muzzle().z,dist(p,e));
+      spatial.drag(0,(spatial.slope()-tilt)*Math.max(.75,fieldView.k)/.0038);
+      attack(-Math.PI/2);
       check3(arrows[0].vz>0,'uphill pitch');
       advanceArrows3D(.64);check3(e.hit>0,'uphill shot missed');
       p.x=e.x=3016;e.y=546;p.y=650;
